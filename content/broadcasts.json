@@ -1,6 +1,26 @@
 {
   "version": 1,
   "stories": {
+    "family-toy-track-virtual-revival-bridge": {
+      "article_sha256": "5890a9faeee453be3774a24c13c19fccc2288b4299752f97d387bdbaa7d71950",
+      "cues": [
+        {
+          "at": 0,
+          "label": "昔の線路を組む",
+          "text": "母が子どもの頃に遊んだ線路を息子と組み立てる"
+        },
+        {
+          "at": 4,
+          "label": "仮想の橋を実物へ",
+          "text": "親子の提案から、古い線路につながる橋と坂道を製品化"
+        },
+        {
+          "at": 8,
+          "label": "新旧の線路で遊ぶ",
+          "text": "発売日、家に残っていた線路と新部品で列車を走らせた"
+        }
+      ]
+    },
     "student-town-model-opens-after-school-study-room": {
       "article_sha256": "6eab3e26544122bfd65a9576ceb49926467b6a97a354c7a6345603fd70f9df03",
       "cues": [
