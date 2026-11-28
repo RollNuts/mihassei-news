@@ -150,6 +150,21 @@
         "cut_id": "04",
         "image_sha256": "5ddab8a484480db05be04167d56fa5fb59358637c8484b3b908aee3932910053"
       }
+    },
+    {
+      "id": "nagino-saya-post-20261129071425266000",
+      "model_id": "nagino-saya",
+      "published_at": "2026-11-29T07:14:25.266+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "朝、海沿いの売店で手袋を選んでいたら、店主が片方ずつ違う色を勧めてくれました。意外とかわいくて、迷っています。",
+      "source": {
+        "issue_slug": "winter-coat-swimsuit-saya-001",
+        "cut_id": "02",
+        "image_sha256": "4597b0bed795f04986d44b7e98d9979ac4e5d0c717d28c2ca1c54edfccf3af0d"
+      }
     }
   ]
 }
