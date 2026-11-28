@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="集合住宅の通路で管理担当者が雪置き場を移した跡と途中で途切れた水跡を調べる創作イラスト" data-visual-topic="newspaper" data-article-sha256="a4182941e8ad1f7d0bc320158163c15bf3fdaf3f1d962d605036a58452c734d1">
+<title>雪置き場を移した後の通路を確かめる</title>
+<desc>集合住宅の前の歩行通路。駐車場の端には移設後の雪の山があり、以前の雪置き場から延びた水跡は通路の途中で途切れている。二人の管理担当者が路面を確かめ、使用を止めた除雪機は人から離れた壁際に置かれている。負傷者や作業中の事故を描かない創作イラスト。</desc>
+<rect width="1200" height="675" fill="#f3f4ee"/>
+<path d="M0 420V76h705v348" fill="#d7dfdd"/>
+<path d="M45 420V115h612v306" fill="#e5eae4"/>
+<g fill="#718b92" stroke="#f3f4ee" stroke-width="12"><path d="M85 140h96v105H85zM240 140h96v105h-96zM395 140h96v105h-96zM550 140h66v105h-66zM85 290h96v105H85zM240 290h96v105h-96zM395 290h96v105h-96z"/></g>
+<path d="M0 420h1200v255H0z" fill="#d0d6d0"/>
+<path d="M0 478 1150 410l50 147L0 650z" fill="#aebcb9"/>
+<path d="M0 476 1150 408M0 650l1200-93" fill="none" stroke="#798f90" stroke-width="5"/>
+<path d="m780 404 66-73 327 11 27 67" fill="#c2cdc6"/>
+<g fill="none" stroke="#f3f4ee" stroke-width="5"><path d="m834 359 295 9m-197-31-20 62m112-58-19 59"/></g>
+<path d="M865 350q7-33 35-35 4-36 37-32 18-31 50-4 31-7 44 32 47-1 57 41z" fill="#fbfcf8" stroke="#b0c2c5" stroke-width="4"/>
+<path d="M22 429q14-34 46-21 23-30 52-7 29-9 50 22l90 9" fill="#fbfcf8" stroke="#bacaca" stroke-width="3"/>
+<path d="M350 426q44-13 80 5 50 8 90 30 46 24 84 20-22 20-63 6-55-22-94-33-60-17-97-28z" fill="#789a9d" opacity=".65"/>
+<path d="M343 420q43-16 85 4" fill="none" stroke="#aab9b5" stroke-width="6"/>
+<g stroke="#2e4c55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="m657 454-13 107h30l21-102m15-2 13 104h31l-12-110" fill="#2e4c55"/>
+<path d="M645 352q35-25 66-11 30 14 34 42l-5 82h-97z" fill="#9ab3a7"/>
+<path d="M675 330v23q12 13 25 0v-24" fill="#ebceab"/>
+<ellipse cx="689" cy="300" rx="29" ry="37" fill="#ebceab"/>
+<path d="M657 292q-1-34 29-36 32 1 35 35z" fill="#2e4c55"/>
+<path d="m669 306 4 1m26 0 4-1m-17 6-2 10h7" fill="none" stroke-width="3"/>
+<path d="m654 367-20 46-40 29" fill="none" stroke="#9ab3a7" stroke-width="23"/>
+<path d="m590 438-15 9 1 9 22-8" fill="#ebceab" stroke-width="3"/>
+<path d="m732 373 13 36-11 33" fill="none" stroke="#9ab3a7" stroke-width="23"/>
+<path d="m728 438-5 18 13 6 9-19" fill="#ebceab" stroke-width="3"/>
+<path d="m810 458-4 102h30l10-102m18-1 15 103h30l-11-108" fill="#2e4c55"/>
+<path d="M800 362q22-30 53-24 33 5 43 32l9 91H793z" fill="#ca8f65"/>
+<path d="M833 324v21q12 13 25 0v-22" fill="#ebceab"/>
+<ellipse cx="847" cy="294" rx="29" ry="37" fill="#ebceab"/>
+<path d="M816 286q-4-31 26-36 33-1 35 34l-21-5-23-12-8 21z" fill="#2e4c55"/>
+<path d="m825 298 4 1m25 0 4-1m-17 6-2 10h7" fill="none" stroke-width="3"/>
+<path d="m807 379-17 39-40 13m135-51 17 41-14 25" fill="none" stroke="#ca8f65" stroke-width="23"/>
+<path d="m744 426-17 8 4 10 20-6m132 5-4 17 13 5 7-17" fill="#ebceab" stroke-width="3"/>
+</g>
+<g stroke="#2e4c55" stroke-width="5" stroke-linejoin="round">
+<circle cx="180" cy="474" r="25" fill="#2e4c55"/><circle cx="284" cy="466" r="21" fill="#2e4c55"/>
+<path d="m138 430 124-8 34 33-145 11z" fill="#bd7254"/>
+<path d="m170 414 75-4 9 33-76 5z" fill="#e7ece4"/>
+<path d="m248 420 21-69 44-10" fill="none" stroke-width="9"/>
+<path d="m207 411 9-32 21-3 5 36" fill="#2e4c55"/>
+<path d="m129 440 26-16 5 45-25 11z" fill="#91a9a7"/>
+</g>
+<path d="M0 650q52-25 84 0 32-19 65 25H0zM1020 614q40-34 75-5 37-19 105-6v72h-180z" fill="#fbfcf8"/>
+</svg>
