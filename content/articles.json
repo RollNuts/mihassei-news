@@ -1,5 +1,72 @@
 [
   {
+    "slug": "snowblower-shared-incident-log-reveals-icy-passage",
+    "category": "事件",
+    "flash": "除雪機の記録から凍結箇所を発見",
+    "art": "generic",
+    "fiction_company": "雪梢住宅組合（架空）",
+    "fiction_at": "2031-11-29T07:30:00+09:00",
+    "published_at": "2026-11-29T07:30:00+09:00",
+    "publication_slot": "2026-11-29T07:30:00+09:00",
+    "title": "除雪機の転倒事故、別の住人にも同じ場所で危険　貸出機の記録から通路を改修",
+    "summary": "2031年、雪梢住宅組合の集合住宅で、除雪機を使っていた住人が転倒した。共同で貸し出す機械の停止記録を調べると、別の住人も同じ通路で何度も転びかけていたことが分かった。組合は雪を置く場所を変え、通路の凍結対策を行った。",
+    "paragraphs": [
+      "26日朝、雪梢住宅組合の集合住宅で、共同の除雪機を使っていた68歳の男性が通路で足を滑らせ、転倒した。手が操作部から離れると機械は安全装置で停止した。男性は手首を負傷したが、近くの住人が付き添って受診した。組合の管理担当者は除雪機を回収し、事故の調査を始めた。",
+      "この組合は、住人が自分で除雪機を買わずに済むよう、複数の棟で機械を共同利用している。貸出機には、急な停止や機体の傾きが記録される装置があり、事故や故障の際に調べられる。2031年にはメーカーが異なる機械でも共通の形式で記録を読めるようになり、組合は利用者の同意を得て、停止場所と時刻だけを建物の敷地図に重ねている。",
+      "担当者が男性の事故前の記録を調べると、過去の降雪日に別の二台も同じ通路の数メートルの範囲で急停止していた。停止だけでは転倒しかけたかどうかは分からない。担当者が当時の利用者に聞くと、いずれも凍った路面で足を滑らせ、作業を中断していた。けががなかったため、組合に報告していなかったという。",
+      "現場を調べた管理会社は、隣の駐車場から集めた雪を通路の上手に積んでいたことに気づいた。昼に解けた水が通路を横切り、夜に再び凍っていた。利用者に注意を呼びかけるだけでは、その場所に立つたび同じ危険が残る。組合は通路での機械の使用を中止し、専門業者に凍結箇所の処置を依頼した。",
+      "駐車場の一部を新しい雪置き場にするため、住人は二台分の駐車区画を冬の間使えなくなる。組合は近くの空き区画を借り、その費用を共同で負担する。貸出機の記録装置にも費用がかかるが、事故にならなかった危険を見つけられる利点がある。記録を提出しない個人所有の機械もあり、組合は住人から直接危険箇所を聞く窓口も残した。",
+      "29日朝、専門業者が古い雪の山を移し終えた。組合の担当者が通路を歩くと、以前は壁際の雪から路面を横切っていた水の跡が、途中で途切れていた。住人たちは、除雪機の使い方だけでなく、自分たちが雪を置いていた場所も事故の原因になり得たことを知った。"
+    ],
+    "source": {
+      "kind": "公的機関の製品事故注意喚起",
+      "publisher": "独立行政法人製品評価技術基盤機構（NITE）",
+      "published_at": "2026-11-26T00:00:00+09:00",
+      "url": "https://www.nite.go.jp/jiko/chuikanki/press/2026fy/prs261126.html",
+      "topic": "2026年11月26日、NITEは除雪機による人的被害事故について、2016〜2025年度の通知35件のうち28件が誤使用や不注意によるものであったと公表し、安全な使用方法を本人・家族・地域で共有するよう呼びかけた。2031年の事故、雪梢住宅組合、共同貸出機の記録方式、通路の調査と雪置き場の変更は創作。"
+    },
+    "scene_prompt": "Horizontal 16:9 realistic documentary newspaper photograph at a modest fictional Japanese apartment complex after early winter snowfall, two adult Japanese housing maintenance workers in plain winter workwear stand on a cleared pedestrian path looking at the former snow pile site beside the parking area, a powered-off walk-behind snow blower parked away from the people, remaining white snow along the edges and a faint wet streak on the pavement, soft overcast morning light, natural proportions, no injured person, no dangerous action, no readable text, no logos.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "除雪",
+      "製品安全",
+      "集合住宅"
+    ],
+    "satire_tags": [],
+    "x_tags": [
+      "除雪",
+      "製品安全"
+    ],
+    "x_tickers": [],
+    "reader_interest": "general_society",
+    "editorial_lane": "social_life",
+    "editorial_form": "feature",
+    "editorial_tone": "plausible_future",
+    "editorial_payoff": "visible_result",
+    "editorial_signature": {
+      "present": "2026年にNITEが除雪機の事故と安全な使い方の家族・地域での共有を注意喚起した",
+      "target": "共同貸出除雪機の停止履歴から住宅の同一箇所の未報告の危険を発見する事故調査",
+      "action": "住宅組合が機種横断の記録を敷地図に重ねて利用者の証言と現地調査を照合し雪置き場を移す",
+      "outcome": "一件の負傷事故から未報告の危険が判明し住人の駐車区画の一部を雪置き場に変えて通路への融雪水を減らす"
+    },
+    "reader_clarity": {
+      "who": "住人",
+      "action": "除雪機の使用中に転倒し別の住人も同じ通路で足を滑らせていたことが貸出機の記録と聞き取りで分かる",
+      "oddity": "個々の機械の事故が共同の敷地図でつながり雪を置く場所の問題として改善される"
+    },
+    "behavior_basis": {
+      "motive": "住宅組合は共同の除雪機で個人の購入負担を減らしながら同じ通路での再発を防ぎたい",
+      "ordinary_alternative": "利用者ごとに注意を呼びかけ機械の故障や操作だけを調べる",
+      "why_not": "けがに至らなかった危険は報告されず同じ通路に凍結の原因が残るため、停止記録と聞き取りを組み合わせて敷地の条件を調べる",
+      "evidence_quote": "利用者に注意を呼びかけるだけでは、その場所に立つたび同じ危険が残る。"
+    },
+    "plausibility_basis": {
+      "present_signal": "2026年にNITEが除雪機の事故を公表し本人だけでなく家族や地域との安全情報共有を求めた",
+      "continuation_force": "共同利用機の維持管理に必要な停止履歴の記録が普及しメーカーを越えた共通形式と利用者同意に基づく敷地内の位置照合が実用化される",
+      "future_result": "負傷事故の調査で複数機の未報告の危険が重なった場所を発見し住宅の雪置き場そのものを変える"
+    }
+  },
+  {
     "slug": "cinema-archive-live-guitar-guest",
     "category": "エンタメ",
     "flash": "映画館で共演",
