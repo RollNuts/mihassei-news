@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "nagino-saya",
   "name": "凪野さや",
-  "created_date": "2026-11-29",
+  "created_date": "2026-11-30",
   "source_chat_url": "https://chatgpt.com/c/6af854c9-0598-83ee-8958-b762ea028909",
   "photo_reference": {
     "issue_slug": "winter-coat-swimsuit-saya-001",
-    "cut_id": "02",
-    "image_sha256": "4597b0bed795f04986d44b7e98d9979ac4e5d0c717d28c2ca1c54edfccf3af0d"
+    "cut_id": "04",
+    "image_sha256": "8197550fb0dad0ef792b5eca77bba30e7067226802dbde887ca3d5c953b49e30"
   },
-  "post_text": "朝、海沿いの売店で手袋を選んでいたら、店主が片方ずつ違う色を勧めてくれました。意外とかわいくて、迷っています。",
+  "post_text": "朝、温かい飲み物の紙コップに毛糸のカバーをかぶせてもらいました。手にすっぽり収まって、空になっても外すのが惜しいです。",
   "spoken_line": null,
   "future_idea": null
 }
