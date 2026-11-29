@@ -150,6 +150,21 @@
         "cut_id": "07",
         "image_sha256": "1be7d67f641d89f2e658c9ba1160c32e8c28bfd1725602a99551d32590646a02"
       }
+    },
+    {
+      "id": "shiramine-yuki-post-20261129181522021000",
+      "model_id": "shiramine-yuki",
+      "published_at": "2026-11-29T18:15:22.021+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "夕暮れの海辺で、風に飛ばされそうな帽子を両手で押さえました。帰ってからつばを整えて、明日も持っていくことにしました。",
+      "source": {
+        "issue_slug": "november-a-longer-breath-yuki-005",
+        "cut_id": "08",
+        "image_sha256": "77ab3ba35a4f6dd72f7d5f338d5b06603134c00a09e0087f0825d64e7c1110b1"
+      }
     }
   ]
 }

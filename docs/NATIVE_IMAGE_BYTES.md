@@ -243,9 +243,16 @@ const prepared = await stager.preparePublication({
 
 Before any GitHub write, run the existing fresh image guard. Use these three files on the returned **current PR tree**, then follow the existing expected-head non-forced update, readback, CI, and publication-finalize procedure. If the head changes, prepare again against the new head. Do not merge the candidate branch or copy its tree into the publication PR: `source.png.partNNN`, `candidate.jpg`, and `receipt.json` remain retrievable at the original candidate commit. A prepared patch is neither saved nor published, and a successful save is not proof of visible delivery.
 
-If the original article PR has merged, continue its plan and fixed candidate. Check for an existing owner before branching from current `main`. [Photo recovery ownership](VISUAL_OPERATIONS.md#画像の採用条件)
+After the article PR merges, check for an existing photo-recovery owner. Continue an open recovery PR using its current head as above. When there is no owner, use the original plan, candidate and accepted review to prepare the first commit of the recovery PR directly. [Photo recovery ownership](VISUAL_OPERATIONS.md#画像の採用条件)
 
-When the reviewer has a new handoff to record in `docs/DAILY_EDITORIAL_BRIEF.md`, that update can open the recovery PR. For the pump article, the reviewer recorded the original PR, article and image hashes, fixed candidate commit, visual decision and next owner. The next commit added the three public files to the same PR for news photo finalization. [Recovery PR #1041](https://github.com/RollNuts/mihassei-news/pull/1041) · [Publication handoff](OPERATIONS.md#ci公開待機の引継ぎ)
+```js
+const prepared = await stager.preparePublication({
+  plan, candidateCommitSha, originPullRequestNumber, expectedHeadSha: currentMainSha,
+  articleSha256, reviewSource
+});
+```
+
+The helper checks the merged source PR's photo handoff, approved article fingerprint, current main revision and availability of the recovery branch. After fresh stop checks, create the three-file tree on `prepared.baseTreeSha`, create a commit with `prepared.expectedHeadSha` as its parent, then create `prepared.branch` at that commit with a create-only ref. Recheck main and ownership before publishing the branch. If it already exists, inspect that owner's work. Open a normal PR to main with the original handoff and decision, then follow the usual CI, merge and live checks. [Publication handoff](OPERATIONS.md#ci公開待機の引継ぎ)
 
 ## Runtime without Node
 

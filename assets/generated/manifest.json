@@ -11881,6 +11881,174 @@
     }
   }
 }
+  ,
+    "city-bus-contract-sells-evening-power": {
+  "article_sha256": "74b2885633ed7e8d297e954d31e4f5fd6e1e9c8f7fc6e12b63412f59e130e487",
+  "bytes": 203085,
+  "generated_at": "2026-11-29T11:06:14.136Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "15cd28fe-eb53-4b52-b333-800fadcba0d7",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:15cd28fe-eb53-4b52-b333-800fadcba0d7",
+  "generation_prompt": "Horizontal 16:9 realistic documentary newspaper photograph at dusk in a modest fictional Japanese municipal electric bus depot adjacent to a lit public sports gymnasium, a parked unbranded electric route bus connected by a thick charging cable to a fixed bidirectional power station, adult depot worker in plain workwear inspecting the connection from a safe distance, warm light from gym windows in the background, ordinary urban municipal architecture, no readable text, no logos, no exaggerated futuristic effects.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "ef42b7aa4eb7d577bd74899f223284718faee4cecc9b533eb04748ae68a5d214",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:bd5492d0-53a4-4119-9474-e770607a9031",
+    "instanceID": "xmp:iid:15cd28fe-eb53-4b52-b333-800fadcba0d7",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          239,
+          21,
+          190,
+          186,
+          38,
+          134,
+          145,
+          127,
+          189,
+          12,
+          4,
+          191,
+          82,
+          30,
+          59,
+          35,
+          186,
+          148,
+          189,
+          238,
+          78,
+          71,
+          166,
+          130,
+          140,
+          18,
+          255,
+          72,
+          78,
+          27,
+          44,
+          237
+        ]
+      },
+      "specVersion": "2.2.0",
+      "org.contentauth.c2pa_rs": "0.79.2"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-11-29T11:06:11.068783217Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-11-29T11:06:11.068784899Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-11-29T11:06:11.068386341Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "b1092f3ecd5c7d7904bbf794d334e550175a0987e84f196d077d02cfb8329e16",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:74b2885633ed7e8d297e954d31e4f5fd6e1e9c8f7fc6e12b63412f59e130e487",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/57ce92b6f024/generated_images as /workspace/scratch/57ce92b6f024/generated_images/exec-b9c49b3e-94e6-4fa3-a6e4-17667977c889.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-11-29T11:06:14.136Z",
+    "bytes": 2555497,
+    "width": 1672,
+    "height": 941,
+    "caBX_sha256": "5c0352a36154e7164fb8546c01c23db98389b8defda0f52d18d7c26934e94320",
+    "candidate_branch": "native-image-candidate/city-bus-contract-sells-evening-power/74b2885633ed7e8d-273fc0cd20d8",
+    "candidate_commit": "140471df80a87962d12f25db72ad84d3d5071e76",
+    "receipt_path": "maintenance/native-image-candidates/city-bus-contract-sells-evening-power/receipt.json",
+    "receipt_sha256": "c0f39cadaf1e4dc29cef15415d64612c67a2137de99796b45002b20382f6961f",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/city-bus-contract-sells-evening-power/source.png.part000",
+        "bytes": 524288,
+        "sha256": "30fb3c199b723c1a3e5fc997baec43e4f00655a377d7856d7313f58430e65b72",
+        "blob_sha": "943b9a727a6f1e689d0bb8d700b3b12164e473a9"
+      },
+      {
+        "path": "maintenance/native-image-candidates/city-bus-contract-sells-evening-power/source.png.part001",
+        "bytes": 524288,
+        "sha256": "6a3a1013e56b813e122200825c4888b52d6661ad047b28e26fe7c68588bdf78b",
+        "blob_sha": "f8cf0ababc539d7d21d652495970824cbe9abc24"
+      },
+      {
+        "path": "maintenance/native-image-candidates/city-bus-contract-sells-evening-power/source.png.part002",
+        "bytes": 524288,
+        "sha256": "6c5d1e8eac7aa3469dc09231fbd8c9fee91c15b6e9ce132a52b4d2ce28664f86",
+        "blob_sha": "44f70a5d46b532d8654d4037cb464538ac13c17c"
+      },
+      {
+        "path": "maintenance/native-image-candidates/city-bus-contract-sells-evening-power/source.png.part003",
+        "bytes": 524288,
+        "sha256": "ba3ae3b038584ccb4b9f9e0cfba807972f48c2a13216b73e28e744fbc3c0a2be",
+        "blob_sha": "620ca5f97fdcf5e990de7466fc050e377935b394"
+      },
+      {
+        "path": "maintenance/native-image-candidates/city-bus-contract-sells-evening-power/source.png.part004",
+        "bytes": 458345,
+        "sha256": "c64a4c66b290f55b7ad2c80ab56f9973a37907e146fb2c6e0db9b8d2eb875357",
+        "blob_sha": "bdd1d0ab0e74e7ad35b97a101c7bd902232a14d5"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-preflight/transport",
+      "commit_sha": "4ccec27a7577efa87b803cb5a2dae2c24615d86e",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "5557f17ce944f82257ddd5c0980367a96483b63b3f1e2117d4aaede6f484eb02",
+      "observed_at": "2026-11-29T11:05:01.166Z",
+      "route": "PNG data URL in this code runtime to GitHub candidate storage",
+      "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+      "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/faae294d1ec2e4c588c568f6265a217f0a3fbd00fa89caa7f01c698a95a4e03b",
+      "receipt_path": "maintenance/native-image-generation-claims/faae294d1ec2e4c588c568f6265a217f0a3fbd00fa89caa7f01c698a95a4e03b.json",
+      "receipt_sha256": "2e6cc5cab1b7ea0690f55039fad34ee91638fdf5fc4ae542fcc02a4dbb1b6384",
+      "commit_sha": "fde7d25bee181bba1eab6db9882a009c51539eaa"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {
