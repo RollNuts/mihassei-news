@@ -2,15 +2,15 @@
   "schema_version": 1,
   "model_id": "hanase-mio",
   "name": "花瀬みお",
-  "created_date": "2026-11-28",
+  "created_date": "2026-11-29",
   "source_chat_url": "https://chatgpt.com/c/6af8677a-48b8-83ee-9bda-5703c13629aa",
   "photo_reference": {
     "issue_slug": "november-mio-on-the-move-016",
-    "cut_id": "04",
-    "image_sha256": "58a1712b67f184b41121fc494d626e0ad08d2b0b24114c8eb254d6f1fbe7612e",
-    "description": "2031年11月、既刊016 cut04。桟橋で目の前の船へ一歩踏み出す検品済み本人写真。"
+    "cut_id": "08",
+    "image_sha256": "b6e0992eecb6877663c93a767c48447d793856c9a281c77458de03741dba8773",
+    "description": "2031年11月、既刊016 cut08。白い羽織と花柄の水着のトップを着け、海の見える店で飲み物を手にする検品済み本人写真。"
   },
-  "post_text": "昼、干し柿作りを体験した。ひもを結ぶのに手間取って、二つ目からは椅子に座って作業。ずらっと並べたら、食べられる日が待ち遠しくなった。",
+  "post_text": "昼、海沿いの売店でスープを買った。風で紙ナプキンが飛びそうになって、カップの下に挟んだ。飲み終わるまで片手も離せなかった。",
   "spoken_line": null,
   "future_idea": null
 }
