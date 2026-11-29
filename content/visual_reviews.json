@@ -1,5 +1,6 @@
 {
   "reviews": {
+    "snowblower-shared-incident-log-reveals-icy-passage": {"decision":"accepted","article_sha256":"a4182941e8ad1f7d0bc320158163c15bf3fdaf3f1d962d605036a58452c734d1","image_sha256":"0116c9f986d5bd9d87dfcf1bee7b52753a379d43af9840cb3e2e0167cf4ac506","reviewed_at":"2026-11-29T11:14:36.781Z","note":"固定候補92ee9711の原PNGと1200×675 JPEGを実表示し、現本文6段落と照合。集合住宅の除雪後の通路で、作業服の成人二人が濡れた路面を調べ、離れた駐車場に停止中の歩行型除雪機がある。雪山移設後の調査場面に対応し、事故や危険操作を再現しない。普通の曇天光、雪と濡れた舗装の質感、顔と作業服の陰影が自然。移設先や因果全体を写真だけで示すものではなく、本文の原因説明と併せる現場写真。"},
     "ai-night-standby-not-free-time": {
       "article_sha256": "5c087e5a26d95effdaa72c20f24fbca275c2f343adbd0c93f17c4a416537f7ab",
       "decision": "accepted",

@@ -1,5 +1,178 @@
 {
   "images": {
+    "snowblower-shared-incident-log-reveals-icy-passage": {
+  "article_sha256": "a4182941e8ad1f7d0bc320158163c15bf3fdaf3f1d962d605036a58452c734d1",
+  "bytes": 233778,
+  "generated_at": "2026-11-29T11:12:12.604Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "58a5cebd-6190-4716-8fcd-2f96b38d4ea0",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:58a5cebd-6190-4716-8fcd-2f96b38d4ea0",
+  "generation_prompt": "Horizontal 16:9 realistic documentary newspaper photograph at a modest fictional Japanese apartment complex after early winter snowfall, two adult Japanese housing maintenance workers in plain winter workwear stand on a cleared pedestrian path looking at the former snow pile site beside the parking area, a powered-off walk-behind snow blower parked away from the people, remaining white snow along the edges and a faint wet streak on the pavement, soft overcast morning light, natural proportions, no injured person, no dangerous action, no readable text, no logos.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "0116c9f986d5bd9d87dfcf1bee7b52753a379d43af9840cb3e2e0167cf4ac506",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:42431a45-7241-431a-98f2-5610f4635dcd",
+    "instanceID": "xmp:iid:58a5cebd-6190-4716-8fcd-2f96b38d4ea0",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          5,
+          221,
+          142,
+          218,
+          168,
+          46,
+          190,
+          200,
+          129,
+          98,
+          144,
+          0,
+          171,
+          229,
+          22,
+          90,
+          161,
+          114,
+          217,
+          119,
+          138,
+          214,
+          195,
+          231,
+          101,
+          30,
+          180,
+          24,
+          139,
+          8,
+          74,
+          172
+        ]
+      },
+      "specVersion": "2.2.0",
+      "org.contentauth.c2pa_rs": "0.79.2"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-11-29T11:12:09.241097713Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-11-29T11:12:09.241099656Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-11-29T11:12:09.240212941Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "79bb5257a5ab78ba85f68ab52b9def263dbbe0dbb3a9db15f61b39ab2cc25198",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:a4182941e8ad1f7d0bc320158163c15bf3fdaf3f1d962d605036a58452c734d1",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/57ce92b6f024/generated_images as /workspace/scratch/57ce92b6f024/generated_images/exec-8e989a64-5b71-4d40-b504-7ce97b0f988c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-11-29T11:12:12.604Z",
+    "bytes": 3045058,
+    "width": 1672,
+    "height": 941,
+    "caBX_sha256": "01140235c9da84a6457f467953f4ec170fdb0c9f9c9cd234a8696eebb7c9a8d1",
+    "candidate_branch": "native-image-candidate/snowblower-shared-incident-log-reveals-icy-passage/a4182941e8ad1f7d-8a32a14c1aaa",
+    "candidate_commit": "92ee97111728b5151ba2456e3634a8d458ba21d0",
+    "receipt_path": "maintenance/native-image-candidates/snowblower-shared-incident-log-reveals-icy-passage/receipt.json",
+    "receipt_sha256": "a467c3ce4c0bfc681eccffa6d6fc8a02b18a92808b13ceb63d50062724808c2b",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/snowblower-shared-incident-log-reveals-icy-passage/source.png.part000",
+        "bytes": 524288,
+        "sha256": "8e4e8d6138dc94db722a7840577e90705d7f3018a6243c1c2b193218df623949",
+        "blob_sha": "31514ace79b32e8a2ce3d7b8867b8e371ff77ea8"
+      },
+      {
+        "path": "maintenance/native-image-candidates/snowblower-shared-incident-log-reveals-icy-passage/source.png.part001",
+        "bytes": 524288,
+        "sha256": "fddaa7a56d390ee4b33d71d30cc09b5a67e7582ac35843231c456b291be13f99",
+        "blob_sha": "aeca59b2f1b344f03db4738eb18541a9c8f02b6b"
+      },
+      {
+        "path": "maintenance/native-image-candidates/snowblower-shared-incident-log-reveals-icy-passage/source.png.part002",
+        "bytes": 524288,
+        "sha256": "c44864e20333a5dc6cfa29033da006761c4b093028e8cf1eec986334555c1534",
+        "blob_sha": "06979ba1acfff3788209601dbc94ca9fc0334c0b"
+      },
+      {
+        "path": "maintenance/native-image-candidates/snowblower-shared-incident-log-reveals-icy-passage/source.png.part003",
+        "bytes": 524288,
+        "sha256": "424e2632889402aa48238d1e2ecee1ee4d81db12137f18e491978c38a709b3a4",
+        "blob_sha": "fda1032b3f361857fb38817a809db7dbcbd5d67f"
+      },
+      {
+        "path": "maintenance/native-image-candidates/snowblower-shared-incident-log-reveals-icy-passage/source.png.part004",
+        "bytes": 524288,
+        "sha256": "de8fd7875d86a52539d05e5cfafeebc162628425d17a2e0f745a68905d345599",
+        "blob_sha": "f7939a293e5cdab72bdce33110782b0d119b6502"
+      },
+      {
+        "path": "maintenance/native-image-candidates/snowblower-shared-incident-log-reveals-icy-passage/source.png.part005",
+        "bytes": 423618,
+        "sha256": "ead73a9e3486e24e5b4df40c0f87779c0545b89479e19be733e9278763f20aa4",
+        "blob_sha": "53658bc20a5fa6ee392a4a40481aebca93207fa3"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-generation-claim/a0a2b930e1a5b72a0eeba4dc32f90337ed17bd6a54f075ed54a05121a7f856aa",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "f3740b7ccce8f1b8fac6919c1370d306624fbcb26fb8dd90357c7ad63d52b920",
+      "observed_at": "2026-11-28T23:10:47.824Z",
+      "route": "read_candidate_png through the original file adapter",
+      "source_sha256": "e7d768652abcb3292c99905f5544c3eeb91933aef573ee912e7babb3450d1744",
+      "jpeg_sha256": "974a39a8a8e509df3b2324fab77f42a85738a897e1ee5644244ba5c1ca545b33",
+      "commit_sha": "578164fff25959ff95b1bee5467ce2fb33850057"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/a0a2b930e1a5b72a0eeba4dc32f90337ed17bd6a54f075ed54a05121a7f856aa",
+      "receipt_path": "maintenance/native-image-generation-claims/a0a2b930e1a5b72a0eeba4dc32f90337ed17bd6a54f075ed54a05121a7f856aa.json",
+      "receipt_sha256": "0177833ff044e75aee75559a1e8839d046b307906885e250ba7df9e980a9a5f6",
+      "commit_sha": "a9069cb31772e4bc9a94e32205ce7616f2963202"
+    }
+  }
+},
     "aerobics-final-silent-thirty-seconds-team-comeback": {
       "article_sha256": "2012dfc8369a9f571fc6089b6eeda4bd4d263e459f5f1e8afb10b18930f4f15d",
       "bytes": 124591,

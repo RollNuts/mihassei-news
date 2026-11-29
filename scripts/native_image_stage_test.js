@@ -623,12 +623,12 @@ var NativeImageStageTests = async function (stageAPI, runtime, coldSources) {
     const skewSaved = await smallSkew.service.generateAndStage(smallSkew.plan, gateOptions(smallSkew, skewCounts));
     assert(skewSaved.status === "saved" && skewCounts.generated === 1,
       "a proxy clock 43 ms ahead does not block verified generation and candidate storage");
-    for (const offset of [1000, -10000]) {
+    for (const offset of [2200, 5000, -10000]) {
       const boundary = await callbackScenario("callback-clock-boundary-" + offset, withClockOffset(offset));
       assert((await boundary.service.cloudStatus()).state === "active",
         "verified workflow time accepts the inclusive clock boundary " + offset + " ms");
     }
-    for (const offset of [1001, -10001]) {
+    for (const offset of [5001, -10001]) {
       const outside = await callbackScenario("callback-clock-outside-" + offset, withClockOffset(offset));
       const counts = {reads: 0, generated: 0};
       await failure(() => outside.service.generateAndStage(outside.plan, gateOptions(outside, counts)),

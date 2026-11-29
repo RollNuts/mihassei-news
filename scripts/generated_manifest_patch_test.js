@@ -1,6 +1,8 @@
 "use strict";
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const os = require("node:os");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
 const test = require("node:test");
 const patch = require("./generated_manifest_patch.js");
@@ -82,4 +84,22 @@ test("review append preserves old and new literal integers and refuses replaceme
   assert.throws(() => patch.appendReview({...args, reviewsSource: '{"version":1,"reviews":{},"reviews":{}}'}), /Duplicate/);
   for (const reviewsSource of ['[]', '{}', '{"version":2,"reviews":{}}', '{"version":1,"reviews":[]}'])
     assert.throws(() => patch.appendReview({...args, reviewsSource}));
+});
+
+test("a recovery and a concurrent new photo merge both real ledgers without rewriting their bytes", t => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "news-ledger-merge-"));
+  t.after(() => fs.rmSync(tmp, {recursive: true, force: true}));
+  const files = ["fresh", "base", "recovered"].map(name => path.join(tmp, name));
+  for (const [name, insert] of [
+    ["../assets/generated/manifest.json", (source, slug, atStart) => patch.appendImage({manifestSource: source, slug, imageSource, atStart})],
+    ["../content/visual_reviews.json", (source, slug, atStart) => patch.appendReview({reviewsSource: source, slug, reviewSource: imageSource, atStart})]
+  ]) {
+    const original = fs.readFileSync(path.join(__dirname, name), "utf8");
+    const fresh = insert(original, "fixture-new-article", false);
+    const recovered = insert(original, "fixture-recovered-photo", true);
+    assert.equal(recovered.replace('\n    "fixture-recovered-photo": ' + imageSource + ",", ""), original);
+    [fresh, original, recovered].forEach((value, i) => fs.writeFileSync(files[i], value));
+    execFileSync("git", ["merge-file", ...files]);
+    assert.equal(fs.readFileSync(files[0], "utf8"), insert(fresh, "fixture-recovered-photo", true));
+  }
 });
