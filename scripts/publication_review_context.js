@@ -487,11 +487,17 @@ var PublicationReviewContext = (function () {
     if (row.status !== "missing" || typeof body !== "string") return null;
     const markers = [...body.matchAll(/^<!-- reviewed-photo-ready -->\r?$/gm)];
     if (markers.length !== 1) return null;
-    const following = body.slice(markers[0].index + markers[0][0].length);
-    const block = following.match(/^\s*(?:<details><summary>[^\r\n]*<\/summary>\s*)?```json[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*\r?$/m);
-    if (!block || block.index !== 0) return null;
+    // Source owners may append the marker after an existing packet. Match
+    // the same single candidate/review document the publisher will consume.
     let record;
-    try { record = JSON.parse(block[1]); } catch (_) { return null; }
+    for (const block of body.matchAll(/^```json[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*\r?$/gm)) {
+      let value;
+      try { value = JSON.parse(block[1]); } catch (_) { return null; }
+      if (!(value?.review || value?.candidate?.commit_sha && value.plan)) continue;
+      if (record) return null;
+      record = value;
+    }
+    if (!record) return null;
     const plan = record?.plan, candidate = record?.candidate, review = record?.review;
     const directory = "maintenance/native-image-candidates/" + row.slug;
     const prefix = "native-image-candidate/" + row.slug + "/" + row.article_sha256.slice(0, 16) + "-";

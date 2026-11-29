@@ -1373,10 +1373,11 @@ function readyPhotoWorld() {
       reviewed_at: "2026-11-29T11:14:36.781Z", note: "PRIVATE REVIEW NOTE" } };
   const fetch = w.fetchRepository;
   w.update = () => {};
+  w.formatBody = text => text;
   function body() {
-    return "<!-- photo-recovery -->\n" + marker(GIT(4), { article_sha256: { [target.slug]: target.article_sha256 } })
+    return w.formatBody("<!-- photo-recovery -->\n" + marker(GIT(4), { article_sha256: { [target.slug]: target.article_sha256 } })
       + "\n<!-- reviewed-photo-ready -->\n<details><summary>元planと候補</summary>\n\n```json\n"
-      + JSON.stringify(w.record) + "\n```\n</details>";
+      + JSON.stringify(w.record) + "\n```\n</details>");
   }
   w.fetchRepository = async args => {
     const url = new URL(args.url);
@@ -1410,6 +1411,18 @@ test("ordinary reviewer prioritizes a marked fourth photograph and resumes the l
   const rest = await context.readPhotoHandoffs({ ...opts, report: w.report, ...page.resume_inventory });
   assert.deepEqual(rest.selected.map(r => r.pr), [101, 102, 103]);
   assert.equal(rest.next_offset, 3); assert(!w.calls.includes("ready search"));
+});
+
+test("a trailing ready marker can select the sole candidate among unrelated JSON blocks", async () => {
+  const w = readyPhotoWorld();
+  const marker = "<!-- reviewed-photo-ready -->";
+  const packet = value => "\n```json\n" + JSON.stringify(value) + "\n```\n";
+  w.formatBody = source => packet({checks: ["ci"]}) + source.replace(marker, "") + packet({city: "札幌"}) + marker;
+  const args = { ...w, ref: REF, report: w.report, slug: "reserve" };
+  assert.equal((await context.readPhotoHandoffs(args)).selected[0].ready_candidate.candidate_commit, GIT(17));
+  const previous = w.formatBody;
+  w.formatBody = source => previous(source) + "\n" + packet({ ...w.record, candidate: { ...w.record.candidate, commit_sha: GIT(22) } });
+  assert.equal((await context.readPhotoHandoffs(args)).selected[0].ready_candidate, undefined);
 });
 
 test("reviewed pointer requires matching current evidence and respects an open owner", async () => {
