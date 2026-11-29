@@ -3,25 +3,25 @@
   "kind": "native_image_transport_preflight",
   "status": "probe_only_not_an_article_candidate",
   "repository": "RollNuts/mihassei-news",
-  "candidate_identity": "14e14e494596689a71ddb9f5619f2b96994e9d5a99b562e0a70cac568787373d",
-  "logical_run_id": "nov15-washer-native-recovery-20261115",
-  "observed_at": "2026-11-15T11:38:26.355Z",
-  "route": "PNG data URL in functions.exec to GitHub candidate storage",
-  "probe_source_ref": "RollNuts/mihassei-news@3fc967e9e856c1e80d8336dbf8cebbbe3d11df7d:assets/editorial-scenes/robot-job-hopping.png",
+  "candidate_identity": "a0a2b930e1a5b72a0eeba4dc32f90337ed17bd6a54f075ed54a05121a7f856aa",
+  "logical_run_id": "news-photo-v1:a4182941e8ad1f7d0bc320158163c15bf3fdaf3f1d962d605036a58452c734d1",
+  "observed_at": "2026-11-28T23:10:47.824Z",
+  "route": "read_candidate_png through the original file adapter",
+  "probe_source_ref": "/workspace/scratch/b136e3b5983e/mihassei-probe.png",
   "source": {
-    "sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
-    "bytes": 50570
+    "sha256": "e7d768652abcb3292c99905f5544c3eeb91933aef573ee912e7babb3450d1744",
+    "bytes": 138
   },
   "jpeg": {
-    "sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98",
-    "bytes": 84865
+    "sha256": "974a39a8a8e509df3b2324fab77f42a85738a897e1ee5644244ba5c1ca545b33",
+    "bytes": 92351
   },
   "baseline": {
-    "commit_sha": "8a451c6519e8150748768683346a520bbb878476",
+    "commit_sha": "7e934c7daf6fb63ea602457897c80348439789ab",
     "protected_hashes": {
-      "content/articles.json": "099812bba4d25176b9247a14eaf1c828872f27218cfb68cdc97a8f94cf9f753e",
-      "assets/generated/manifest.json": "8cf2bd910147e931590650cc315448facebe2fe0c151e76ed17a8d26db6af86a",
-      "content/visual_reviews.json": "da23d1d93d72709372ea7a8bc1f77afc38c94ac7c4431e0e5d1800d98340ecb3"
+      "content/articles.json": "8c28a2dade69207637d09ace148bcf9ab43e5ce83fdaae374cb71999f1966ce3",
+      "assets/generated/manifest.json": "d17c7995f18696ef27372efa0960ba0098829f45044ace5ec2de1722e2c47d8f",
+      "content/visual_reviews.json": "e9bcd09869cef4ebb06672c4ae5db81f1694e616a5b80d3bced745eb5a20e5ed"
     }
   }
 }
