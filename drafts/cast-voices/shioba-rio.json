@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "shioba-rio",
   "name": "汐羽りお",
-  "created_date": "2026-11-28",
+  "created_date": "2026-11-29",
   "source_chat_url": "https://chatgpt.com/c/6af86744-fb88-83e8-991f-4e2e9d3d8a7f",
   "photo_reference": {
     "issue_slug": "november-coast-city-rio-015",
-    "cut_id": "03",
-    "image_sha256": "2a378fb236072479792ba8990b356d54c134039ffe4e882010263f9e4b15beef"
+    "cut_id": "10",
+    "image_sha256": "83bb041957fcec3703cde9cb0e766e309e2cb9326231dfa4d3c962b2037b6423"
   },
-  "post_text": "朝、泳ぎに行く支度をしていたら、水泳帽が見つからず部屋を一周。結局、昨夜の私が玄関に用意してくれていました。",
-  "spoken_line": "昨夜の私、ありがとう。",
+  "post_text": "昨夜、窓から街の灯りを眺めていたら、消えるまで見届けたい窓がひとつ。今朝は私のほうが、なかなかカーテンを開けられませんでした。",
+  "spoken_line": "もう少しだけ、朝寝坊。",
   "future_idea": null
 }
