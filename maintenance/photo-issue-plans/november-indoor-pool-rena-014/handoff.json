@@ -549,6 +549,22 @@
           "received_originals": 9,
           "max_distinct_candidates": 6,
           "minimum_issue_shortfall": 4
+        },
+        "bounded_transport_test": {
+          "repair_pr": "https://github.com/RollNuts/mihassei-news/pull/1104",
+          "main_revision": "130c58ed3e9cbe91fa9c5bb5535cd5cc1fe766a0",
+          "method": "checkReceivedOriginalTransportStep",
+          "tested_input": "固定GitHub候補の受領済み原本07のコピー",
+          "status": "verified_in_repair_environment",
+          "source_sha256": "d0e48375980014de5148d76069f4ca71edfac3bb710a9d647f03bb6711c3d36c",
+          "bytes": 2032499,
+          "existing_part_blob": "e66b523d79586d069191cb8fc9012c49f098e50c",
+          "verified_part_bytes": 524288,
+          "cold_cell_calls": [
+            10,
+            14
+          ],
+          "next_operation": "本人の通常制作枠で、新しく受渡しが許可された原本がある時に2段階検証する。以前拒否された同じ参照は再送しない。本人の新規原本に有効な経路と週台帳の予約を確認できたら、不足する別場面を1枚ずつ保存して読戻す。"
         }
       },
       "editorial_screening_20261125": {
