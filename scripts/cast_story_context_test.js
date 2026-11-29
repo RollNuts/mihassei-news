@@ -179,18 +179,24 @@ test("real catalogs produce only each adult's small whitelisted context", () => 
 });
 
 const REF = "e1ba82ef867f547039c766e20ed8c2c6c50e21d1";
+const handoffHeading = '<a id="weekly-stock-handoff"></a>\n\n- **第3号** — 掲載順';
+const sayaHandoff = "- **[凪野さや](https://veripsa.com/photo/models/nagino-saya/)** — 原本07の受渡し。";
 function reader(input, wrap = value => value) {
   const storyPath = "content/photo_stories/" + input.modelId + ".json";
-  const calls = [], blobs = { [storyPath]: "c".repeat(40), "content/photo_issues.json": "a".repeat(40), "content/photo_stories.json": "b".repeat(40) };
+  const calls = [], blobs = { [BRIEF]: "d".repeat(40), [storyPath]: "c".repeat(40), "content/photo_issues.json": "a".repeat(40), "content/photo_stories.json": "b".repeat(40) };
   return { calls, blobs, fetchFile: async args => {
     calls.push(args);
+    if (args.path === BRIEF) {
+      const content = input.brief ?? [handoffHeading, sayaHandoff].join("\n");
+      return wrap({ content, encoding: "utf-8", path: BRIEF, sha: blobs[BRIEF] });
+    }
     return wrap({ content: JSON.stringify(args.path === storyPath ? (input.stream || { schema_version: 1, stories: [] }) :
       args.path.endsWith("photo_issues.json") ? input.catalog : input.stories),
       encoding: "utf-8", sha: blobs[args.path], display_title: path.basename(args.path) });
   } };
 }
 
-test("read uses the person’s stream and two fixed-repository UTF-8 fetches at one immutable ref", async () => {
+test("read fetches only fixed story, catalog and weekly sources at one immutable ref", async () => {
   const input = fixture();
   for (const wrap of [value => value, value => ({ result: value }),
     value => ({ content: [{ type: "text", text: "Action completed." }], structuredContent: value, isError: false })]) {
@@ -198,10 +204,10 @@ test("read uses the person’s stream and two fixed-repository UTF-8 fetches at 
     const result = await context.read({ fetchFile: transport.fetchFile, ref: REF, modelId: input.modelId, now: NOW });
     assert.deepEqual(result.source, { repository: "RollNuts/mihassei-news", ref: REF, story_path: "content/photo_stories/" + input.modelId + ".json", weekly_handoff: WEEKLY, blob_shas: transport.blobs });
     assert.deepEqual(result.photos, context.build(input).photos);
-    assert.equal(transport.calls.length, 3);
+    assert.equal(transport.calls.length, 4);
     assert(transport.calls.every(args => args.repository_full_name === "RollNuts/mihassei-news"
       && args.ref === REF && args.encoding === "utf-8" && Object.keys(args).length === 4));
-    assert.deepEqual(transport.calls.map(args => args.path), ["content/photo_issues.json", "content/photo_stories.json", result.source.story_path]);
+    assert.deepEqual(transport.calls.map(args => args.path), ["content/photo_issues.json", "content/photo_stories.json", result.source.story_path, BRIEF]);
   }
 });
 
@@ -225,7 +231,7 @@ test("read fails closed for provider errors, unsupported encodings and incomplet
     value => ({ ...value, content: "{broken" })]) {
     const transport = reader(input, wrap);
     await assert.rejects(context.read({ fetchFile: transport.fetchFile, ref: REF, modelId: input.modelId, now: NOW }));
-    assert.equal(transport.calls.length, 3);
+    assert.equal(transport.calls.length, 4);
   }
   await assert.rejects(context.read({ fetchFile: async () => { throw Error("unavailable"); },
     ref: REF, modelId: input.modelId, now: NOW }), /fetch_file failed/);
@@ -256,6 +262,7 @@ test("daily creator reads both story streams, omits the catalog on a recorded JS
   const transport = reader(input);
   const result = await context.read({ ...args, fetchFile: transport.fetchFile });
   assert.equal(result.verification, "story_records_only");
+  assert.deepEqual(result.weekly_handoff, { status: "found", handoff: "原本07の受渡し。" });
   assert.equal(result.weekly_stock_status, "not_checked");
   assert.equal(result.source.weekly_handoff, WEEKLY);
   assert.equal(result.source.ref, REF);
@@ -265,7 +272,7 @@ test("daily creator reads both story streams, omits the catalog on a recorded JS
   assert.equal(result.open_prs, "unknown");
   assert.equal(result.image_bytes_verified, false);
   assert.equal(Object.hasOwn(result, "photos"), false);
-  assert.deepEqual(transport.calls.map(call => call.path), ["content/photo_stories.json", result.source.story_path]);
+  assert.deepEqual(transport.calls.map(call => call.path), ["content/photo_stories.json", result.source.story_path, BRIEF]);
   assert.deepEqual(Object.keys(result.source.blob_shas).sort(), transport.calls.map(call => call.path).sort());
   const compactReader = reader(input);
   assert.deepEqual(await context.read({ ...args, fetchFile: compactReader.fetchFile, compactPhotos: true }), result);
@@ -290,8 +297,9 @@ test("on a new JST day daily mode returns the same full input without rereading 
   assert.deepEqual(daily, full);
   assert.equal(daily.today_has_record, false);
   assert.equal(daily.weekly_stock_status, "not_checked");
-  assert.equal(transport.calls.length, 3);
-  assert.equal(new Set(transport.calls.map(call => call.path)).size, 3);
+  assert.deepEqual(daily.weekly_handoff, { status: "found", handoff: "原本07の受渡し。" });
+  assert.equal(transport.calls.length, 4);
+  assert.equal(new Set(transport.calls.map(call => call.path)).size, 4);
   assert(transport.calls.every(call => call.ref === REF));
 });
 
@@ -362,4 +370,75 @@ test("unreadable, unrecognized and ambiguous weekly handoffs never imply empty s
     assert.equal(result.handoff, undefined);
   }
   await assert.rejects(context.readWeeklyHandoff({ ref: "main", modelName: "汐羽りお", fetchFile: () => assert.fail() }), /immutable/);
+});
+
+test("daily handoffs use only this profile ID and a weekly failure leaves the story usable", async () => {
+  const input = fixture(), args = { ref: REF, modelId: input.modelId, now: NOW, skipIfRecorded: true };
+  const other = "- **[汐羽りお](https://veripsa.com/photo/models/shioba-rio/)の繰越** — 凪野さやと別件。";
+  for (const [rows, expected] of [
+    [[other], { status: "not_listed" }],
+    [[sayaHandoff, other], { status: "found", handoff: "原本07の受渡し。" }],
+    [[sayaHandoff, sayaHandoff], { status: "unverified", reason: "duplicate_model_handoff" }],
+    [["- **凪野さや** — 引継ぎ。"], { status: "found", handoff: "引継ぎ。" }],
+    [[sayaHandoff, "- **凪野さやの繰越** — 同じ本人。"], { status: "unverified", reason: "duplicate_model_handoff" }],
+    [[sayaHandoff, sayaHandoff.replace("nagino-saya", "shioba-rio")], { status: "unverified", reason: "duplicate_model_handoff" }],
+    [[sayaHandoff.replace("veripsa.com", "invalid.example")], { status: "unverified", reason: "weekly_creator_unverified" }]
+  ]) {
+    input.brief = [handoffHeading, ...rows].join("\n");
+    for (const stories of [[], [story(input, 1, NOW)]]) {
+      input.stories.stories = stories;
+      const report = await context.read({ ...args, fetchFile: reader(input).fetchFile });
+      assert.deepEqual(report.weekly_handoff, expected);
+      assert.equal(report.today_has_record, stories.length > 0);
+      assert.equal(report.weekly_stock_status, "not_checked");
+    }
+  }
+  const transport = reader(input, file => file.path === BRIEF ? { isError: true } : file);
+  const unavailable = await context.read({ ...args, fetchFile: transport.fetchFile });
+  assert.deepEqual(unavailable.weekly_handoff, { status: "unverified", reason: "weekly_file_unavailable" });
+  assert.equal(unavailable.source.blob_shas[BRIEF], undefined);
+  assert.equal(unavailable.today_has_record, true);
+});
+
+test("display names and profile IDs find the same carryover in linked handoffs", async () => {
+  const input = fixture();
+  input.brief = [handoffHeading, "- **[汐羽りお](https://veripsa.com/photo/models/shioba-rio/)の繰越** — 次号用に06を確認。"].join("\n");
+  for (const owner of [{ modelName: "汐羽りお" }, { modelId: "shioba-rio" }]) {
+    const report = await context.readWeeklyHandoff({ ...owner, ref: REF, fetchFile: reader(input).fetchFile });
+    assert.equal(report.status, "found");
+    assert.equal(report.handoff, "次号用に06を確認。");
+  }
+});
+
+test("weekly profile links assign each real handoff to its named creator", async () => {
+  const root = path.join(__dirname, "..");
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, "content/photo_issues.json"), "utf8"));
+  const content = fs.readFileSync(path.join(root, BRIEF), "utf8");
+  const fetchFile = async ({ path }) => ({ path, content: path === BRIEF ? content : JSON.stringify(catalog),
+    encoding: "utf-8", sha: REF });
+  for (const { id, name } of catalog.models) {
+    const byId = await context.readWeeklyHandoff({ fetchFile, ref: REF, modelId: id });
+    const byName = await context.readWeeklyHandoff({ fetchFile, ref: REF, modelName: name });
+    assert.notEqual(byId.status, "unverified", id);
+    assert.equal(byId.status, byName.status, name);
+    assert.equal(byId.handoff, byName.handoff, name);
+  }
+});
+
+
+test("mixed legacy and linked weekly assignments share the catalog read on both daily paths", async () => {
+  const input = fixture(), args = { ref: REF, modelId: input.modelId, now: NOW, skipIfRecorded: true };
+  input.brief = [handoffHeading, "- **汐羽りおの繰越** — 他の本人。", sayaHandoff].join("\n");
+  for (const stories of [[], [story(input, 1, NOW)]]) {
+    input.stories.stories = stories;
+    const transport = reader(input);
+    const report = await context.read({ ...args, fetchFile: transport.fetchFile });
+    assert.deepEqual(report.weekly_handoff, { status: "found", handoff: "原本07の受渡し。" });
+    assert.equal(transport.calls.filter(row => row.path === "content/photo_issues.json").length, 1);
+    assert.equal(report.today_has_record, stories.length > 0);
+  }
+  const unavailable = reader(input, file => file.display_title === "photo_issues.json" ? { isError: true } : file);
+  const result = await context.read({ ...args, fetchFile: unavailable.fetchFile });
+  assert.equal(result.today_has_record, true);
+  assert.deepEqual(result.weekly_handoff, { status: "unverified", reason: "weekly_creator_unverified" });
 });

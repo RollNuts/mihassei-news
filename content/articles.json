@@ -1,5 +1,71 @@
 [
   {
+    "slug": "factory-improvement-design-license",
+    "category": "経済",
+    "flash": "町工場の工夫に設計使用料",
+    "art": "generic",
+    "fiction_company": "梢折機工（架空）",
+    "fiction_at": "2031-11-30T08:06:00+09:00",
+    "published_at": "2026-11-30T08:06:00+09:00",
+    "publication_slot": "2026-11-30T07:30:00+09:00",
+    "title": "町工場、作業台の工夫を他社へ販売　部品を作らない日にも設計使用料",
+    "summary": "2031年、梢折機工の町工場が、重い部品箱を持ち上げずに傾けられる作業台の設計を別の工場に販売した。買い手は自社の箱に合わせた設計データから現地で作業台を組み立て、考案した町工場には使用料が入った。",
+    "paragraphs": [
+      "30日朝、金属加工会社の梢折機工で、工場長が一枚の納品書を手にした。取引先は数百キロ離れた食品機械の工場だが、今朝は発送する部品がない。販売したのは、重い部品箱を持ち上げずに中身を取り出せる作業台の設計だった。買い手の工場では前日に台が組み上がり、作業員が箱を載せたまま傾けて、奥に残った部品を手前へ寄せた。",
+      "梢折機工では従業員が数年前、箱を傾ける台を端材と市販の部品で作った。工場ではこうした身近な工夫を展示会で紹介することもあったが、他社が実際に使うには箱の大きさや重量に合わせて設計し直す必要があった。2031年には、部品の寸法や耐荷重を付けた立体設計データを工場間で交換し、買い手の条件で動きを試せる仕組みが広がっている。梢折機工は台の構造を公開可能な部分だけデータにし、設計の販売を始めた。",
+      "今回の買い手は自社の箱の寸法と最大重量を送り、梢折機工が台の幅と傾く角度を調整した。買い手は設計データを基に近隣の加工業者へ製作を依頼し、組み立て後に空箱と荷重を載せた試験を行った。仮想の試験だけでは分からない摩擦やがたつきがあるため、現物の安全確認は買い手側の技術者が担当した。",
+      "従来の電動リフトを購入すれば別の重量物にも使えるが、この工場で必要だったのは決まった大きさの箱から部品を取り出す作業だけだった。既に使っている箱と市販部品で製作できるため、買い手は専用の動力設備を追加しない方式を選んだ。梢折機工は設計の調整と不具合の相談を引き受け、使用台数に応じて代金を受け取る。買い手は製作費と点検費を負担し、製造工程の変更で箱が変われば改めて適合を確かめる。",
+      "梢折機工は今回の売上の一部を考案者の改善報奨金に回した。工場長は、加工品の受注が少ない時期にも現場で蓄えた知恵を売る仕事を育てたいという。朝礼の後、考案者は取引先から届いた組み立て済みの台の写真を同僚に見せた。自社で作った青い台と同じ仕掛けが、遠くの工場では黄色い台になって動いていた。"
+    ],
+    "source": {
+      "kind": "企業の公式発表",
+      "publisher": "住友理工",
+      "published_at": "2026-11-18T00:00:00+09:00",
+      "url": "https://www.sumitomoriko.co.jp/news/2026/n51910889.html",
+      "topic": "2026年11月18日、住友理工は11月25〜26日の第31回からくり改善くふう展へ、従業員が考案した国内外の5作品を出展すると発表した。製品箱の扱いを楽にする仕掛けなどを紹介。2031年の梢折機工、作業台、設計販売と取引は創作。"
+    },
+    "scene_prompt": "Horizontal 16:9 realistic Japanese local newspaper documentary photograph inside a small metalworking workshop, a modest blue metal tilting parts-bin workbench with a rectangular gray parts box supported in its cradle, adult worker in plain work clothes showing a colleague a printed photograph of a yellow counterpart workbench, ordinary workshop benches and tools, natural morning light, no legible writing, no logos, plausible real mechanical equipment, not science fiction.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "町工場",
+      "ものづくり",
+      "人手不足"
+    ],
+    "satire_tags": [],
+    "x_tags": [
+      "町工場",
+      "ものづくり"
+    ],
+    "x_tickers": [],
+    "reader_interest": "work_money_tech",
+    "editorial_lane": "social_life",
+    "editorial_form": "feature",
+    "editorial_tone": "plausible_future",
+    "editorial_payoff": "visible_result",
+    "editorial_signature": {
+      "present": "製造現場の従業員が考案した改善装置を企業間の展示会で紹介する活動がある",
+      "target": "町工場の現場改善ノウハウの設計販売",
+      "action": "町工場が別の工場の部品箱に合わせて作業台の設計を調整しデータを販売する",
+      "outcome": "買い手の地元で同じ仕掛けの台が組み上がり町工場に設計使用料と考案者への報奨金が生じる"
+    },
+    "reader_clarity": {
+      "who": "町工場",
+      "action": "自社で考案した部品箱用の作業台の設計を他社へ販売する",
+      "oddity": "現物を発送せず買い手の工場近くで台が製作され、考案した工場が設計使用料を得る"
+    },
+    "behavior_basis": {
+      "motive": "加工品の注文以外にも現場の改善から収入を得たい町工場と専用作業の負担を減らしたい買い手",
+      "ordinary_alternative": "電動リフトを購入するか自社で作業台を一から設計する",
+      "why_not": "既存の箱と市販部品を使い必要な作業に絞った設計で動力設備を追加しなくてよい",
+      "evidence_quote": "既に使っている箱と市販部品で製作できるため、買い手は専用の動力設備を追加しない方式を選んだ。"
+    },
+    "plausibility_basis": {
+      "present_signal": "2026年の製造現場改善展では従業員考案の実装済み装置が紹介される",
+      "continuation_force": "現場の人手不足と既製機械だけでは対応しにくい作業、部品寸法と荷重情報を伴う設計データ交換の普及が設計取引を支える",
+      "future_result": "自社の作業改善が他社の現地製作につながり町工場は設計使用料を得る"
+    }
+  },
+  {
     "slug": "city-bus-contract-sells-evening-power",
     "category": "政治",
     "flash": "バスの運行と給電を一括契約",

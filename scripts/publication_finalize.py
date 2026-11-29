@@ -343,7 +343,7 @@ def verify_editorial_revision(root, revision, base, head):
     return {"status": "verified", "merge_sha": revision, "public_revision": actual}
 
 
-def dispatch(api, revision, *, previous_main=None):
+def dispatch(api, revision, *, previous_main=None, source=None):
     revision = sha(revision)
     current = sha(api.get("/git/ref/heads/main")["object"]["sha"])
     # A confirmed merge can reach the ref reader after the PUT response.
@@ -356,7 +356,13 @@ def dispatch(api, revision, *, previous_main=None):
     if current != revision:
         comparison = api.get(f"/compare/{revision}...{current}?per_page=1")
         require(comparison.get("status") == "ahead", "Merged revision is not on main")
-    api.request("POST", VERIFY, {"ref": "main", "inputs": {"expected_sha": revision}})
+    inputs = {"expected_sha": revision}
+    # A merge made by GITHUB_TOKEN does not trigger another pull_request_target
+    # run. Carry the opt-in on this already-required public verification.
+    if source and (source.get("body") or "").splitlines().count("<!-- reviewed-photo-ready -->") == 1:
+        if approval(source)["kind"] == "news" and re.search(r"^<!-- photo-recovery(?::[1-9][0-9]*)? -->\r?$", source["body"], re.M):
+            inputs["reviewed_photo_source"] = str(source["number"])
+    api.request("POST", VERIFY, {"ref": "main", "inputs": inputs})
     return {"status": "verification_dispatched", "merge_sha": revision}
 
 
@@ -439,7 +445,7 @@ def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, vali
         # legacy result unbound rather than attesting the supplied run/attempt.
         if docs_only:
             return {"status": "already_merged", "pr": number, "merge_sha": sha(pr["merge_commit_sha"])}
-        return dispatch(api, pr["merge_commit_sha"])
+        return dispatch(api, pr["merge_commit_sha"], source=pr)
     merge_states = {"clean"} if docs_only else {"clean", "unstable"}
     pr = await_mergeability(api, number, pr, expected_head, attestation)
     # An optional failed finalizer can itself leave a conflict-free PR unstable.
@@ -518,7 +524,7 @@ def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, vali
     # workflow_run uses trusted-main metadata, not the reviewed PR head. Bind
     # the completed operation to exactly the PR and CI attempt checked above.
     verification = (verify_editorial_revision(root, result["sha"], current, expected_head) if docs_only
-                    else dispatch(api, result["sha"], previous_main=current))
+                    else dispatch(api, result["sha"], previous_main=current, source=fresh))
     return {**verification, "pr": number, "head": expected_head,
             "ci_run_id": run_id, "ci_run_attempt": run["run_attempt"]}
 

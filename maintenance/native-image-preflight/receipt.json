@@ -3,9 +3,9 @@
   "kind": "native_image_transport_preflight",
   "status": "probe_only_not_an_article_candidate",
   "repository": "RollNuts/mihassei-news",
-  "candidate_identity": "faae294d1ec2e4c588c568f6265a217f0a3fbd00fa89caa7f01c698a95a4e03b",
-  "logical_run_id": "news-photo-v1:74b2885633ed7e8d297e954d31e4f5fd6e1e9c8f7fc6e12b63412f59e130e487",
-  "observed_at": "2026-11-29T11:05:01.166Z",
+  "candidate_identity": "e7eb13abe8146660360206001cf2fb8cb397347f7ed14234bbafd5070716a1f8",
+  "logical_run_id": "news-photo-v1:95c00d6af605c4af45f947c1664b5e29e51e7e638cc8b30316db84328c56afd4",
+  "observed_at": "2026-11-29T23:06:27.854Z",
   "route": "PNG data URL in this code runtime to GitHub candidate storage",
   "probe_source_ref": "RollNuts/mihassei-news@3fc967e9e856c1e80d8336dbf8cebbbe3d11df7d:assets/editorial-scenes/robot-job-hopping.png",
   "source": {
@@ -17,11 +17,11 @@
     "bytes": 84865
   },
   "baseline": {
-    "commit_sha": "7cec47d46c4485812614f17334961605c6addf8c",
+    "commit_sha": "31843edb704dd9bca0cdde6e15799aacf2adc9e2",
     "protected_hashes": {
-      "content/articles.json": "0e85a46c7b533604ca5b972e2b1e96df18fa6c6379793c2aa6012dcc197cd51e",
-      "assets/generated/manifest.json": "d17c7995f18696ef27372efa0960ba0098829f45044ace5ec2de1722e2c47d8f",
-      "content/visual_reviews.json": "e9bcd09869cef4ebb06672c4ae5db81f1694e616a5b80d3bced745eb5a20e5ed"
+      "content/articles.json": "d25204cea159365981b2376727107a8c8951848c8c04850a4d2d8be30941db64",
+      "assets/generated/manifest.json": "f5240628312d41e2e1d68f9d8f76c37c8a44ffd2876a71c51e28a74eeda6abd2",
+      "content/visual_reviews.json": "9024af6a30d060d088d19950e6ed362517be0bf629ee267919a5f4f57b0f0540"
     }
   }
 }

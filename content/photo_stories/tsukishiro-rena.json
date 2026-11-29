@@ -150,6 +150,21 @@
         "cut_id": "06",
         "image_sha256": "f727f735b32d61efd56a395f1928a7fe32e8e2d0b7913e04f4f172c52e9c11ef"
       }
+    },
+    {
+      "id": "tsukishiro-rena-post-20261129211325953000",
+      "model_id": "tsukishiro-rena",
+      "published_at": "2026-11-29T21:13:25.953+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "帰宅してマフラーを椅子に掛けたら、背もたれが急に人の肩みたいに見えた。今夜はそこに置いておくことにした。",
+      "source": {
+        "issue_slug": "november-sea-and-city-rena-003",
+        "cut_id": "05",
+        "image_sha256": "49e19241d819cc4d1dc9ee37b71129026efd409a4162333bab733ef5edcf7480"
+      }
     }
   ]
 }

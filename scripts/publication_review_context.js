@@ -135,8 +135,8 @@ var PublicationReviewContext = (function () {
       && (pr.body === null || typeof pr.body === "string"), "Invalid open main PR");
     return [pr.number, pr.head.sha, pr.draft, pr.head?.repo?.full_name, pr.body];
   }
-  function handoff(pr, kinds = ["news", "market"]) {
-    const body = pr.body || "", blocks = [...body.matchAll(/<!-- publication-finalize\s*\n([\s\S]*?)\n-->/g)];
+  function publicationClaim(body, kinds) {
+    const blocks = [...body.matchAll(/<!-- publication-finalize\s*\n([\s\S]*?)\n-->/g)];
     if (!body.includes("<!-- publication-finalize")) return "absent";
     if (blocks.length !== 1) return "invalid";
     let claim;
@@ -159,6 +159,11 @@ var PublicationReviewContext = (function () {
         || !Object.entries(claim.article_sha256).every(([slug, hash]) =>
           matches(SLUG, slug) && matches(HASH, hash))))
       return "invalid";
+    return claim;
+  }
+  function handoff(pr, kinds = ["news", "market"]) {
+    const claim = publicationClaim(pr.body || "", kinds);
+    if (!object(claim)) return claim;
     return claim.approved_head === pr.head.sha ? "current_head_claim" : "stale";
   }
   async function read({ fetchFile, fetchRepository, ref, limit = 3, photoReport } = {}) {
@@ -476,12 +481,46 @@ var PublicationReviewContext = (function () {
       lookup.source_pr_updated_at = pr.updated_at;
     return lookup;
   }
+  // A body marker is a discovery hint. The publisher revalidates the author,
+  // source PR, immutable receipt, image bytes, review and fresh write guards.
+  function readyPhotoPointer(body, row) {
+    if (row.status !== "missing" || typeof body !== "string") return null;
+    const markers = [...body.matchAll(/^<!-- reviewed-photo-ready -->\r?$/gm)];
+    if (markers.length !== 1) return null;
+    // Source owners may append the marker after an existing packet. Match
+    // the same single candidate/review document the publisher will consume.
+    let record;
+    for (const block of body.matchAll(/^```json[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*\r?$/gm)) {
+      let value;
+      try { value = JSON.parse(block[1]); } catch (_) { return null; }
+      if (!(value?.review || value?.candidate?.commit_sha && value.plan)) continue;
+      if (record) return null;
+      record = value;
+    }
+    if (!record) return null;
+    const plan = record?.plan, candidate = record?.candidate, review = record?.review;
+    const directory = "maintenance/native-image-candidates/" + row.slug;
+    const prefix = "native-image-candidate/" + row.slug + "/" + row.article_sha256.slice(0, 16) + "-";
+    if (plan?.repository !== REPOSITORY || plan.slug !== row.slug || plan.articleSha256 !== row.article_sha256
+        || plan.directory !== directory || !matches(HASH, plan.identity) || typeof plan.branch !== "string"
+        || !plan.branch.startsWith(prefix) || !matches(/^[a-f0-9]{12}$/, plan.branch.slice(prefix.length))
+        || candidate?.branch !== plan.branch || candidate.jpeg_path !== directory + "/candidate.jpg"
+        || !matches(GIT, candidate.commit_sha) || !matches(HASH, candidate.jpeg_sha256)
+        || !matches(HASH, candidate.receipt_sha256) || !matches(HASH, candidate.source_sha256)
+        || review?.decision !== "accepted" || review.article_sha256 !== row.article_sha256
+        || review.image_sha256 !== candidate.jpeg_sha256 || typeof review.note !== "string" || !review.note.trim()
+        || !matches(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/, review.reviewed_at)
+        || !Number.isFinite(Date.parse(review.reviewed_at))) return null;
+    return { candidate_commit: candidate.commit_sha, image_sha256: candidate.jpeg_sha256,
+      next_operation: "VerifiedPhotoPR.openVerifiedPhotoPR" };
+  }
   // A merged news PR can still own its missing photograph. A source pointer
   // does not grant generation, adoption, or permission to write.
-  async function readPhotoHandoffs({ fetchRepository, fetchFile, ref, report, offset = 0, batchSize = 4 } = {}, readBudget = 14) {
+  async function readPhotoHandoffs({ fetchRepository, fetchFile, ref, report, slug, offset = 0, batchSize = 4 } = {}, readBudget = 14) {
     try {
       require(typeof fetchRepository === "function" && matches(GIT, ref)
         && Number.isInteger(readBudget) && readBudget >= 1 && readBudget <= 14
+        && (slug === undefined || matches(SLUG, slug) && offset === 0)
         && Number.isSafeInteger(offset) && offset >= 0 && Number.isInteger(batchSize) && batchSize >= 1 && batchSize <= 4,
           "Invalid photograph lookup");
       let operations = 0;
@@ -496,7 +535,44 @@ var PublicationReviewContext = (function () {
           && ["missing", "pending", "rejected"].includes(row.status), "Invalid photograph inventory row");
         seen.add(row.slug);
       }
-      const rows = report.photo_followup.filter(row => row.status !== "rejected");
+      if (slug !== undefined) {
+        const target = report.photo_followup.find(row => row.slug === slug);
+        require(target, "Requested slug is absent from the pinned photograph follow-up");
+        require(target.status !== "rejected", "Requested photograph remains rejected");
+      }
+      let rows = report.photo_followup.filter(row => row.status !== "rejected" && (slug === undefined || row.slug === slug));
+      const searchLimit = 8;
+      async function findSources(row, includeReady = false) {
+        const source = '"photo-recovery" AND "' + row.article_sha256 + '"';
+        const terms = includeReady ? '((' + source + ') OR "reviewed-photo-ready")' : '"photo-recovery" "' + row.article_sha256 + '"';
+        const query = "repo:" + REPOSITORY + " is:pr is:merged base:main in:body " + terms;
+        const hits = await get("https://api.github.com/search/issues?q=" + encodeURIComponent(query)
+          + "&per_page=" + searchLimit + (includeReady ? "&sort=updated&order=desc" : ""));
+        require(hits.incomplete_results === false && Number.isSafeInteger(hits.total_count)
+          && hits.total_count >= 0 && Array.isArray(hits.items) && hits.items.length === Math.min(searchLimit, hits.total_count),
+          "Incomplete handoff search");
+        return hits;
+      }
+      let firstSearch, priority;
+      if (slug === undefined && offset === 0 && batchSize === 4 && rows.length > 3) {
+        const hits = await findSources(rows[0], true);
+        for (const hit of hits.items) {
+          if (!["OWNER", "MEMBER", "COLLABORATOR"].includes(hit.author_association)
+              || !/^<!-- photo-recovery(?::[1-9][0-9]*)? -->\r?$/m.test(hit.body || "")) continue;
+          const claim = publicationClaim(typeof hit.body === "string" ? hit.body : "", ["news"]);
+          const row = rows.find(r => claim?.article_sha256?.[r.slug] === r.article_sha256 && readyPhotoPointer(hit.body, r));
+          if (row) {
+            // A targeted page leaves the ordinary numeric cursor unchanged.
+            // Its exact SHA query below still catches duplicate source owners.
+            priority = { number: hit.number, pointer: readyPhotoPointer(hit.body, row) };
+            rows = [row]; slug = row.slug; break;
+          }
+        }
+        // With no marked or unseen hits the union is exactly the first SHA
+        // search. Otherwise run the narrow search and keep its ambiguity rules.
+        if (!priority && hits.total_count <= searchLimit
+            && !hits.items.some(hit => (hit.body || "").includes("reviewed-photo-ready"))) firstSearch = hits;
+      }
       let selected = [];
       const attention = [];
       let cursor = offset;
@@ -515,34 +591,44 @@ var PublicationReviewContext = (function () {
         open = await listOpen();
         ownerFiles = [];
         for (const pr of open) {
-          const changes = await get(API + "/pulls/" + pr.number + "/files?per_page=100");
-          require(Array.isArray(changes) && changes.length < 100 && changes.every(f => typeof f.filename === "string"),
-            "Incomplete open PR files");
+          // GitHub's first compare page contains the full file list (up to 300)
+          // and the merge base, including when main has advanced past the fork.
+          const diff = await get(API + "/compare/" + ref + "..." + pr.head.sha + "?per_page=1");
+          const base = diff.merge_base_commit?.sha, changes = diff.files;
+          require(diff.base_commit?.sha === ref && matches(GIT, base) && Array.isArray(changes)
+            && changes.length < 100 && changes.every(f => typeof f?.filename === "string"
+              && (!["renamed", "copied"].includes(f.status) || typeof f.previous_filename === "string")),
+            "Incomplete open PR comparison");
           const paths = new Set(changes.flatMap(f => [f.filename, f.previous_filename].filter(Boolean)));
           const common = Object.keys(shared).filter(path => paths.has(path));
-          if (common.length) comparisonReads += 1 + 2 * common.length; // merge base, then before/after per catalog
-          ownerFiles.push({ pr, paths, common });
+          comparisonReads += 2 * common.length; // before/after per catalog
+          ownerFiles.push({ pr, base, paths, common });
         }
       }
       for (; cursor < rows.length && cursor < offset + batchSize && selected.length < 3; cursor++) {
         if (selected.length) await loadOwnerFiles();
         // Budget the next search + PR, any outstanding owner comparisons, and final identity reads.
         const finishReads = ownerFiles ? comparisonReads + 2 : (checkRef !== ref ? 3 : 1);
-        if (operations + 2 + finishReads > readBudget) {
+        if (operations + (firstSearch ? 1 : 2) + finishReads > readBudget) {
           require(cursor > offset, "Photo read budget reached before checking a handoff");
           break;
         }
         const row = rows[cursor];
-        const query = "repo:" + REPOSITORY + ' is:pr is:merged base:main in:body "photo-recovery" "' + row.article_sha256 + '"';
-        const hits = await get("https://api.github.com/search/issues?q=" + encodeURIComponent(query) + "&per_page=2");
-        require(hits.incomplete_results === false && Number.isSafeInteger(hits.total_count)
-          && hits.total_count >= 0 && Array.isArray(hits.items) && hits.items.length === Math.min(2, hits.total_count), "Incomplete handoff search");
+        const hits = firstSearch || await findSources(row);
+        firstSearch = undefined;
         const source = { slug: row.slug, article_sha256: row.article_sha256, status: row.status };
-        if (hits.total_count !== 1) {
-          attention.push({ ...source, reason: hits.total_count ? "ambiguous_source_pr" : "source_pr_not_found" });
+        // A later edition can quote the missing photo's SHA in its own handoff.
+        // Only discard a hit with an explicit valid approval for other content.
+        // Incomplete search pages and unreadable approvals stay ambiguous.
+        const sources = hits.total_count > 1 && hits.total_count <= searchLimit ? hits.items.filter(hit => {
+          const claim = publicationClaim(typeof hit.body === "string" ? hit.body : "", ["news"]);
+          return !object(claim) || claim.article_sha256[row.slug] === row.article_sha256;
+        }) : hits.items;
+        if (hits.total_count > searchLimit || sources.length !== 1) {
+          attention.push({ ...source, reason: sources.length ? "ambiguous_source_pr" : "source_pr_not_found" });
           continue;
         }
-        const number = hits.items[0].number;
+        const number = sources[0].number;
         require(Number.isSafeInteger(number) && number > 0, "Invalid handoff PR number");
         const pr = await get(API + "/pulls/" + number);
         if (pr.number !== number || pr.state !== "closed" || pr.merged !== true
@@ -558,7 +644,12 @@ var PublicationReviewContext = (function () {
           const approval = JSON.parse(pr.body.match(/<!-- publication-finalize\s*\n([\s\S]*?)\n-->/)[1]);
           if (approval.article_sha256[row.slug] === row.article_sha256) {
             const original = originalPhotoLookup(pr, row);
-            selected.push({ ...source, pr: number, head: pr.head.sha, ...(original && { original_lookup: original }) });
+            const ready = readyPhotoPointer(pr.body, row);
+            if (priority && (priority.number !== number || !ready || ready.candidate_commit !== priority.pointer.candidate_commit
+                || ready.image_sha256 !== priority.pointer.image_sha256)) {
+              attention.push({ ...source, pr: number, reason: "ready_candidate_changed" });
+            } else selected.push({ ...source, pr: number, head: pr.head.sha, ...(original && { original_lookup: original }),
+              ...(ready && { ready_candidate: ready }) });
           } else attention.push({ ...source, pr: number, reason: "source_article_sha_mismatch" });
         }
       }
@@ -577,7 +668,7 @@ var PublicationReviewContext = (function () {
           require(shared[path].every(field => object(data[field])), "Invalid open photograph records");
           return slug => shared[path].map(field => data[field][slug] ?? null);
         }
-        for (const { pr, paths, common } of ownerFiles) {
+        for (const { pr, base, paths, common } of ownerFiles) {
           const mark = row => { if (!occupied.has(row.slug)) attention.push({
             slug: row.slug, reason: "open_owner", pr: pr.number }); occupied.add(row.slug); };
           const declared = new Set([...(pr.body || "").matchAll(/^[ *-]*(?:対象\s*slug|slug)\s*[:：]\s*`?([a-z0-9-]+)`?[ *]*$/gmi)].map(m => m[1]));
@@ -588,8 +679,6 @@ var PublicationReviewContext = (function () {
                 || path.includes("/" + row.slug + "/"))) mark(row);
           }
           if (!common.length || occupied.size === selected.length) continue;
-          const base = (await get(API + "/compare/" + pr.base.sha + "..." + pr.head.sha + "?per_page=1")).merge_base_commit?.sha;
-          require(matches(GIT, base), "Open PR merge base unavailable");
           for (const path of common) {
             const before = await recordMap(path, base), after = await recordMap(path, pr.head.sha);
             for (const row of selected.filter(r => !occupied.has(r.slug))) {
@@ -610,8 +699,10 @@ var PublicationReviewContext = (function () {
       }
       const main = await get(API + "/git/ref/heads/main");
       require(main.object?.sha === ref, "Main moved during photograph lookup");
-      return { status: "checked", check_sha: checkRef, selected: selected.sort((a, b) => a.pr - b.pr), attention,
-        next_offset: cursor < rows.length ? cursor : null, may_generate: false };
+      return { status: "checked", check_sha: checkRef, selected: selected.sort((a, b) =>
+        Number(!!b.ready_candidate) - Number(!!a.ready_candidate) || a.pr - b.pr), attention,
+        ...(priority && { resume_inventory: { batchSize: 3 } }),
+        next_offset: cursor < rows.length ? cursor : null, ...(slug === undefined ? {} : { scoped_slug: slug }), may_generate: false };
     } catch (error) {
       const reason = String(error.message || error);
       if (readBudget < 14 && reason.startsWith("Photo read budget reached"))

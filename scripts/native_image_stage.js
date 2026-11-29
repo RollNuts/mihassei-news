@@ -13,7 +13,7 @@ var NativeImageStage = (function () {
   const CLAIM_BRANCH_PREFIX="native-image-generation-claim/";
   const CLAIM_DIR="maintenance/native-image-generation-claims";
   const CLOUD_WORKFLOW="free-cpu-scenes.yml", JPEG_CAP=1536*1024*1024;
-  const FUTURE_CLOCK_TOLERANCE_MS=1000;
+  const REVIEW_CLOCK_TOLERANCE_MS=1000, CONTROL_CLOCK_TOLERANCE_MS=5000;
   function create({runtime,github,repository,readCloudWorkflow,manifestPatch,controlOnly=false}, compactMetadata=false) {
     if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository))throw Error("Invalid repository");
     const gitMethods = controlOnly ? ["fetch"] : ["fetch_file","create_blob","create_tree","create_commit","create_branch"];
@@ -76,7 +76,7 @@ var NativeImageStage = (function () {
         throw Error("Incomplete GitHub response: "+path.split("?")[0]);
       return typeof raw.content==="string"?JSON.parse(raw.content):raw;
     }
-    async function cloudStatus(){
+    async function cloudStatus(beforeWorkflow){
       let reading="repository";
       try {
         // Visibility and the stop authority are live on every check. Only the
@@ -103,6 +103,11 @@ var NativeImageStage = (function () {
           generatedSnapshot={commitSha,jpegBytes};
         }
         if(generatedSnapshot.jpegBytes>JPEG_CAP)throw Error("Generated JPEG total exceeds 1.5 GiB");
+        if(beforeWorkflow!==undefined){
+          if(!controlOnly||typeof beforeWorkflow!=="function")throw Error("Invalid control-only revision verifier");
+          reading="current photo revision";
+          await beforeWorkflow(commitSha);
+        }
         // Keep this last: a stop-all disables this existing workflow, including
         // while byte conversion, claim creation or candidate recovery is busy.
         reading=readCloudWorkflow?"image control connector":"GitHub image workflow";
@@ -115,8 +120,8 @@ var NativeImageStage = (function () {
           const checked=Date.parse(workflow.checked_at),age=Date.now()-checked;
           if(workflow.version!==1||workflow.repository!==repository||workflow.nonce!==nonce
             ||typeof workflow.checked_at!=="string"||!/(Z|[+-]\d\d:\d\d)$/.test(workflow.checked_at)
-            // The proxy and caller may differ by a fraction of a second.
-            ||!Number.isFinite(checked)||age < -FUTURE_CLOCK_TOLERANCE_MS||age>10000)throw Error("Unverified or stale cloud workflow response");
+            // Separate hosts can differ by seconds. The echoed nonce also binds this reading to this request.
+            ||!Number.isFinite(checked)||age < -CONTROL_CLOCK_TOLERANCE_MS||age>10000)throw Error("Unverified or stale cloud workflow response");
         }else workflow=await fetchJSON("/actions/workflows/"+CLOUD_WORKFLOW);
         if(workflow.path!==".github/workflows/"+CLOUD_WORKFLOW||workflow.state!=="active")
           throw Error("Cloud image workflow is not confirmed active");
@@ -238,12 +243,20 @@ var NativeImageStage = (function () {
       // Read-only preparation for a new article photo. The candidate commit is
       // provenance, never the publication tree or a merge parent. Acceptance
       // must already have been recorded by the person who displayed the images.
-      const {plan:requestedPlan,candidateCommitSha,pullRequestNumber,expectedHeadSha,articleSha256,reviewSource}=input||{};
+      const {plan:requestedPlan,candidateCommitSha,pullRequestNumber,originPullRequestNumber,expectedHeadSha,articleSha256,reviewSource}=input||{};
       checkPlan(requestedPlan);
       const plan={...requestedPlan,protectedHashes:{...requestedPlan.protectedHashes}};
+      const recovery=originPullRequestNumber!==undefined;
+      // Reconstruct an interrupted create-only publication on its original parent.
+      const {existingRecoveryHeadSha, recoveryMainSha}=input;
+      const resume=existingRecoveryHeadSha!==undefined;
+      if(resume&&(!recovery||!GIT.test(existingRecoveryHeadSha)||!GIT.test(recoveryMainSha))
+        ||!resume&&recoveryMainSha!==undefined)throw Error("Invalid existing recovery commit");
+      const prNumber=recovery?originPullRequestNumber:pullRequestNumber;
       if(typeof candidateCommitSha!=="string"||typeof expectedHeadSha!=="string"
         ||!GIT.test(candidateCommitSha)||!GIT.test(expectedHeadSha)
-        ||candidateCommitSha===expectedHeadSha||!Number.isSafeInteger(pullRequestNumber)||pullRequestNumber<1
+        ||candidateCommitSha===expectedHeadSha||!Number.isSafeInteger(prNumber)||prNumber<1
+        ||recovery&&pullRequestNumber!==undefined
         ||articleSha256!==plan.articleSha256||typeof reviewSource!=="string")
         throw Error("Publication preparation requires fixed candidate/PR SHAs, the current article SHA and an actual review source");
       if(typeof manifestPatch?.appendImage!=="function"||typeof manifestPatch?.appendReview!=="function")
@@ -255,16 +268,41 @@ var NativeImageStage = (function () {
         if(!cache.has(key))cache.set(key,read(path,ref,encoding));
         return cache.get(key);
       }
-      async function currentPR(){
-        const pr=await fetchJSON("/pulls/"+pullRequestNumber);
+      async function publicationTarget(){
+        if(recovery){
+          const pr=await fetchJSON("/pulls/"+prNumber+"?read_nonce="+freshNonce());
+          const body=typeof pr.body==="string"?pr.body:"";
+          const blocks=[...body.matchAll(/^<!-- publication-finalize\s*\n([\s\S]*?)\n-->\r?$/gm)];
+          const approval=blocks.length===1?JSON.parse(blocks[0][1]):null;
+          if(pr.number!==prNumber||pr.state!=="closed"||pr.merged!==true||!GIT.test(pr.head?.sha||"")
+            ||pr.base?.repo?.full_name!==repository||pr.base?.ref!=="main"||pr.head.repo?.full_name!==repository
+            ||!["OWNER","MEMBER","COLLABORATOR"].includes(pr.author_association)
+            ||!/^<!-- photo-recovery(?::[1-9][0-9]*)? -->\r?$/m.test(body)
+            ||approval?.version!==1||approval.kind!=="news"||approval.approved_head!==pr.head.sha
+            ||approval.first_read!=="passed"||approval.merge_after_ci!==true
+            ||approval.article_sha256?.[plan.slug]!==articleSha256)
+            throw Error("Merged source PR does not identify the reviewed article for recovery");
+          const branch="photo-recovery/"+plan.slug+"-"+articleSha256.slice(0,12);
+          const [existing]=await matchingHeads(branch);
+          if(resume){
+            if(existing!==existingRecoveryHeadSha)throw Error("Existing recovery branch changed");
+            const saved=await fetchJSON("/git/commits/"+existing);
+            if(saved.sha!==existing||saved.parents?.length!==1||saved.parents[0].sha!==expectedHeadSha)
+              throw Error("Recovery commit is not based on the verified parent");
+          }else if(existing)throw Error("Recovery branch already exists; continue its owner PR");
+          const main=await fetchJSON("/branches/main?read_nonce="+freshNonce());
+          if(main.name!=="main"||main.commit?.sha!==(resume?recoveryMainSha:expectedHeadSha))throw Error("Main changed during photo recovery preparation");
+          return {branch,sourceHead:pr.head.sha};
+        }
+        const pr=await fetchJSON("/pulls/"+prNumber);
         if(pr.number!==pullRequestNumber||pr.state!=="open"||pr.merged===true
           ||pr.head?.sha!==expectedHeadSha||pr.head?.repo?.full_name!==repository
           ||pr.base?.repo?.full_name!==repository||pr.base?.ref!=="main"
           ||typeof pr.head.ref!=="string"||!pr.head.ref||pr.head.ref==="main"
           ||pr.head.ref.startsWith("native-image-"))throw Error("Working publication PR changed or is not an open same-repository PR to main");
-        return pr;
+        return {branch:pr.head.ref,sourceHead:pr.head.sha};
       }
-      const pr=await currentPR(),commit=await fetchJSON("/git/commits/"+expectedHeadSha);
+      const target=await publicationTarget(),commit=await fetchJSON("/git/commits/"+expectedHeadSha);
       if(commit.sha!==expectedHeadSha||!GIT.test(commit.tree?.sha||""))throw Error("Working PR commit/tree response mismatch");
       const tree=await fetchJSON("/git/trees/"+commit.tree.sha+"?recursive=1");
       if(tree.sha!==commit.tree.sha||tree.truncated!==false||!Array.isArray(tree.tree)
@@ -281,7 +319,7 @@ var NativeImageStage = (function () {
         throw Error("Working article or scene changed; publication requires the current reviewed article");
       // These appenders validate duplicate keys and preserve every pre-existing
       // character, including integers beyond JavaScript Number's safe range.
-      const reviewsSource=manifestPatch.appendReview({reviewsSource:current.raw[PROTECTED[2]],slug:plan.slug,reviewSource});
+      const reviewsSource=manifestPatch.appendReview({reviewsSource:current.raw[PROTECTED[2]],slug:plan.slug,reviewSource,atStart:recovery});
       const review=JSON.parse(reviewSource);
       const has=(object,key)=>Object.prototype.hasOwnProperty.call(object,key);
       const manifest=JSON.parse(current.raw[PROTECTED[1]]);
@@ -301,7 +339,7 @@ var NativeImageStage = (function () {
           ||(match[7]!=="Z"&&(Number(match[7].slice(1,3))>23||Number(match[7].slice(4,6))>59)))return NaN;
         return Date.parse(value);
       }
-      if(!Number.isFinite(stamp(review.reviewed_at))||stamp(review.reviewed_at)>Date.now()+FUTURE_CLOCK_TOLERANCE_MS)
+      if(!Number.isFinite(stamp(review.reviewed_at))||stamp(review.reviewed_at)>Date.now()+REVIEW_CLOCK_TOLERANCE_MS)
         throw Error("Visual review needs an actual timezone-qualified review time");
       const saved=await verifyCandidate(plan,candidateCommitSha,undefined,false,true,readFixed),r=saved.receipt,g=r.generation,c2pa=r.source.c2pa;
       const transform={helper:"scripts/native_image_bytes.js",resize:"center-cover-bilinear",alpha_background:"white",width:1200,height:675,jpeg_quality:84};
@@ -326,13 +364,13 @@ var NativeImageStage = (function () {
           candidate_branch:plan.branch,candidate_commit:candidateCommitSha,receipt_path:plan.directory+"/receipt.json",
           receipt_sha256:saved.receipt_sha256,original_png_parts:r.source.parts,
           transport_preflight:g.transport_preflight,generation_claim:g.generation_claim}};
-      const manifestSource=manifestPatch.appendImage({manifestSource:current.raw[PROTECTED[1]],slug:plan.slug,imageSource:JSON.stringify(record,null,2)});
-      const latest=await currentPR();
-      if(latest.head.ref!==pr.head.ref)throw Error("Working publication branch changed during preparation");
-      return {status:"prepared_not_published",repository,pullRequestNumber,branch:pr.head.ref,
+      const manifestSource=manifestPatch.appendImage({manifestSource:current.raw[PROTECTED[1]],slug:plan.slug,imageSource:JSON.stringify(record,null,2),atStart:recovery});
+      const latest=await publicationTarget();
+      if(latest.branch!==target.branch||latest.sourceHead!==target.sourceHead)throw Error("Working publication branch changed during preparation");
+      return {status:"prepared_not_published",repository,...(recovery?{originPullRequestNumber}:{pullRequestNumber}),branch:target.branch,
         expectedHeadSha,baseTreeSha:commit.tree.sha,articleSha256,
         candidate:{commitSha:candidateCommitSha,receiptPath:plan.directory+"/receipt.json",receiptSha256:saved.receipt_sha256,
-          sourcePngSha256:r.source.sha256,jpegSha256:r.jpeg.sha256,jpegBlobSha:r.jpeg.blob_sha},
+          sourcePngSha256:r.source.sha256,jpegSha256:r.jpeg.sha256,jpegBlobSha:r.jpeg.blob_sha,jpegBytes:r.jpeg.bytes},
         files:[{path:publishedPath,mode:"100644",type:"blob",sha:r.jpeg.blob_sha},
           {path:PROTECTED[1],mode:"100644",type:"blob",content:manifestSource},
           {path:PROTECTED[2],mode:"100644",type:"blob",content:reviewsSource}]};

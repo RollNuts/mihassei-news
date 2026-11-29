@@ -243,9 +243,21 @@ const prepared = await stager.preparePublication({
 
 Before any GitHub write, run the existing fresh image guard. Use these three files on the returned **current PR tree**, then follow the existing expected-head non-forced update, readback, CI, and publication-finalize procedure. If the head changes, prepare again against the new head. Do not merge the candidate branch or copy its tree into the publication PR: `source.png.partNNN`, `candidate.jpg`, and `receipt.json` remain retrievable at the original candidate commit. A prepared patch is neither saved nor published, and a successful save is not proof of visible delivery.
 
-If the original article PR has merged, continue its plan and fixed candidate. Check for an existing owner before branching from current `main`. [Photo recovery ownership](VISUAL_OPERATIONS.md#画像の採用条件)
+### Publish a reviewed photo after the article has merged
 
-When the reviewer has a new handoff to record in `docs/DAILY_EDITORIAL_BRIEF.md`, that update can open the recovery PR. For the pump article, the reviewer recorded the original PR, article and image hashes, fixed candidate commit, visual decision and next owner. The next commit added the three public files to the same PR for news photo finalization. [Recovery PR #1041](https://github.com/RollNuts/mihassei-news/pull/1041) · [Publication handoff](OPERATIONS.md#ci公開待機の引継ぎ)
+After visually reviewing the original and final JPEG against the current article, the reviewer updates the existing merged source PR. Preserve the article approval and photo handoff. Keep one fenced JSON record with the original `plan`, the immutable `candidate` (branch, commit, JPEG path, source/JPEG/receipt hashes) and the actual `review`. Add the standalone marker `<!-- reviewed-photo-ready -->` in that edit.
+
+The existing publication workflow prepares the three-file branch and records a GitHub check on the exact commit. It reads the original bytes, verifies the source approval, article, candidate, available storage and current owner, and rechecks the stop state before writing. The reviewer can continue other work during preparation. In the same review run, use the compact opener with the authenticated GitHub connection, the ordinary control-only stager and the source article’s identifiers:
+
+```js
+const result = await VerifiedPhotoPR.openVerifiedPhotoPR({
+  github, stager, sourcePr: selected.pr, slug: selected.slug,
+  articleSha256: selected.article_sha256
+});
+text(result);
+```
+
+Load `scripts/open_verified_photo_pr.js` and `scripts/native_image_stage.js` from the current immutable main revision. Bind the stager with `controlOnly: true` and the live image-control connector. The opener checks the prepared branch and its workflow evidence before opening the ordinary PR. If preparation is still running, check once after it finishes. On interruption the next existing reviewer uses the same source PR. CI, automatic merge and [live publication verification](OPERATIONS.md#ci公開待機の引継ぎ) carry the photo through to readers. If the PR is already open or merged, retain its number. An operator investigating a failed handoff can also call `ReviewedPhotoRecovery.publish({github, stager, readPhotoHandoffs, sourcePr})` from `scripts/recover_reviewed_photo.js` in a runtime with a larger tool budget. It recovers the same branch and PR.
 
 ## Runtime without Node
 
@@ -439,11 +451,18 @@ const handoff = H.create({runtime, github, cloudStatus, readCandidatePng});
 text(await handoff.checkOriginalTransport({route:"file", file:probeSource, offlineProbeCommit:reviewedMainCommit}));
 ```
 
-For the read-only Library route, use this call in place of `checkOriginalTransport`. Set `file` to the actual local path provided by the current authorized export.
+For the Library export, use two fresh cells in place of `checkOriginalTransport`. Load the three helpers and the pinned SHA dependency in each cell (four callbacks). Set `file` to the actual local path from the current authorized export. Save only the small checkpoint between cells.
 
 ```js
-text(await handoff.checkReceivedOriginalTransport({file, issue, commit, receipt_sha256, source_sha256,
-  model_id, source_chat_url}));
+const ref = {file, issue, commit, receipt_sha256, source_sha256, model_id, source_chat_url};
+const pending = await handoff.checkReceivedOriginalTransportStep(ref);
+text(pending); // retain the checkpoint only if status is file_probe_pending
+```
+
+Stop on a blocked result. For `file_probe_pending`, reload the same helpers in the next cell and pass the exact reference and returned checkpoint. Only a `verified` result completes the check.
+
+```js
+text(await handoff.checkReceivedOriginalTransportStep(ref, pending.checkpoint));
 ```
 
 This checks the producer, immutable receipt and entire local original. It verifies the first stored part before and after submitting those same bytes (at most 512 KiB) to their existing Git blob. The fixture route likewise verifies its existing blob. Remove only a temporary fixture you created. It creates no branch, image, or reservation. A successful probe verifies **downstream transport only**. With the matching generator and return format available, continue in this run with the [normal reservation](#weekly-photo-quota). After a fresh grant, generate one original, checkpoint and re-read its full SHA before the next. On failure retain the operation and safe connector error, or name the missing generator/reader and observed result type. Keep a pending original on its own reservation.

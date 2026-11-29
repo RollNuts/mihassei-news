@@ -20,7 +20,7 @@ Before any credentialed GitHub request, the write handler validates the caller b
 
 The weekly editor can call `read_weekly_candidate_png({issue, commit, path, expected_sha256})` when GitHub Contents returns a blob ID with no bytes for a saved original. Take the 40-character commit, exact PNG path and SHA-256 from the verified candidate handoff in `RollNuts/mihassei-news`. The reader supports numbered originals and supplements belonging to that issue. The existing split-file and ChatGPT file routes are still available.
 
-Use the returned `structuredContent.image_url` inside code mode to obtain the original bytes. Read the public JPEG separately at the same commit. Pass the measured files to the [weekly photo handoff](NATIVE_IMAGE_BYTES.md#photo-original-handoff). A failed read or digest mismatch leaves the candidate pending. This read-only operation downloads a single public GitHub file and needs no account credential.
+Use the returned `structuredContent.image_url` inside code mode to obtain the original bytes. Read the public JPEG separately at the same commit. Pass the measured files to the [weekly photo handoff](NATIVE_IMAGE_BYTES.md#photo-original-handoff). If GitHub's raw host times out, loses the connection or returns 502–504, the reader requests the same file and commit once through GitHub Contents using its raw media format. Both paths are public and require the expected SHA-256. An access refusal, rate limit, or invalid file leaves the candidate pending.
 
 ## Owner-created repository claim
 

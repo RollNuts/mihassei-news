@@ -117,7 +117,7 @@ const R = new Function(helperSource + "\nreturn PublicationReviewContext;")();
 text(await R.read({fetchFile, fetchRepository, ref: mainSha, limit: 3}));
 ```
 
-`fetchFile` はGitHubの `fetch_file`、`fetchRepository` は同じ接続の `fetch({url})` へ束縛する。helperはDraftを含むopen PRを列挙し、PRの分岐点と固定headから対象の公開文だけを返す。近況・写真特集・放送室等の対応外を含む明示未完は、上記「既存PRの停止・公開待ちの回収」で別途照合する。上限外の対象、未対応の変更、古い承認や取得失敗を対象0件へ置き換えない。承認済みのCIは同じPR・headの `check.yml` 実行へ結び付ける。CI成功でも未統合なら公開処理の確認対象として残し、独立初読を重ねず、既存finalizerの進行・失敗・未確認を区別して同じ引継ぎから続ける。進行中の処理へ重複着手せず、確認なしに再実行しない。`empty`は初読待ちと写真引継ぎの双方を確認した結果とし、open PR数は`open_pr_count`を使う。`photo_recovery.status`が`lookup_required`なら次のCodeModeセルで`R.readPhotoHandoffs({fetchRepository, fetchFile, ref: mainSha})`を実行する。`after_first_read`は独立初読後に同じメソッドを使う。扱いは[画像の採用条件](VISUAL_OPERATIONS.md#画像の採用条件)に従う。
+`fetchFile` はGitHubの `fetch_file`、`fetchRepository` は同じ接続の `fetch({url})` へ束縛する。helperはDraftを含むopen PRを列挙し、PRの分岐点と固定headから対象の公開文だけを返す。近況・写真特集・放送室等の対応外を含む明示未完は、上記「既存PRの停止・公開待ちの回収」で別途照合する。上限外の対象、未対応の変更、古い承認や取得失敗を対象0件へ置き換えない。承認済みのCIは同じPR・headの `check.yml` 実行へ結び付ける。CI成功でも未統合なら公開処理の確認対象として残し、独立初読を重ねず、既存finalizerの進行・失敗・未確認を区別して同じ引継ぎから続ける。進行中の処理へ重複着手せず、確認なしに再実行しない。`empty`は初読待ちと写真引継ぎの双方を確認した結果とし、open PR数は`open_pr_count`を使う。`photo_recovery.status`が`lookup_required`なら次のCodeModeセルで`R.readPhotoHandoffs({fetchRepository, fetchFile, ref: mainSha})`を実行する。`after_first_read`は独立初読後に同じメソッドを使う。`selected[].ready_candidate` が返れば、同じ回で[写真の公開手順](NATIVE_IMAGE_BYTES.md#publish-a-reviewed-photo-after-the-article-has-merged)を実行する。他の候補は[画像の採用条件](VISUAL_OPERATIONS.md#画像の採用条件)に従う。
 
 各実行でこのhelperを実取得・実行し、取得完了JST・固定main SHA・open/selected/pending/attention/machine_pendingの件数を結果へ1行残す。初読helperの対象0件でも取得証拠を残し、上記共通回収節の対応外を含む明示未完と担当工程を別途照合する。対応する未完もなければ終了し、正常素材の再検品や不要な画像生成をしない。未実施は未実施、取得不能は失敗した操作と実エラーを記録し、前回結果や不明な状態を0件にしない。結果記録のためだけのPR・コミットや新しい台帳は作らない。
 
@@ -162,7 +162,7 @@ GPTは許可の保存と再読後に「CI・公開検証へ移譲済み」とし
 
 ### 7人の近況
 
-日次入力は`scripts/cast_story_context.js`の`read`で本人分だけを取得する。helperと入力は同じ完全main SHAへ固定し、GitHubの応答はCodeMode内で捕捉してから使う。当日分の投稿記録があれば、当日のID・未来時刻の件数・照合元と、週刊の引継ぎ先を返す。未投稿なら本人設定・直近3投稿・写真候補の説明と出典を読む。選んだ1枚の保存パスと版付きURLは、その候補を`C.photoLocation(photo)`に渡して取得する。
+日次入力は`scripts/cast_story_context.js`の`read`で本人分だけを取得する。helperと入力は同じ完全main SHAへ固定し、GitHubの応答はCodeMode内で捕捉してから使う。当日分の投稿記録があれば、当日のID・未来時刻の件数・照合元を返す。週刊の本人宛て引継ぎは投稿の有無にかかわらず同じ応答に含まれる。未投稿なら本人設定・直近3投稿・写真候補の説明と出典を読む。選んだ1枚の保存パスと版付きURLは、その候補を`C.photoLocation(photo)`に渡して取得する。
 
 ```js
 const C = new Function(helperSource + "\nreturn CastStoryContext;")();
@@ -171,13 +171,7 @@ text(await C.read({fetchFile, ref: mainSha, modelId, now: new Date().toISOString
 
 `fetchFile`は実際に露出したGitHubの`fetch_file`へ束縛する。`story_records_only`は当日記録の照合、`metadata_only`は投稿準備用のメタデータ照合を示す。どちらも実画像と本番配信は未確認。`open_prs: unknown`を0件とせず、本人のPRだけ別に確認する。当日既刊があれば追加しない。新規投稿は返却された `source.story_path`（本人専用ファイル）へ原文を1件追記し、そのファイルの `blob_shas` を照合して通常のPRへ進める。CLIの `adopt_cast_story.py --write` も同じ場所を使う。採用時は下記の既存原文・写真照合を通す。
 
-週刊の制作に進む際は、近況が当日公開済みでも、同じセルで読み込んだhelperまたは同じmainのhelperに本人名を渡す。
-
-```js
-text(await C.readWeeklyHandoff({fetchFile, ref: mainSha, modelName}));
-```
-
-正本から本人宛ての行だけを読み、そこにある候補と次の操作を使う。記載がなくても在庫数は未確認。取得できなければ週刊の引継ぎ先から確認する。
+応答の `weekly_handoff.status` が `found` なら、近況が当日公開済みでも `handoff` にある本人の次操作を同じ枠で続ける。`not_listed` は明示された本人宛ての行がないことを示し、在庫数は未確認。`unverified` は `reason` と[週刊の引継ぎ](DAILY_EDITORIAL_BRIEF.md#weekly-stock-handoff)を照合する。本人の太字見出しに本番プロフィールをリンクすると、既刊時は人物カタログの読取を省ける。従来の人名表記は同じ版のカタログで照合する。
 
 人物別の既存制作タスクが、自分の近況をJSTで1日1件ずつ投稿する。開始枠は以下とし、実際の公開時刻を記録する。遅延分の一括投稿や過去時刻への書換えはしない。日次近況は検品済み本人写真を使い、写真ストックはEDITORIAL_LOOP「写真ストックと制作量」の在庫基準と既存週上限に従い、同じ既存枠内で補充・受渡しする。グラビア編集は特集を担当し、本人タスクの正常な近況を重複して書き直さない。
 

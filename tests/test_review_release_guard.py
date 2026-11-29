@@ -1,4 +1,6 @@
+import base64
 import copy
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -51,6 +53,23 @@ def report():
 
 
 class GitHubReadTests(unittest.TestCase):
+    def test_large_ledger_uses_the_blob_from_the_pinned_contents_response(self):
+        raw = b'{"review":"accepted"}'
+        oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        metadata = {"type": "file", "encoding": "none", "content": "", "sha": oid}
+        blob = {"encoding": "base64", "sha": oid, "content": base64.b64encode(raw).decode()}
+        path = "content/visual_reviews.json"
+        api = g.GitHub()
+        with patch.object(api, "get", side_effect=[metadata, blob]) as read:
+            self.assertEqual(api.document(path, A), {"review": "accepted"})
+            self.assertEqual(api.document(path, A), {"review": "accepted"})
+            self.assertEqual([args.args[0] for args in read.call_args_list],
+                             ["/contents/" + path + "?ref=" + A, "/git/blobs/" + oid])
+        for incorrect in (dict(blob, sha=B), dict(blob, content="e30=")):
+            with self.subTest(incorrect=incorrect), patch.object(api, "get", side_effect=[metadata, incorrect]):
+                with self.assertRaisesRegex(ValueError, "integrity"):
+                    api.document(path, C)
+
     def test_one_transient_failure_retries_the_same_get_and_closes_the_error(self):
         api = g.GitHub()
         for status in (502, 503, 504):
