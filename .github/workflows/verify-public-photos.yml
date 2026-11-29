@@ -2,7 +2,9 @@ name: Verify live article delivery and SEO
 run-name: >-
   ${{ github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' &&
       format('Publication head {0} (CI {1}/{2})', github.event.workflow_run.head_sha, github.event.workflow_run.id, github.event.workflow_run.run_attempt) ||
-      github.event_name == 'pull_request_target' && (contains(github.event.pull_request.body, '<!-- publication-finalize') || contains(github.event.pull_request.body, '<!-- ordinary-editorial-merge')) &&
+      github.event_name == 'pull_request_target' && github.event.pull_request.merged == true && contains(github.event.pull_request.body, '<!-- reviewed-photo-ready -->') &&
+      format('Prepare reviewed photograph (PR #{0})', github.event.pull_request.number) ||
+      github.event_name == 'pull_request_target' && github.event.action != 'closed' && (contains(github.event.pull_request.body, '<!-- publication-finalize') || contains(github.event.pull_request.body, '<!-- ordinary-editorial-merge')) &&
       format('Publication head {0} (PR #{1})', github.event.pull_request.head.sha, github.event.pull_request.number) ||
       github.event_name == 'workflow_dispatch' && inputs.finalize_pr == '' && 'Manual public verification' || '' }}
 on:
@@ -14,6 +16,10 @@ on:
     inputs:
       expected_sha:
         description: 'Exact merged main SHA to verify (empty keeps normal main verification)'
+        required: false
+        type: string
+      reviewed_photo_source:
+        description: 'Merged news PR with a reviewed photo, supplied by its finalizer'
         required: false
         type: string
       capture_mobile:
@@ -39,7 +45,7 @@ on:
   # The installed GPT connector can edit PR bodies but cannot dispatch workflows.
   # This trusted-base event handles opt-in recorded after CI has already finished.
   pull_request_target:
-    types: [edited, ready_for_review]
+    types: [edited, ready_for_review, closed]
 # Each public-input main push supersedes the previous deployment check.
 # Docs-only pushes must not start a run that cancels that check.
 # Avoid treating a superseded commit as a production failure.
@@ -301,6 +307,118 @@ jobs:
               conclusion: payload.conclusion, details_url: expectedUrl, output: payload.output
             });
             core.info(JSON.stringify({id: data.id, name: data.name, conclusion: data.conclusion, head_sha: data.head_sha}));
+
+  prepare_reviewed_photo:
+    needs: photo_completion
+    if: >-
+      ${{ !cancelled() && github.repository == 'RollNuts/mihassei-news' && github.ref == 'refs/heads/main' &&
+          github.event.repository.private == false && github.triggering_actor == github.actor &&
+          ((github.event_name == 'pull_request_target' && (github.event.action == 'closed' ||
+              (github.event.action == 'edited' && github.event.changes.body)) && github.event.pull_request.merged == true &&
+            github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository &&
+            contains(github.event.pull_request.body, '<!-- reviewed-photo-ready -->') &&
+            contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) &&
+            github.actor == github.event.sender.login) ||
+           (github.event_name == 'workflow_dispatch' && github.actor == 'github-actions[bot]' &&
+            inputs.reviewed_photo_source != '' && inputs.expected_sha != '' && inputs.finalize_pr == '' &&
+            needs.photo_completion.result == 'success')) }}
+    # Optional photo preparation must not fail an otherwise successful live verification.
+    # Its exact attestation step still has to succeed before the connector opens a PR.
+    continue-on-error: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: reviewed-photo-source-${{ github.event.pull_request.number || inputs.reviewed_photo_source }}
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: read
+      checks: write
+    steps:
+      - name: Authenticate the source body edit before preparing any branch
+        id: source
+        uses: actions/github-script@v8
+        with:
+          retries: 0
+          script: |
+            const {createHash} = require('node:crypto');
+            const {pull_request, changes, inputs, action} = context.payload;
+            let pr = pull_request;
+            if (context.eventName === 'workflow_dispatch') {
+              if (!/^[1-9][0-9]{0,8}$/.test(inputs?.reviewed_photo_source) || !/^[0-9a-f]{40}$/.test(inputs.expected_sha) ||
+                  context.actor !== 'github-actions[bot]') throw Error('Invalid finalizer dispatch');
+              const {data} = await github.rest.pulls.get({...context.repo, pull_number: Number(inputs.reviewed_photo_source)});
+              if (data.merged !== true || data.base.ref !== 'main' || data.merge_commit_sha !== inputs.expected_sha ||
+                  data.head.repo?.full_name !== 'RollNuts/mihassei-news' || data.base.repo?.full_name !== data.head.repo.full_name) {
+                throw Error('Dispatched revision does not match the merged source');
+              }
+              pr = data;
+            } else {
+              if (action === 'edited' && (typeof changes?.body?.from !== 'string' || changes.body.from === pr.body)) return;
+              const {data} = await github.rest.repos.getCollaboratorPermissionLevel({...context.repo, username: context.actor});
+              if (!['write','maintain','admin'].includes(data.permission)) throw Error('Photo handoff editor lacks write access');
+            }
+            if (typeof pr.body !== 'string' ||
+                pr.body.split(/\r?\n/).filter(line => line === '<!-- reviewed-photo-ready -->').length !== 1) return;
+            core.setOutput('source_pr', String(pr.number));
+            core.setOutput('proof', createHash('sha256').update(pr.body, 'utf8').digest('hex'));
+      - uses: actions/checkout@v4
+        if: steps.source.outputs.proof != ''
+        with:
+          ref: refs/heads/main
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: steps.source.outputs.proof != ''
+        with:
+          node-version: '22'
+      - name: Verify the accepted originals and prepare their normal branch
+        if: steps.source.outputs.proof != ''
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_PR: ${{ steps.source.outputs.source_pr }}
+          REVIEWED_PHOTO_BODY_SHA256: ${{ steps.source.outputs.proof }}
+        run: node scripts/prepare_reviewed_photo_branch.cjs --source-pr "$SOURCE_PR"
+      - name: Attest reviewed photo ${{ steps.prepare.outputs.head }} ${{ steps.prepare.outputs.proof }} ${{ steps.prepare.outputs.base_sha }} ${{ steps.prepare.outputs.jpeg_bytes }}
+        if: steps.prepare.outputs.status == 'branch_ready'
+        uses: actions/github-script@v8
+        env:
+          PREPARATION: ${{ toJSON(steps.prepare.outputs) }}
+          SOURCE_PROOF: ${{ steps.source.outputs.proof }}
+        with:
+          retries: 0
+          script: |
+            const {createHash} = require('node:crypto');
+            const p = JSON.parse(process.env.PREPARATION);
+            const source = Number(p.source_pr), jpegBytes = Number(p.jpeg_bytes);
+            const git = /^[0-9a-f]{40}$/, sha = /^[0-9a-f]{64}$/;
+            if (source !== Number(context.payload.number ?? context.payload.inputs?.reviewed_photo_source) || !Number.isSafeInteger(source) || !Number.isSafeInteger(jpegBytes) || jpegBytes <= 0 ||
+                jpegBytes > 700 * 1024 || ![p.head,p.source_head,p.candidate_commit,p.base_sha].every(x => git.test(x)) ||
+                ![p.proof,p.article_sha256,p.candidate_sha256].every(x => sha.test(x)) || p.proof !== process.env.SOURCE_PROOF ||
+                typeof p.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug) || p.branch !== 'photo-recovery/'+p.slug+'-'+p.article_sha256.slice(0,12)) {
+              throw Error('Invalid source or prepared branch evidence');
+            }
+            const api = context.repo;
+            const [{data: pr}, {data: branch}, {data: workflow}] = await Promise.all([
+              github.rest.pulls.get({...api, pull_number: source}),
+              github.rest.git.getRef({...api, ref: 'heads/'+p.branch}),
+              github.rest.actions.getWorkflow({...api, workflow_id: 'free-cpu-scenes.yml'})
+            ]);
+            if (pr.merged !== true || pr.head.sha !== p.source_head || typeof pr.body !== 'string' ||
+                createHash('sha256').update(pr.body, 'utf8').digest('hex') !== p.proof ||
+                branch.object.type !== 'commit' || branch.object.sha !== p.head ||
+                workflow.path !== '.github/workflows/free-cpu-scenes.yml' || workflow.state !== 'active') {
+              throw Error('Source, branch or image control changed before attestation');
+            }
+            const summary = {source_pr: source, source_head: p.source_head, candidate_commit: p.candidate_commit,
+              candidate_sha256: p.candidate_sha256, article_sha256: p.article_sha256, jpeg_bytes: jpegBytes,
+              slug: p.slug, branch: p.branch, base_sha: p.base_sha};
+            await github.rest.checks.create({...api, head_sha: p.head, name: 'Reviewed photo branch',
+              status: 'completed', conclusion: 'success', external_id: 'reviewed-photo-v1:'+source+':'+p.proof,
+              details_url: 'https://github.com/RollNuts/mihassei-news/actions/runs/'+context.runId,
+              output: {title: 'Verified reviewed photo branch', summary: JSON.stringify(summary)}});
 
   finalize:
     # workflow_run executes this workflow from trusted main, never a PR checkout.

@@ -243,16 +243,21 @@ const prepared = await stager.preparePublication({
 
 Before any GitHub write, run the existing fresh image guard. Use these three files on the returned **current PR tree**, then follow the existing expected-head non-forced update, readback, CI, and publication-finalize procedure. If the head changes, prepare again against the new head. Do not merge the candidate branch or copy its tree into the publication PR: `source.png.partNNN`, `candidate.jpg`, and `receipt.json` remain retrievable at the original candidate commit. A prepared patch is neither saved nor published, and a successful save is not proof of visible delivery.
 
-After the article PR merges, check for an existing photo-recovery owner. Continue an open recovery PR using its current head as above. When there is no owner, use the original plan, candidate and accepted review to prepare the first commit of the recovery PR directly. [Photo recovery ownership](VISUAL_OPERATIONS.md#画像の採用条件)
+### Publish a reviewed photo after the article has merged
+
+After visually reviewing the original and final JPEG against the current article, the reviewer updates the existing merged source PR. Preserve the article approval and photo handoff. Keep one fenced JSON record with the original `plan`, the immutable `candidate` (branch, commit, JPEG path, source/JPEG/receipt hashes) and the actual `review`. Add the standalone marker `<!-- reviewed-photo-ready -->` in that edit.
+
+The existing publication workflow prepares the three-file branch and records a GitHub check on the exact commit. It reads the original bytes, verifies the source approval, article, candidate, available storage and current owner, and rechecks the stop state before writing. The reviewer can continue other work during preparation. In the same review run, use the compact opener with the authenticated GitHub connection, the ordinary control-only stager and the source article’s identifiers:
 
 ```js
-const prepared = await stager.preparePublication({
-  plan, candidateCommitSha, originPullRequestNumber, expectedHeadSha: currentMainSha,
-  articleSha256, reviewSource
+const result = await VerifiedPhotoPR.openVerifiedPhotoPR({
+  github, stager, sourcePr: selected.pr, slug: selected.slug,
+  articleSha256: selected.article_sha256
 });
+text(result);
 ```
 
-The helper checks the merged source PR's photo handoff, approved article fingerprint, current main revision and availability of the recovery branch. After fresh stop checks, create the three-file tree on `prepared.baseTreeSha`, create a commit with `prepared.expectedHeadSha` as its parent, then create `prepared.branch` at that commit with a create-only ref. Recheck main and ownership before publishing the branch. If it already exists, inspect that owner's work. Open a normal PR to main with the original handoff and decision, then follow the usual CI, merge and live checks. [Publication handoff](OPERATIONS.md#ci公開待機の引継ぎ)
+Load `scripts/open_verified_photo_pr.js` and `scripts/native_image_stage.js` from the current immutable main revision. Bind the stager with `controlOnly: true` and the live image-control connector. The opener checks the prepared branch and its workflow evidence before opening the ordinary PR. If preparation is still running, check once after it finishes. On interruption the next existing reviewer uses the same source PR. CI, automatic merge and [live publication verification](OPERATIONS.md#ci公開待機の引継ぎ) carry the photo through to readers. If the PR is already open or merged, retain its number. An operator investigating a failed handoff can also call `ReviewedPhotoRecovery.publish({github, stager, readPhotoHandoffs, sourcePr})` from `scripts/recover_reviewed_photo.js` in a runtime with a larger tool budget. It recovers the same branch and PR.
 
 ## Runtime without Node
 

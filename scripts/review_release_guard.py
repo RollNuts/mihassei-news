@@ -107,10 +107,16 @@ class GitHub:
         key = path, sha(revision)
         if key not in self.cache:
             obj = self.get("/contents/" + urllib.parse.quote(path, safe="/") + "?ref=" + revision)
+            expected = sha(obj.get("sha"))
+            # GitHub Contents omits inline bytes for larger ledgers. The blob
+            # ID came from the file at this exact revision, so it stays pinned.
+            if obj.get("type") == "file" and obj.get("encoding") == "none" and obj.get("content") == "":
+                obj = self.get("/git/blobs/" + expected)
+                require(obj.get("sha") == expected, "File blob integrity mismatch")
             require(obj.get("encoding") == "base64" and bool(obj.get("content")), "File bytes unavailable")
             raw = base64.b64decode("".join(obj["content"].split()), validate=True)
             digest = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
-            require(digest == obj.get("sha"), "File blob integrity mismatch")
+            require(digest == expected, "File blob integrity mismatch")
             self.cache[key] = json.loads(raw)
         return self.cache[key]
 

@@ -221,6 +221,8 @@ test("1093 recovery prepares the first real three-file commit on current main wi
   assert.equal(packet.baseTreeSha, f.treeSha);
   assert.equal(packet.branch, recovery.branch);
   assert.equal(packet.originPullRequestNumber, 881);
+  assert.equal(Object.keys(JSON.parse(packet.files[1].content).images)[0], f.input.plan.slug);
+  assert.equal(Object.keys(JSON.parse(packet.files[2].content).reviews)[0], f.input.plan.slug);
   assert.equal(Object.hasOwn(packet, "pullRequestNumber"), false);
   assert.deepEqual(packet.files.map(file => file.path), ["assets/generated/new-native-photo.jpg", PROTECTED[1], PROTECTED[2]]);
   assert.equal(packet.files[0].sha, f.jpegBlob.sha);
@@ -372,4 +374,23 @@ test("a failed read keeps the same candidate/PR usable for retry and old create 
   const oldCaller = stage.create({runtime: f.runtime, github: f.github, repository: f.repository});
   assert.equal(typeof oldCaller.load, "function");
   await assert.rejects(oldCaller.preparePublication(f.input), /GeneratedManifestPatch/);
+});
+
+test("lost recovery-ref response reconstructs from its exact single parent with the later guarded main", async () => {
+  const f = fixture(), existing = "a".repeat(40), later = "b".repeat(40);
+  const r = mergedRecovery(f, (role, _count, value) => {
+    if (role === "main") value.commit.sha = later;
+    if (role === "branch") value.push({ref: "refs/heads/" + r.branch, object: {sha: existing, type: "commit"}});
+  });
+  const fetch = f.github.fetch;
+  let parent = f.head;
+  f.github.fetch = async args => new URL(args.url).pathname.endsWith("/git/commits/" + existing)
+    ? {structuredContent: {content: JSON.stringify({sha: existing, parents: [{sha: parent}]})}} : fetch(args);
+  const input = {...r.input, existingRecoveryHeadSha: existing, recoveryMainSha: later};
+  assert.equal((await f.service.preparePublication(input)).expectedHeadSha, f.head);
+  await assert.rejects(f.service.preparePublication({...input, existingRecoveryHeadSha: "c".repeat(40)}), /branch changed/);
+  await assert.rejects(f.service.preparePublication({...input, recoveryMainSha: f.head}), /Main changed/);
+  parent = later;
+  await assert.rejects(f.service.preparePublication(input), /verified parent/);
+  assert.equal(f.writes.length, 0);
 });
