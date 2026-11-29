@@ -687,10 +687,14 @@
       ]
     },
     "last_stock_check": {
-      "observed_at": "2026-11-26T00:16:37.833Z",
-      "basis_main_sha": "6b01c1be3936d18d8203d9db6d62c95f486f4b0a",
-      "prior_candidate_commit": "7f72d59ed97c7e16a87552318f518b3a24d66e93",
-      "published_photo_count": 20,
+      "observed_at": "2026-11-29T00:14:21.623Z",
+      "basis_main_sha": "b133aa671ca9d4b05f603ff8a161737feeaeeeb0",
+      "photo_issues_blob_sha": "b08a5e395530413415096973da3bb210addbfab5",
+      "prior_candidate_commit": "e5709ce21c2ae9d5576ce92fcd0dfbb7dcb827d2",
+      "published_issue_slugs": [
+        "november-off-clock-rio-002",
+        "november-coast-city-rio-015"
+      ],
       "decisions": [
         {
           "ordinal": 1,
@@ -720,18 +724,19 @@
       "shortfall_next_issue": 8,
       "shortfall_to_target": 28,
       "new_generation_calls": 0,
+      "weekly_start_jst": "2026-11-29",
       "weekly_consumed": null,
       "weekly_remaining": null,
-      "quota_lookup": "GET git/ref/heads/photo-issue-plan/stock-shioba-rio-2026-11-22 returned NOT_FOUND HTTP 404; branch search empty. Transition baseline incomplete; no reservation.",
-      "transport": "No new independent original reference in the current producer page/handoff; prior BLOCKED_FILE_REFERENCE retained, not repeated. Existing candidate reader is not proof of new-source transport.",
+      "quota_lookup": "New-week branch search returned no match; fetch_commit for photo-issue-plan/stock-shioba-rio-2026-11-29 returned HTTP 422 (No commit found). No reservation attempted because transport preflight failed; absent branch alone is not a verified zero.",
+      "transport": "New 138-byte offline fixture generated in current runtime, SHA-256 e7d768652abcb3292c99905f5544c3eeb91933aef573ee912e7babb3450d1744, 32,029,949,952 free bytes. PhotoOriginalHandoff.checkOriginalTransport(route=file) returned blocked, operation read_candidate_png, reason Photo transport tool failed (BLOCKED_FILE_REFERENCE). Temporary probe removed; no original re-fetch, no new image, no Git blob from probe.",
       "guard": {
         "state": "active",
         "public": true,
-        "main_commit_sha": "6b01c1be3936d18d8203d9db6d62c95f486f4b0a",
-        "jpeg_bytes": 58824119,
+        "main_commit_sha": "b133aa671ca9d4b05f603ff8a161737feeaeeeb0",
+        "jpeg_bytes": 59640712,
         "jpeg_cap_bytes": 1610612736
       },
-      "next": "Keep 06/12, hold 01/05; prioritize distinct swimwear originals. Verify a new-source byte route and complete weekly baseline, or start exclusive weekly reservation on 2026-11-29 subject to policy and actual preflight. Do not retransfer originals."
+      "next": "Retain 06/12, hold 01/05. Next issue needs eight distinct originals, prioritize six swimwear cuts and varied framing. Use a newly available actual native generator output route and authorized reader, demonstrate transport before exclusive weekly reservation, then one original per grant with SHA readback. No repeated transfer of existing originals."
     }
   }
 }
