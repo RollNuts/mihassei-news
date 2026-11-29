@@ -1403,7 +1403,7 @@ test("ordinary reviewer prioritizes a marked fourth photograph and resumes the l
   assert.equal(page.scoped_slug, "reserve"); assert.equal(page.may_generate, false);
   assert.deepEqual(page.selected.map(row => row.pr), [104]);
   assert.deepEqual(page.selected[0].ready_candidate, {
-    candidate_commit: GIT(17), image_sha256: "a".repeat(64), next_operation: "ReviewedPhotoRecovery.publish" });
+    candidate_commit: GIT(17), image_sha256: "a".repeat(64), next_operation: "VerifiedPhotoPR.openVerifiedPhotoPR" });
   assert(!JSON.stringify(result).includes("PRIVATE")); assert.deepEqual(page.resume_inventory, { batchSize: 3 });
   assert.equal(page.next_offset, null); assert.equal(w.calls.filter(x => x === "ready search").length, 1);
   assert(w.calls.length <= 14);

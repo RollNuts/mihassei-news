@@ -233,6 +233,23 @@ class FinalizationTests(unittest.TestCase):
         self.assertEqual([method for method, _, _ in api.writes], ["PUT", "POST"])
         self.assertEqual([c.args[0] for c in self.sleep.call_args_list], [1, 2])
 
+    def test_only_reviewed_news_handoff_piggybacks_on_exact_public_verification(self):
+        for suffix, opted_in in (
+            ("<!-- photo-recovery -->\n<!-- reviewed-photo-ready -->", True),
+            ("<!-- reviewed-photo-ready -->", False),
+            ("<!-- photo-recovery -->\nDiscuss <!-- reviewed-photo-ready --> later.", False),
+            ("<!-- photo-recovery -->\n<!-- reviewed-photo-ready -->\n<!-- reviewed-photo-ready -->", False),
+        ):
+            with self.subTest(suffix=suffix):
+                api = API()
+                api.pr["body"] += "\n" + suffix
+                self.go(api)
+                expected = {"expected_sha": M}
+                if opted_in:
+                    expected["reviewed_photo_source"] = str(api.pr["number"])
+                self.assertEqual([row[0] for row in api.writes], ["PUT", "POST"])
+                self.assertEqual(api.writes[-1][2]["inputs"], expected)
+
     def test_unpropagated_or_unrelated_ref_stops_without_dispatch(self):
         for tip, relation, expected_delays in ((B, "behind", [1, 2, 4]), (H, "diverged", [])):
             with self.subTest(tip=tip):
@@ -764,6 +781,8 @@ class AdapterTests(unittest.TestCase):
         self.assertFalse(allowed(state="closed", merged=True, old_body=None))
         self.assertFalse(allowed(state="closed", merged=True, old_body=API().pr["body"]))
         self.assertFalse(allowed(action="ready_for_review", state="closed", merged=True))
+        self.assertFalse(allowed(action="closed", state="closed", merged=True,
+                                 body=API().pr["body"] + "\n<!-- reviewed-photo-ready -->"))
         self.assertFalse(allowed(state="closed", merged=False))
         self.assertFalse(allowed(draft=True))
         self.assertFalse(allowed(state="closed", merged=True, author_association="CONTRIBUTOR"))

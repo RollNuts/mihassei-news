@@ -76,7 +76,7 @@ var NativeImageStage = (function () {
         throw Error("Incomplete GitHub response: "+path.split("?")[0]);
       return typeof raw.content==="string"?JSON.parse(raw.content):raw;
     }
-    async function cloudStatus(){
+    async function cloudStatus(beforeWorkflow){
       let reading="repository";
       try {
         // Visibility and the stop authority are live on every check. Only the
@@ -103,6 +103,11 @@ var NativeImageStage = (function () {
           generatedSnapshot={commitSha,jpegBytes};
         }
         if(generatedSnapshot.jpegBytes>JPEG_CAP)throw Error("Generated JPEG total exceeds 1.5 GiB");
+        if(beforeWorkflow!==undefined){
+          if(!controlOnly||typeof beforeWorkflow!=="function")throw Error("Invalid control-only revision verifier");
+          reading="current photo revision";
+          await beforeWorkflow(commitSha);
+        }
         // Keep this last: a stop-all disables this existing workflow, including
         // while byte conversion, claim creation or candidate recovery is busy.
         reading=readCloudWorkflow?"image control connector":"GitHub image workflow";

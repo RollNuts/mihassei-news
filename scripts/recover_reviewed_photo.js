@@ -48,7 +48,19 @@ var ReviewedPhotoRecovery = (function () {
       "Source handoff does not bind the accepted candidate to this article");
     return {plan, candidate, review, approval};
   }
-  async function publish({github, stager, readPhotoHandoffs, sourcePr, report}) {
+  function sourceMarker(sourcePr, candidateCommit) {
+    return "<!-- recovered-photo-source:" + sourcePr + ":" + candidateCommit + " -->";
+  }
+  function bodyFor({plan, candidate, approval, sourcePr, commit, login}) {
+    const marker = sourceMarker(sourcePr, candidate.commit_sha);
+    const consent = {version: 1, kind: "news", approved_head: commit, authorized_by: login,
+      author_run: approval.author_run, reviewer_run: approval.reviewer_run, first_read: "passed", merge_after_ci: true,
+      article_sha256: {[plan.slug]: plan.articleSha256}};
+    return [marker, "slug: " + plan.slug, "", "元PR #" + sourcePr + " の採用済み写真を掲載します。",
+      "候補 " + candidate.commit_sha + " / JPEG SHA-256 " + candidate.jpeg_sha256, "",
+      "<!-- publication-finalize", JSON.stringify(consent, null, 2), "-->"].join("\n");
+  }
+  async function run({github, stager, readPhotoHandoffs, sourcePr, report}, branchOnly) {
     check(Number.isSafeInteger(sourcePr) && sourcePr > 0, "Expected the source PR number");
     async function get(path) {
       const nonce = Date.now().toString(36) + Math.random().toString(36).slice(2);
@@ -58,9 +70,13 @@ var ReviewedPhotoRecovery = (function () {
     const source = await get("/pulls/" + sourcePr);
     const {plan, candidate, review, approval} = acceptedHandoff(source, sourcePr);
     const branch = "photo-recovery/" + plan.slug + "-" + plan.articleSha256.slice(0, 12);
-    const marker = "<!-- recovered-photo-source:" + sourcePr + ":" + candidate.commit_sha + " -->";
-    const {login} = unpack(await github.get_user_login({}));
-    check(matches(LOGIN, login), "Missing authenticated recovery writer");
+    const marker = sourceMarker(sourcePr, candidate.commit_sha);
+    const auth = branchOnly ? await github.verify_source_approval(source) : unpack(await github.get_user_login({}));
+    const login = auth?.login;
+    check(matches(LOGIN, login) && (!branchOnly || SHA.test(auth.proof)), "Missing authenticated reviewer or source-body attribution");
+    const evidence = branchOnly ? {source_pr: sourcePr, source_head: source.head.sha, slug: plan.slug,
+      article_sha256: plan.articleSha256, candidate_commit: candidate.commit_sha, candidate_sha256: candidate.jpeg_sha256,
+      proof: auth.proof} : {};
     for (const writer of new Set([login, approval.authorized_by, source.user?.login])) {
       check(matches(LOGIN, writer), "Unidentified source or reviewer");
       const access = unpack(await github.get_repo_collaborator_permission({repository_full_name: repository, username: writer}));
@@ -83,7 +99,7 @@ var ReviewedPhotoRecovery = (function () {
       return {status: pr.state === "open" ? "open" : "merged", pr: pr.number, head: pr.head.sha, branch};
     }
     const previous = await findPull();
-    if (previous) return previous;
+    if (previous) return {...evidence, ...previous};
     async function head() {
       const refs = await get("/git/matching-refs/heads/" + branch);
       check(Array.isArray(refs) && (refs.length === 0 || refs.length === 1 && refs[0].ref === "refs/heads/" + branch
@@ -138,6 +154,10 @@ var ReviewedPhotoRecovery = (function () {
       const live = await get("/pulls/" + sourcePr);
       check(live.body === source.body && live.head?.sha === source.head.sha && live.merged === true,
         "Source handoff changed during recovery");
+      if (branchOnly) {
+        const fresh = await github.verify_source_approval(live);
+        check(fresh.login === login && fresh.proof === auth.proof, "Source-body editor or contents changed");
+      }
     }
     const tree = objectSha(await write("create_tree", {base_tree_sha: prepared.baseTreeSha, tree_elements: prepared.files}), "tree");
     let commit = existing;
@@ -154,12 +174,11 @@ var ReviewedPhotoRecovery = (function () {
     }
     check(await head() === commit, "Recovery branch moved before opening its PR");
     await checkSource();
-    const consent = {version: 1, kind: "news", approved_head: commit, authorized_by: login,
-      author_run: approval.author_run, reviewer_run: approval.reviewer_run, first_read: "passed", merge_after_ci: true,
-      article_sha256: {[plan.slug]: plan.articleSha256}};
-    const body = [marker, "slug: " + plan.slug, "", "元PR #" + sourcePr + " の採用済み写真を掲載します。",
-      "候補 " + candidate.commit_sha + " / JPEG SHA-256 " + candidate.jpeg_sha256, "",
-      "<!-- publication-finalize", JSON.stringify(consent, null, 2), "-->"].join("\n");
+    if (branchOnly) {
+      await guard();
+      return {...evidence, status: "branch_ready", head: commit, branch, base_sha: parent, jpeg_bytes: c.jpegBytes};
+    }
+    const body = bodyFor({plan, candidate, approval, sourcePr, commit, login});
     try {
       await write("create_pull_request", {head: branch, base: "main", title: "採用写真を掲載 " + plan.slug, body});
     } catch (error) {
@@ -171,6 +190,6 @@ var ReviewedPhotoRecovery = (function () {
     check(opened?.head === commit, "Opened PR could not be verified at the prepared head");
     return opened;
   }
-  return {publish};
+  return {publish: options => run(options, false), prepareBranch: options => run(options, true)};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = ReviewedPhotoRecovery;

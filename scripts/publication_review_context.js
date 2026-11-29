@@ -512,7 +512,7 @@ var PublicationReviewContext = (function () {
         || !matches(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/, review.reviewed_at)
         || !Number.isFinite(Date.parse(review.reviewed_at))) return null;
     return { candidate_commit: candidate.commit_sha, image_sha256: candidate.jpeg_sha256,
-      next_operation: "ReviewedPhotoRecovery.publish" };
+      next_operation: "VerifiedPhotoPR.openVerifiedPhotoPR" };
   }
   // A merged news PR can still own its missing photograph. A source pointer
   // does not grant generation, adoption, or permission to write.

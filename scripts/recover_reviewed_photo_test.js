@@ -5,7 +5,7 @@ const {publish} = require("./recover_reviewed_photo.js");
 
 const repository = "RollNuts/mihassei-news", main = "1".repeat(40), commit = "2".repeat(40), candidateCommit = "3".repeat(40),
   tree = "4".repeat(40), baseTree = "5".repeat(40), sourceHead = "6".repeat(40), later = "7".repeat(40);
-const repo = {full_name: repository}, plan = {repository, slug: "test-story", articleSha256: "a".repeat(64),
+const repo = {full_name: repository, private: false}, plan = {repository, slug: "test-story", articleSha256: "a".repeat(64),
   directory: "maintenance/native-image-candidates/test-story", branch: "native-image-candidate/test-story/test"};
 const candidate = {branch: plan.branch, jpeg_path: plan.directory + "/candidate.jpg", receipt_sha256: "b".repeat(64),
   source_sha256: "c".repeat(64), jpeg_sha256: "d".repeat(64), commit_sha: candidateCommit};
@@ -112,4 +112,95 @@ test("recover lost create responses without rewriting a ref or duplicating a PR"
     assert.equal((await publish(options)).pr, 1200);
     assert.deepEqual(state.writes, ["tree", "commit", "branch", "pr"]);
   }
+});
+
+test("trusted runner stages only the exact ref; an interrupted run resumes without PR credentials", async () => {
+  const {prepareBranch} = require("./recover_reviewed_photo.js");
+  const {options, state} = fixture();
+  delete options.github.create_pull_request;
+  delete options.github.get_user_login;
+  const proof = "9".repeat(64);
+  options.github.verify_source_approval = async source => {
+    assert.equal(source.number, 1093);
+    return {login: "SourceEditor", proof};
+  };
+  const result = await prepareBranch(options);
+  assert.equal(result.status, "branch_ready");assert.equal(result.base_sha, main);
+  assert.equal(result.source_pr, 1093);assert.equal(result.head, commit);assert.equal(result.proof, proof);
+  assert.equal(result.jpeg_bytes, 20000);assert.equal(result.candidate_sha256, candidate.jpeg_sha256);
+  assert.deepEqual(state.writes, ["tree", "commit", "branch"]);
+  assert.deepEqual(await prepareBranch(options), result);
+  assert.deepEqual(state.writes, ["tree", "commit", "branch", "tree"]);
+  const failed = fixture();let reads = 0;
+  failed.options.github.verify_source_approval = async () => ({login:"Editor", proof: ++reads === 1 ? proof : candidate.jpeg_sha256});
+  await assert.rejects(prepareBranch(failed.options), /editor or contents changed/);
+  assert.deepEqual(failed.state.writes, ["tree", "commit"]);
+});
+
+test("runner retrieves a large Contents file by pinned Git blob and verifies its bytes", async () => {
+  const {adapter} = require("./prepare_reviewed_photo_branch.cjs");
+  const {createHash} = require("node:crypto");
+  const bytes = Buffer.alloc(1024 * 1024 + 1, 99), path = "content/visual_reviews.json";
+  const sha = createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
+  let corrupt = false;const urls = [];
+  const mock = async (url, opts) => {
+    assert.equal(opts.redirect, "error");assert.equal(opts.headers.Authorization, "Bearer mock");
+    urls.push(url);
+    if (url.endsWith("/contents/" + path + "?ref=" + main)) return Response.json({type:"file", path, sha, size:bytes.length, encoding:"none"});
+    assert.ok(url.endsWith("/git/blobs/" + sha));
+    return Response.json({sha, size:bytes.length, encoding:"base64", content: (corrupt ? Buffer.alloc(bytes.length) : bytes).toString("base64")});
+  };
+  const service = adapter("mock", null, mock), input = {repository_full_name:repository, path, ref:main, encoding:"base64"};
+  assert.equal((await service.fetch_file(input)).structuredContent.sha, sha);
+  corrupt = true;await assert.rejects(service.fetch_file(input), /Git blob integrity mismatch/);
+  assert.throws(() => service.fetch({url:"https://example.com/secret"}), /external GitHub/);
+  assert.throws(() => service.create_branch({branch_name:"main",sha:main}), /create-only/);
+  assert.equal(urls.length,4);
+  const dispatched = adapter("mock", null, mock, main);
+  await assert.rejects(dispatched.verify_source_approval({merge_commit_sha: commit, body:"source"}), /merge differs/);
+  assert.equal(urls.length,4);
+});
+
+test("event proof binds a trusted-main merged source body and rejects stale or unrelated events", () => {
+  const {eventProof} = require("./prepare_reviewed_photo_branch.cjs");
+  const {state} = fixture();
+  const env = {GITHUB_REPOSITORY:repository, GITHUB_REF:"refs/heads/main"};
+  const event = {repository:repo, action:"edited", pull_request:state.source, changes:{body:{from:"old text"}}};
+  assert.match(eventProof(event,"pull_request_target",1093,env),/^[0-9a-f]{64}$/);
+  assert.equal(eventProof({...event,action:"closed",changes:undefined},"pull_request_target",1093,env),
+    eventProof(event,"pull_request_target",1093,env));
+  const manual = {repository:repo, ref:"main", inputs:{expected_sha:main, reviewed_photo_source:"1093"}};
+  const bot = {...env,GITHUB_ACTOR:"github-actions[bot]",REVIEWED_PHOTO_BODY_SHA256:"b".repeat(64)};
+  assert.equal(eventProof(manual,"workflow_dispatch",1093,bot), bot.REVIEWED_PHOTO_BODY_SHA256);
+  assert.throws(() => eventProof(manual,"workflow_dispatch",1094,bot));
+  assert.throws(() => eventProof(manual,"workflow_dispatch",1093,{...bot,GITHUB_ACTOR:"OtherOwner"}));
+  for (const args of [[event,"pull_request",1093,env], [event,"pull_request_target",1020,env],
+    [{...event,changes:{body:{from:state.source.body}}},"pull_request_target",1093,env],
+    [event,"pull_request_target",1093,{...env,GITHUB_REF:"refs/heads/foreign"}]]) {
+    assert.throws(() => eventProof(...args));
+  }
+});
+
+test("wait briefly for the exact live check only, then repeat ownership without reading photos again", async () => {
+  const {ownerAfterLiveCheck} = require("./prepare_reviewed_photo_branch.cjs");
+  const absent = {total_count:0, check_runs:[]};
+  const check = {name:"Photograph completion", head_sha:main, app:{slug:"github-actions"}, status:"in_progress"};
+  const pending = {total_count:1, check_runs:[check]};
+  const ready = {total_count:1, check_runs:[{...check,status:"completed",conclusion:"failure",output:{text:"{}"}}]};
+  const missing = {status:"unverified",reason:"Incomplete or non-docs photograph-check history"};
+  const good = {status:"checked",selected:[]};
+  const guards = {cloudStatus:async () => ({state:"active",main_commit_sha:main})};
+  let reads=0, waits=0, observations=0;
+  const options = {ref:main,fetchRepository:async ({url}) => {
+    assert.ok(url.includes("/commits/"+main+"/check-runs"));return [absent,pending,ready][observations++];
+  }};
+  assert.deepEqual(await ownerAfterLiveCheck(options,guards,async () => reads++ ? good : missing,async () => {waits++;}),good);
+  assert.deepEqual([reads,waits,observations],[2,2,3]);
+  const owner = {status:"unverified",reason:"Open photograph owners changed during lookup"};
+  assert.equal(await ownerAfterLiveCheck(options,guards,async () => owner),owner);
+  assert.equal(observations,3);
+  let polls=0;
+  const unresolved = await ownerAfterLiveCheck({ref:main,fetchRepository:async () => {polls++;return absent;}},
+    guards,async () => missing,async () => {});
+  assert.equal(polls,7);assert.match(unresolved.reason,/within 90 seconds/);
 });
