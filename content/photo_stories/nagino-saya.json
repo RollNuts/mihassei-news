@@ -165,6 +165,21 @@
         "cut_id": "02",
         "image_sha256": "4597b0bed795f04986d44b7e98d9979ac4e5d0c717d28c2ca1c54edfccf3af0d"
       }
+    },
+    {
+      "id": "nagino-saya-post-20261130071649576000",
+      "model_id": "nagino-saya",
+      "published_at": "2026-11-30T07:16:49.576+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "朝、温かい飲み物の紙コップに毛糸のカバーをかぶせてもらいました。手にすっぽり収まって、空になっても外すのが惜しいです。",
+      "source": {
+        "issue_slug": "winter-coat-swimsuit-saya-001",
+        "cut_id": "04",
+        "image_sha256": "8197550fb0dad0ef792b5eca77bba30e7067226802dbde887ca3d5c953b49e30"
+      }
     }
   ]
 }
