@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "amane-hikari",
   "name": "天音ひかり",
-  "created_date": "2026-11-28",
+  "created_date": "2026-11-29",
   "source_chat_url": "https://chatgpt.com/c/6af86796-53b4-83ee-98e4-6e5509d8ced6",
   "photo_reference": {
     "issue_slug": "november-hikari-city-and-pool-013",
-    "cut_id": "07",
-    "image_sha256": "d443565bf3fe3ceaa7c599d3b604961cf85effbe7f04de30769e50ed995f3bc6"
+    "cut_id": "08",
+    "image_sha256": "3e0a707e164a74afe509b6a623965afa438aa91dec54dac6c48edc501218f20b"
   },
-  "post_text": "休憩中に手袋を編んでる子に教わった。五目だけのつもりが夢中になって、呼ばれるまでおやつの袋も開けてなかった！",
-  "spoken_line": "あと一目だけ！",
+  "post_text": "休憩中にみかんの皮を一度も切らずにむく勝負をしたよ。最後の一片で切れちゃったから、もう一個だけ挑戦！",
+  "spoken_line": "もう一個だけ！",
   "future_idea": null
 }
