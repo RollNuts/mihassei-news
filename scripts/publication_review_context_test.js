@@ -1361,6 +1361,83 @@ test("missing photo rows expose only validated original checkpoint pointers with
     plan:{...source.plan,identity:"d".repeat(64)}})), undefined);
 });
 
+function readyPhotoWorld() {
+  const w = docsAdvance(), target = w.rows[3], directory = "maintenance/native-image-candidates/" + target.slug;
+  const branch = "native-image-candidate/" + target.slug + "/" + target.article_sha256.slice(0, 16) + "-123456789abc";
+  w.report = { checkout_sha: REF, photo_followup: w.rows };
+  w.record = { plan: { repository: REPO, slug: target.slug, articleSha256: target.article_sha256,
+    directory, branch, identity: "9".repeat(64), prompt: "PRIVATE ORIGINAL PROMPT" },
+    candidate: { branch, jpeg_path: directory + "/candidate.jpg", commit_sha: GIT(17), jpeg_sha256: "a".repeat(64),
+      source_sha256: "b".repeat(64), receipt_sha256: "c".repeat(64) },
+    review: { decision: "accepted", article_sha256: target.article_sha256, image_sha256: "a".repeat(64),
+      reviewed_at: "2026-11-29T11:14:36.781Z", note: "PRIVATE REVIEW NOTE" } };
+  const fetch = w.fetchRepository;
+  w.update = () => {};
+  function body() {
+    return "<!-- photo-recovery -->\n" + marker(GIT(4), { article_sha256: { [target.slug]: target.article_sha256 } })
+      + "\n<!-- reviewed-photo-ready -->\n<details><summary>元planと候補</summary>\n\n```json\n"
+      + JSON.stringify(w.record) + "\n```\n</details>";
+  }
+  w.fetchRepository = async args => {
+    const url = new URL(args.url);
+    if (url.searchParams.get("q")?.includes("reviewed-photo-ready")) {
+      w.calls.push("ready search");
+      return { incomplete_results: false, total_count: 1,
+        items: [{ number: 104, author_association: "OWNER", body: body() }] };
+    }
+    const reply = await fetch(args);
+    if (url.pathname.endsWith("/pulls/104")) {
+      w.update();
+      return { ...reply, body: body() };
+    }
+    return reply;
+  };
+  return w;
+}
+
+test("ordinary reviewer prioritizes a marked fourth photograph and resumes the legacy queue within 14 reads", async () => {
+  const w = readyPhotoWorld(), opts = { ...w, ref: REF, photoReport: w.report };
+  const result = await context.read(opts), page = result.photo_recovery;
+  assert.equal(result.empty, false); assert.equal(result.publication_authorized, false);
+  assert.equal(page.scoped_slug, "reserve"); assert.equal(page.may_generate, false);
+  assert.deepEqual(page.selected.map(row => row.pr), [104]);
+  assert.deepEqual(page.selected[0].ready_candidate, {
+    candidate_commit: GIT(17), image_sha256: "a".repeat(64), next_operation: "ReviewedPhotoRecovery.publish" });
+  assert(!JSON.stringify(result).includes("PRIVATE")); assert.deepEqual(page.resume_inventory, { batchSize: 3 });
+  assert.equal(page.next_offset, null); assert.equal(w.calls.filter(x => x === "ready search").length, 1);
+  assert(w.calls.length <= 14);
+  w.calls.length = 0;
+  const rest = await context.readPhotoHandoffs({ ...opts, report: w.report, ...page.resume_inventory });
+  assert.deepEqual(rest.selected.map(r => r.pr), [101, 102, 103]);
+  assert.equal(rest.next_offset, 3); assert(!w.calls.includes("ready search"));
+});
+
+test("reviewed pointer requires matching current evidence and respects an open owner", async () => {
+  for (const mutate of [
+    r => { r.plan.articleSha256 = "e".repeat(64); }, r => { r.plan.repository = "other/repo"; },
+    r => { r.candidate.branch += "-ready"; }, r => { r.candidate.commit_sha = "main"; },
+    r => { r.candidate.jpeg_path = "assets/other.jpg"; }, r => { r.review.decision = "hold"; },
+    r => { r.review.article_sha256 = "e".repeat(64); }, r => { r.review.image_sha256 = "b".repeat(64); },
+    r => { r.review.note = ""; }, r => { r.review.reviewed_at = "yesterday"; }
+  ]) {
+    const w = readyPhotoWorld(); mutate(w.record);
+    const result = await context.readPhotoHandoffs({ ...w, ref: REF, report: w.report, slug: "reserve" });
+    assert.equal(result.status, "checked"); assert.equal(result.selected[0].ready_candidate, undefined);
+    assert(!w.calls.includes("ready search"));
+  }
+  const w = readyPhotoWorld();
+  w.update = () => { w.record.candidate.commit_sha = GIT(22); };
+  const moved = await context.readPhotoHandoffs({ ...w, ref: REF, report: w.report });
+  assert.deepEqual(moved.selected, []); assert.equal(moved.attention[0].reason, "ready_candidate_changed");
+  w.open.push({ number: 1040, state: "open", draft: true, body: "slug: reserve",
+    head: { sha: GIT(8), repo: { full_name: REPO } }, base: { sha: REF, ref: "main", repo: { full_name: REPO } } });
+  const owned = await context.readPhotoHandoffs({ ...w, ref: REF, report: w.report });
+  assert.deepEqual(owned.selected, []);
+  assert.deepEqual(owned.attention, [{ slug: "reserve", reason: "open_owner", pr: 1040 }]);
+  const empty = await context.readPhotoHandoffs({ ...w, ref: REF,
+    report: { checkout_sha: REF, photo_followup: [{ ...w.rows[3], status: "rejected" }] } });
+  assert.deepEqual(empty.selected, []); assert.equal(empty.may_generate, false);
+});
 const guidanceDay = "2026-11-27";
 const guidanceText = guidanceDay + ": published=1; tracked=1; desk_next=スポーツ; next=quality-first"
   + "\n題材比較（指定JST日までの直近7本・公開順）：見出し・summary"
