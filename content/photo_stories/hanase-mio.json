@@ -135,6 +135,21 @@
         "cut_id": "04",
         "image_sha256": "58a1712b67f184b41121fc494d626e0ad08d2b0b24114c8eb254d6f1fbe7612e"
       }
+    },
+    {
+      "id": "hanase-mio-post-20261129121741714000",
+      "model_id": "hanase-mio",
+      "published_at": "2026-11-29T12:17:41.714+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "昼、海沿いの売店でスープを買った。風で紙ナプキンが飛びそうになって、カップの下に挟んだ。飲み終わるまで片手も離せなかった。",
+      "source": {
+        "issue_slug": "november-mio-on-the-move-016",
+        "cut_id": "08",
+        "image_sha256": "b6e0992eecb6877663c93a767c48447d793856c9a281c77458de03741dba8773"
+      }
     }
   ]
 }

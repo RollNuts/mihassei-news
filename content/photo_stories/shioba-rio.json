@@ -150,6 +150,21 @@
         "cut_id": "03",
         "image_sha256": "2a378fb236072479792ba8990b356d54c134039ffe4e882010263f9e4b15beef"
       }
+    },
+    {
+      "id": "shioba-rio-post-20261129091252649000",
+      "model_id": "shioba-rio",
+      "published_at": "2026-11-29T09:12:52.649+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "昨夜、窓から街の灯りを眺めていたら、消えるまで見届けたい窓がひとつ。今朝は私のほうが、なかなかカーテンを開けられませんでした。",
+      "source": {
+        "issue_slug": "november-coast-city-rio-015",
+        "cut_id": "10",
+        "image_sha256": "83bb041957fcec3703cde9cb0e766e309e2cb9326231dfa4d3c962b2037b6423"
+      }
     }
   ]
 }

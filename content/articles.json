@@ -1,5 +1,138 @@
 [
   {
+    "slug": "city-bus-contract-sells-evening-power",
+    "category": "政治",
+    "flash": "バスの運行と給電を一括契約",
+    "art": "generic",
+    "fiction_company": "灯浜市（架空）",
+    "fiction_at": "2031-11-29T11:04:31.819Z",
+    "published_at": "2026-11-29T11:04:31.819Z",
+    "publication_slot": "2026-11-29T19:30:00+09:00",
+    "title": "市議会、路線バスの運行と電気を一括契約　夕方は車庫から体育館へ給電",
+    "summary": "2031年、灯浜市議会が路線バスの運行費と、電動バスの蓄電池から市営体育館へ供給する電気の費用を一つの契約にまとめた。初日の夕方、帰庫したバスが体育館の照明を支え、バス会社は乗客を運んでいない時間にも収入を得た。",
+    "paragraphs": [
+      "29日午後5時、灯浜市の市営体育館に隣接するバス車庫で、運転手が午前と午後の便を終えた電動バスを所定の場所に止めた。係員が車両に給電ケーブルをつなぐと、体育館の照明や空調に使う電気の一部がバスの蓄電池から送られ始めた。市が今月の議会で決めた、路線バスの運行と公共施設への電力供給を一つにした契約の初日だった。",
+      "市はこれまで、赤字路線の運行費をバス会社に支払い、体育館の電気は別に電力会社から買っていた。夕方の体育館は利用者が増え、昼間より電力需要が高まる。一方、朝と昼の便だけを担当するバスは車庫に戻っている。2031年には複数メーカーの車両を同じ給電設備につなぎ、車両ごとの残量や送った電力量を計測できる仕組みが普及した。市は交通部門と施設部門が別々に支出していた予算を合わせ、昼の便を維持しながら車庫の蓄電池も使うことにした。",
+      "新しい契約では、乗客を運んだ便に対する運行費に加え、体育館へ送った電力量に応じてバス会社に料金を支払う。ただし、翌朝の運行に必要な残量を下回る車両や、夜の便に使う車両は給電しない。係員が翌日の運行計画を確認し、条件を満たす車両だけを接続する。体育館の電力が足りない分は従来どおり電力会社から購入する。",
+      "体育館専用の蓄電池を買う案もあったが、車庫にある蓄電池を活用すれば新たに購入する容量を減らせる。市は給電設備の設置費を負担し、バス会社は蓄電池の劣化や夜間の充電にかかる費用を見込んで料金を提示した。市議会は、運行費の削減を前提とせず、電力を購入する費用と設備費を合わせた年間の支出を従来方式と比較する条件で契約を認めた。",
+      "午後7時、体育館では地域のバスケットボール教室が始まった。車庫では既に一台の給電が予定残量に達して終了し、もう一台が電気を送っていた。バス会社の所長は、翌朝の便に間に合うよう夜間の充電を確認しながら、電力量計の表示を見て言った。「夕方の便は終わりましたが、まだ売上が立っています」"
+    ],
+    "source": {
+      "kind": "国土交通省の公式発表",
+      "publisher": "国土交通省",
+      "published_at": "2026-11-27T00:00:00+09:00",
+      "url": "https://www.mlit.go.jp/report/press/sogo10_hh_000393.html",
+      "topic": "2026年11月27日、国土交通省はモビリティとインフラでエネルギーをつくる・つかう・つなぐ取組を一体的に推進するモビリティ・エネリンク構想の基本方針に関する中間報告を公表した。2027年3月の最終報告に向け議論する予定。2031年の灯浜市、議会の決定、バス給電と契約方式、実績は創作。"
+    },
+    "scene_prompt": "Horizontal 16:9 realistic documentary newspaper photograph at dusk in a modest fictional Japanese municipal electric bus depot adjacent to a lit public sports gymnasium, a parked unbranded electric route bus connected by a thick charging cable to a fixed bidirectional power station, adult depot worker in plain workwear inspecting the connection from a safe distance, warm light from gym windows in the background, ordinary urban municipal architecture, no readable text, no logos, no exaggerated futuristic effects.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "路線バス",
+      "エネルギー",
+      "公共施設"
+    ],
+    "satire_tags": [],
+    "x_tags": [
+      "路線バス",
+      "エネルギー"
+    ],
+    "x_tickers": [],
+    "reader_interest": "general_society",
+    "editorial_lane": "social_life",
+    "editorial_form": "policy_announcement",
+    "editorial_tone": "plausible_future",
+    "editorial_payoff": "dialogue",
+    "editorial_signature": {
+      "present": "国土交通省がモビリティとインフラを用いたエネルギー自律性向上の構想を中間報告した",
+      "target": "自治体の路線バス運行と公共施設の電力購入を組み合わせた公共調達",
+      "action": "市議会が運行費と給電量に応じた支払を一つの契約にまとめ帰庫した電動バスから体育館へ電気を送る",
+      "outcome": "乗客を運び終えた車両が体育館の電力の一部を支えバス会社が運行外の収入を得る"
+    },
+    "reader_clarity": {
+      "who": "市議会",
+      "action": "路線バスの運行費と電動バスから体育館への給電費を一括契約する",
+      "oddity": "乗客を運び終えたバスの蓄電池が公共施設の電源の一部になり運行外の収入を生む"
+    },
+    "behavior_basis": {
+      "motive": "市は昼の路線便を維持しつつ夕方の公共施設の電力需要にも対応したい",
+      "ordinary_alternative": "運行補助と電力契約を分け体育館専用の蓄電池を購入する",
+      "why_not": "帰庫中の車両の蓄電池を共用すれば専用蓄電池の購入容量を減らせる可能性がありバス会社も給電収入を得られる",
+      "evidence_quote": "体育館専用の蓄電池を買う案もあったが、車庫にある蓄電池を活用すれば新たに購入する容量を減らせる。"
+    },
+    "plausibility_basis": {
+      "present_signal": "2026年11月27日に国土交通省がモビリティとインフラのエネルギー利用を一体化する構想の中間報告を公表した",
+      "continuation_force": "電動バスの普及と機種を越えた給電・計測設備の整備、自治体の交通維持費と電力費の一体調達が進む",
+      "future_result": "市が路線運行と公共施設への給電を一括契約し、帰庫中のバスが体育館の電力を供給して運行外の収入を得る"
+    }
+  },
+  {
+    "slug": "snowblower-shared-incident-log-reveals-icy-passage",
+    "category": "事件",
+    "flash": "除雪機の記録から凍結箇所を発見",
+    "art": "generic",
+    "fiction_company": "雪梢住宅組合（架空）",
+    "fiction_at": "2031-11-29T08:09:58+09:00",
+    "published_at": "2026-11-29T08:09:58+09:00",
+    "publication_slot": "2026-11-29T07:30:00+09:00",
+    "title": "除雪機の転倒事故、別の住人にも同じ場所で危険　貸出機の記録から通路を改修",
+    "summary": "2031年、雪梢住宅組合の集合住宅で、除雪機を使っていた住人が転倒した。共同で貸し出す機械の停止記録を調べると、別の住人も同じ通路で何度も転びかけていたことが分かった。組合は雪を置く場所を変え、通路の凍結対策を行った。",
+    "paragraphs": [
+      "26日朝、雪梢住宅組合の集合住宅で、共同の除雪機を使っていた68歳の男性が通路で足を滑らせ、転倒した。手が操作部から離れると機械は安全装置で停止した。男性は手首を負傷したが、近くの住人が付き添って受診した。組合の管理担当者は除雪機を回収し、事故の調査を始めた。",
+      "この組合は、住人が自分で除雪機を買わずに済むよう、複数の棟で機械を共同利用している。貸出機には、急な停止や機体の傾きが記録される装置があり、事故や故障の際に調べられる。2031年にはメーカーが異なる機械でも共通の形式で記録を読めるようになり、組合は利用者の同意を得て、停止場所と時刻だけを建物の敷地図に重ねている。",
+      "担当者が男性の事故前の記録を調べると、過去の降雪日に別の二台も同じ通路の数メートルの範囲で急停止していた。停止だけでは転倒しかけたかどうかは分からない。担当者が当時の利用者に聞くと、いずれも凍った路面で足を滑らせ、作業を中断していた。けががなかったため、組合に報告していなかったという。",
+      "現場を調べた管理会社は、隣の駐車場から集めた雪を通路の上手に積んでいたことに気づいた。昼に解けた水が通路を横切り、夜に再び凍っていた。利用者に注意を呼びかけるだけでは、その場所に立つたび同じ危険が残る。組合は通路での機械の使用を中止し、専門業者に凍結箇所の処置を依頼した。",
+      "駐車場の一部を新しい雪置き場にするため、住人は二台分の駐車区画を冬の間使えなくなる。組合は近くの空き区画を借り、その費用を共同で負担する。貸出機の記録装置にも費用がかかるが、事故にならなかった危険を見つけられる利点がある。記録を提出しない個人所有の機械もあり、組合は住人から直接危険箇所を聞く窓口も残した。",
+      "29日朝、専門業者が古い雪の山を移し終えた。組合の担当者が通路を歩くと、以前は壁際の雪から路面を横切っていた水の跡が、途中で途切れていた。住人たちは、除雪機の使い方だけでなく、自分たちが雪を置いていた場所も事故の原因になり得たことを知った。"
+    ],
+    "source": {
+      "kind": "公的機関の製品事故注意喚起",
+      "publisher": "独立行政法人製品評価技術基盤機構（NITE）",
+      "published_at": "2026-11-26T00:00:00+09:00",
+      "url": "https://www.nite.go.jp/jiko/chuikanki/press/2026fy/prs261126.html",
+      "topic": "2026年11月26日、NITEは除雪機による人的被害事故について、2016〜2025年度の通知35件のうち28件が誤使用や不注意によるものであったと公表し、安全な使用方法を本人・家族・地域で共有するよう呼びかけた。2031年の事故、雪梢住宅組合、共同貸出機の記録方式、通路の調査と雪置き場の変更は創作。"
+    },
+    "scene_prompt": "Horizontal 16:9 realistic documentary newspaper photograph at a modest fictional Japanese apartment complex after early winter snowfall, two adult Japanese housing maintenance workers in plain winter workwear stand on a cleared pedestrian path looking at the former snow pile site beside the parking area, a powered-off walk-behind snow blower parked away from the people, remaining white snow along the edges and a faint wet streak on the pavement, soft overcast morning light, natural proportions, no injured person, no dangerous action, no readable text, no logos.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "除雪",
+      "製品安全",
+      "集合住宅"
+    ],
+    "satire_tags": [],
+    "x_tags": [
+      "除雪",
+      "製品安全"
+    ],
+    "x_tickers": [],
+    "reader_interest": "general_society",
+    "editorial_lane": "social_life",
+    "editorial_form": "feature",
+    "editorial_tone": "plausible_future",
+    "editorial_payoff": "visible_result",
+    "editorial_signature": {
+      "present": "2026年にNITEが除雪機の事故と安全な使い方の家族・地域での共有を注意喚起した",
+      "target": "共同貸出除雪機の停止履歴から住宅の同一箇所の未報告の危険を発見する事故調査",
+      "action": "住宅組合が機種横断の記録を敷地図に重ねて利用者の証言と現地調査を照合し雪置き場を移す",
+      "outcome": "一件の負傷事故から未報告の危険が判明し住人の駐車区画の一部を雪置き場に変えて通路への融雪水を減らす"
+    },
+    "reader_clarity": {
+      "who": "住人",
+      "action": "除雪機の使用中に転倒し別の住人も同じ通路で足を滑らせていたことが貸出機の記録と聞き取りで分かる",
+      "oddity": "個々の機械の事故が共同の敷地図でつながり雪を置く場所の問題として改善される"
+    },
+    "behavior_basis": {
+      "motive": "住宅組合は共同の除雪機で個人の購入負担を減らしながら同じ通路での再発を防ぎたい",
+      "ordinary_alternative": "利用者ごとに注意を呼びかけ機械の故障や操作だけを調べる",
+      "why_not": "けがに至らなかった危険は報告されず同じ通路に凍結の原因が残るため、停止記録と聞き取りを組み合わせて敷地の条件を調べる",
+      "evidence_quote": "利用者に注意を呼びかけるだけでは、その場所に立つたび同じ危険が残る。"
+    },
+    "plausibility_basis": {
+      "present_signal": "2026年にNITEが除雪機の事故を公表し本人だけでなく家族や地域との安全情報共有を求めた",
+      "continuation_force": "共同利用機の維持管理に必要な停止履歴の記録が普及しメーカーを越えた共通形式と利用者同意に基づく敷地内の位置照合が実用化される",
+      "future_result": "負傷事故の調査で複数機の未報告の危険が重なった場所を発見し住宅の雪置き場そのものを変える"
+    }
+  },
+  {
     "slug": "cinema-archive-live-guitar-guest",
     "category": "エンタメ",
     "flash": "映画館で共演",
