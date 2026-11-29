@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "protocol": "ready_then_claim",
+  "kind": "native_image_generation_claim",
+  "status": "reserved_generation_unconfirmed",
+  "branch": "native-image-generation-claim/a0a2b930e1a5b72a0eeba4dc32f90337ed17bd6a54f075ed54a05121a7f856aa",
+  "receipt_path": "maintenance/native-image-generation-claims/a0a2b930e1a5b72a0eeba4dc32f90337ed17bd6a54f075ed54a05121a7f856aa.json",
+  "repository": "RollNuts/mihassei-news",
+  "identity": "a0a2b930e1a5b72a0eeba4dc32f90337ed17bd6a54f075ed54a05121a7f856aa",
+  "slug": "snowblower-shared-incident-log-reveals-icy-passage",
+  "article_sha256": "a4182941e8ad1f7d0bc320158163c15bf3fdaf3f1d962d605036a58452c734d1",
+  "logical_run_id": "news-photo-v1:a4182941e8ad1f7d0bc320158163c15bf3fdaf3f1d962d605036a58452c734d1",
+  "prompt_sha256": "0b408895ec6f3008472a0198683cc1e57f22080a20dcf75183312c02c883a8ca",
+  "reserved_at": "2026-11-29T11:10:26.039Z",
+  "baseline": {
+    "commit_sha": "7e934c7daf6fb63ea602457897c80348439789ab",
+    "tree_sha": "2ef82c0b316a92d4de6f7060863f21cba173a205",
+    "protected_hashes": {
+      "content/articles.json": "8c28a2dade69207637d09ace148bcf9ab43e5ce83fdaae374cb71999f1966ce3",
+      "assets/generated/manifest.json": "d17c7995f18696ef27372efa0960ba0098829f45044ace5ec2de1722e2c47d8f",
+      "content/visual_reviews.json": "e9bcd09869cef4ebb06672c4ae5db81f1694e616a5b80d3bced745eb5a20e5ed"
+    }
+  },
+  "transport_preflight": {
+    "kind": "native_image_transport_preflight",
+    "status": "passed",
+    "branch": "native-image-generation-claim/a0a2b930e1a5b72a0eeba4dc32f90337ed17bd6a54f075ed54a05121a7f856aa",
+    "receipt_path": "maintenance/native-image-preflight/receipt.json",
+    "receipt_sha256": "f3740b7ccce8f1b8fac6919c1370d306624fbcb26fb8dd90357c7ad63d52b920",
+    "observed_at": "2026-11-28T23:10:47.824Z",
+    "route": "read_candidate_png through the original file adapter",
+    "source_sha256": "e7d768652abcb3292c99905f5544c3eeb91933aef573ee912e7babb3450d1744",
+    "jpeg_sha256": "974a39a8a8e509df3b2324fab77f42a85738a897e1ee5644244ba5c1ca545b33",
+    "commit_sha": "578164fff25959ff95b1bee5467ce2fb33850057"
+  }
+}
