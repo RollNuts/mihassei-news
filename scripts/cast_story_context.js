@@ -7,6 +7,7 @@ var CastStoryContext = (function () {
   const SHA = /^[0-9a-f]{64}$/, GIT = /^[0-9a-f]{40}$/, SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   const CUT = /^(?:0[1-9]|10)$/, JST = 9 * 60 * 60 * 1000;
   const REPOSITORY = "RollNuts/mihassei-news", WEEKLY_PATH = "docs/DAILY_EDITORIAL_BRIEF.md";
+  const CATALOG_PATH = "content/photo_issues.json";
   const WEEKLY_ANCHOR = "weekly-stock-handoff", WEEKLY_REF = WEEKLY_PATH + "#" + WEEKLY_ANCHOR;
   const PERSONA = ["occupation", "casting_specialty", "first_person", "personality", "voice", "likes", "weakness"];
 
@@ -85,13 +86,18 @@ var CastStoryContext = (function () {
     };
   }
 
-  function creatorContext(catalog, index, modelId, now, clock) {
-    if (!object(catalog) || catalog.schema_version !== 1 || !Array.isArray(catalog.models)
-        || !Array.isArray(catalog.issues)) throw Error("Invalid creator context inputs");
+  function creatorModel(catalog, modelId) {
     const matches = catalog.models.filter(model => object(model) && model.id === modelId);
     const model = matches[0];
     if (matches.length !== 1 || model.fictional !== true || !Number.isInteger(model.age)
         || model.age < 20 || model.age > 99) throw Error("Unknown fictional adult creator");
+    return model;
+  }
+
+  function creatorContext(catalog, index, modelId, now, clock) {
+    if (!object(catalog) || catalog.schema_version !== 1 || !Array.isArray(catalog.models)
+        || !Array.isArray(catalog.issues)) throw Error("Invalid creator context inputs");
+    const model = creatorModel(catalog, modelId);
     const persona = { id: modelId, name: text(model.name, 100, "creator name"),
       age: model.age, fictional: true, character: character(model) };
 
@@ -190,13 +196,17 @@ var CastStoryContext = (function () {
     catch (_) { throw Error("GitHub fetch_file failed: " + path); }
     return filePayload(reply, path);
   }
-  async function readWeeklyHandoff({ fetchFile, ref, modelName } = {}) {
+  async function readWeeklyHandoff({ fetchFile, ref, modelName, modelId } = {},
+      getCatalog = async () => JSON.parse((await fileAt(fetchFile, ref, CATALOG_PATH)).content)) {
+    const byId = modelId !== undefined;
+    const validOwner = byId ? typeof modelId === "string" && SLUG.test(modelId) && modelName === undefined
+      : typeof modelName === "string" && !!modelName.trim() && modelName === modelName.trim()
+        && modelName.length <= 100 && !/[\r\n*]/.test(modelName);
     if (typeof fetchFile !== "function" || typeof ref !== "string" || ref.length !== 40 || !GIT.test(ref)
-        || typeof modelName !== "string" || !modelName.trim() || modelName !== modelName.trim()
-        || modelName.length > 100 || /[\r\n*]/.test(modelName))
-      throw Error("Provide fetchFile, a full immutable commit SHA, and an exact display name");
+        || !validOwner)
+      throw Error("Provide fetchFile, a full immutable commit SHA, and one creator ID or exact display name");
     const source = { repository: REPOSITORY, ref, weekly_handoff: WEEKLY_REF };
-    const result = { model_name: modelName, weekly_stock_status: "not_checked", source };
+    const result = { ...(byId ? { model_id: modelId } : { model_name: modelName }), weekly_stock_status: "not_checked", source };
     let file;
     try { file = await fileAt(fetchFile, ref, WEEKLY_PATH); }
     catch (_) { return { ...result, status: "unverified", reason: "weekly_file_unavailable" }; }
@@ -211,16 +221,33 @@ var CastStoryContext = (function () {
     const issue = /^- \*\*第[1-9][0-9]*号\*\*\s+—\s+\S/;
     if (!issue.test(lines[i]) || !lines[i + 1]?.startsWith("- "))
       return { ...result, status: "unverified", reason: "weekly_section_unverified" };
-    let handoff;
+    let handoff, matchedName, legacyName = modelName;
+    const ownerCounts = new Map();
     for (i++; i < lines.length && lines[i].startsWith("- "); i++) {
       const row = /^- \*\*([^*]+)\*\*\s+—\s+(.+)$/.exec(lines[i]);
       if (!row || issue.test(lines[i])) return { ...result, status: "unverified", reason: "weekly_section_unverified" };
-      if (row[1] !== modelName && row[1] !== modelName + "の繰越") continue;
+      const profile = /^\[([^\[\]]+)\]\(https:\/\/veripsa\.com\/photo\/models\/([a-z0-9]+(?:-[a-z0-9]+)*)\/\)(?:の繰越)?$/.exec(row[1]);
+      if (!profile && /[\[\]():/]/.test(row[1]))
+        return { ...result, status: "unverified", reason: "weekly_creator_unverified" };
+      if (!profile && legacyName === undefined) {
+        try {
+          const catalog = await getCatalog();
+          legacyName = text(creatorModel(catalog, modelId).name, 100, "creator name");
+          if (catalog.models.filter(model => model?.name === legacyName).length !== 1)
+            throw Error("Ambiguous creator name");
+        } catch (_) { return { ...result, status: "unverified", reason: "weekly_creator_unverified" }; }
+      }
+      const ownerName = profile ? profile[1] : row[1].replace(/の繰越$/, "");
+      ownerCounts.set(ownerName, (ownerCounts.get(ownerName) || 0) + 1);
+      const matchesOwner = byId && profile ? profile[2] === modelId : ownerName === legacyName;
+      if (!matchesOwner) continue;
       if (handoff !== undefined) return { ...result, status: "unverified", reason: "duplicate_model_handoff" };
+      matchedName = ownerName;
       handoff = row[2].trim();
       if (!handoff || handoff.length > 1500)
         return { ...result, status: "unverified", reason: "invalid_model_handoff" };
     }
+    if (ownerCounts.get(matchedName) > 1) return { ...result, status: "unverified", reason: "duplicate_model_handoff" };
     return handoff === undefined ? { ...result, status: "not_listed" } : { ...result, status: "found", handoff };
   }
   async function read({ fetchFile, ref, modelId, now, skipIfRecorded = false, compactPhotos = false } = {}) {
@@ -229,16 +256,23 @@ var CastStoryContext = (function () {
         || typeof skipIfRecorded !== "boolean" || typeof compactPhotos !== "boolean")
       throw Error("Provide fetchFile, a full immutable commit SHA, and a creator ID");
     const storyPath = "content/photo_stories/" + modelId + ".json";
-    const catalogPath = "content/photo_issues.json", historyPath = "content/photo_stories.json";
+    const historyPath = "content/photo_stories.json";
     const source = { repository: REPOSITORY, ref, story_path: storyPath, weekly_handoff: WEEKLY_REF, blob_shas: {} };
     async function load(path) {
       const file = await fileAt(fetchFile, ref, path);
       source.blob_shas[path] = file.sha;
       return JSON.parse(file.content);
     }
-    const [catalog, history, stream] = await Promise.all([
-      skipIfRecorded ? undefined : load(catalogPath), load(historyPath), load(storyPath)
+    let catalogRequest;
+    const getCatalog = () => catalogRequest ??= load(CATALOG_PATH);
+    const [catalog, history, stream, weekly] = await Promise.all([
+      skipIfRecorded ? undefined : getCatalog(), load(historyPath), load(storyPath),
+      readWeeklyHandoff({ fetchFile, ref, modelId }, getCatalog)
     ]);
+    if (weekly.source.blob_sha) source.blob_shas[WEEKLY_PATH] = weekly.source.blob_sha;
+    const weeklyHandoff = { status: weekly.status };
+    if (weekly.handoff) weeklyHandoff.handoff = weekly.handoff;
+    if (weekly.reason) weeklyHandoff.reason = weekly.reason;
     for (const doc of [history, stream]) {
       if (!object(doc) || doc.schema_version !== 1 || !Array.isArray(doc.stories))
         throw Error("Invalid creator story catalog");
@@ -249,14 +283,14 @@ var CastStoryContext = (function () {
     const index = indexStories(stories, modelId, clock);
     if (skipIfRecorded && index.daily.today_has_record) {
       return { schema_version: 1, verification: "story_records_only", image_bytes_verified: false,
-        open_prs: "unknown", as_of: now, model_id: modelId, ...index.daily, source };
+        open_prs: "unknown", as_of: now, model_id: modelId, ...index.daily, weekly_handoff: weeklyHandoff, source };
     }
-    const result = creatorContext(skipIfRecorded ? await load(catalogPath) : catalog, index, modelId, now, clock);
+    const result = creatorContext(catalog ?? await getCatalog(), index, modelId, now, clock);
     if (compactPhotos) {
       result.photos = result.photos.map(({ issue_slug, cut_id, image_sha256, alt, setting }) =>
         ({ issue_slug, cut_id, image_sha256, alt, setting }));
     }
-    return { ...result, source };
+    return { ...result, weekly_handoff: weeklyHandoff, source };
   }
   return Object.freeze({ build, read, readWeeklyHandoff, photoLocation });
 })();
