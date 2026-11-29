@@ -1137,6 +1137,14 @@
     "cinema-archive-live-guitar-guest": {"article_sha256":"caabe7cbf0475407834fdad0f1575337f8e64349dae6ff16c794ccc5bdabad4e","decision":"rejected","image_sha256":"be0ff1ca03a514e16336cee39b0718c381ec5b3a839e27bf0f68e52f93b8b483","note":"原PNGと1200×675 JPEGを固定候補commit b2996225781f60c79450c754f45246b3b46565b7から実表示。人物の肌・布・暗所の光は写真として自然だが、演奏者とスクリーンの間に複数列の客席があり、本文の「最前列」と一致しない。ヘッドストックに文字風の線も見える。本文の位置関係を誤認させるため不採用。同条件の再生成をしない。原PNG/JPEGと来歴は候補に保持し、本文に合う専用SVGへ代替。","reviewed_at":"2026-11-28T11:16:53.437Z"}
   ,
     "city-bus-contract-sells-evening-power": {"decision":"accepted","article_sha256":"74b2885633ed7e8d297e954d31e4f5fd6e1e9c8f7fc6e12b63412f59e130e487","image_sha256":"ef42b7aa4eb7d577bd74899f223284718faee4cecc9b533eb04748ae68a5d214","reviewed_at":"2026-11-29T11:07:58.735Z","note":"固定候補140471dfの原PNGと1200×675 JPEGを実表示。場面：帰庫した路線バスの側面端子から太いケーブルが固定設備へ接続され、係員が確認し、隣接体育館には照明とバスケットボール利用者が見える。電力の流向を写真だけで断定する表示はなく本文が補う。写真らしさ：夕暮れの自然光、車窓の反射、車体金属と舗装の細部、作業服のしわ、足元の影が自然。ロゴ・読める架空文字・誇張発光なし。"}
+  ,
+    "factory-improvement-design-license": {
+  "decision": "accepted",
+  "article_sha256": "95c00d6af605c4af45f947c1664b5e29e51e7e638cc8b30316db84328c56afd4",
+  "image_sha256": "d917ff8d080980f7810e48be92f6e260fa702f1ffb7efced519a0cb683cd95f4",
+  "reviewed_at": "2026-11-29T23:10:04.012Z",
+  "note": "固定候補d52e4f44から原PNGと1200×675 JPEGを読戻し・実表示。町工場の作業員2人、灰色の部品箱を支える青い傾斜台、同じ構造の黄色い台が写る紙写真が明瞭で、本文末の共有場面に一致。金属部品、台の支点と支持枠、窓の自然光、服と手・顔が自然で、読める虚偽文字やロゴ、SF装置はない。縮小後も青い実物と黄色い写真を区別できる。"
+}
   },
   "version": 1
 }
