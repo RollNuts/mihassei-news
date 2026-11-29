@@ -238,12 +238,15 @@ var NativeImageStage = (function () {
       // Read-only preparation for a new article photo. The candidate commit is
       // provenance, never the publication tree or a merge parent. Acceptance
       // must already have been recorded by the person who displayed the images.
-      const {plan:requestedPlan,candidateCommitSha,pullRequestNumber,expectedHeadSha,articleSha256,reviewSource}=input||{};
+      const {plan:requestedPlan,candidateCommitSha,pullRequestNumber,originPullRequestNumber,expectedHeadSha,articleSha256,reviewSource}=input||{};
       checkPlan(requestedPlan);
       const plan={...requestedPlan,protectedHashes:{...requestedPlan.protectedHashes}};
+      const recovery=originPullRequestNumber!==undefined;
+      const prNumber=recovery?originPullRequestNumber:pullRequestNumber;
       if(typeof candidateCommitSha!=="string"||typeof expectedHeadSha!=="string"
         ||!GIT.test(candidateCommitSha)||!GIT.test(expectedHeadSha)
-        ||candidateCommitSha===expectedHeadSha||!Number.isSafeInteger(pullRequestNumber)||pullRequestNumber<1
+        ||candidateCommitSha===expectedHeadSha||!Number.isSafeInteger(prNumber)||prNumber<1
+        ||recovery&&pullRequestNumber!==undefined
         ||articleSha256!==plan.articleSha256||typeof reviewSource!=="string")
         throw Error("Publication preparation requires fixed candidate/PR SHAs, the current article SHA and an actual review source");
       if(typeof manifestPatch?.appendImage!=="function"||typeof manifestPatch?.appendReview!=="function")
@@ -255,16 +258,36 @@ var NativeImageStage = (function () {
         if(!cache.has(key))cache.set(key,read(path,ref,encoding));
         return cache.get(key);
       }
-      async function currentPR(){
-        const pr=await fetchJSON("/pulls/"+pullRequestNumber);
+      async function publicationTarget(){
+        if(recovery){
+          const pr=await fetchJSON("/pulls/"+prNumber+"?read_nonce="+freshNonce());
+          const body=typeof pr.body==="string"?pr.body:"";
+          const blocks=[...body.matchAll(/^<!-- publication-finalize\s*\n([\s\S]*?)\n-->\r?$/gm)];
+          const approval=blocks.length===1?JSON.parse(blocks[0][1]):null;
+          if(pr.number!==prNumber||pr.state!=="closed"||pr.merged!==true||!GIT.test(pr.head?.sha||"")
+            ||pr.base?.repo?.full_name!==repository||pr.base?.ref!=="main"||pr.head.repo?.full_name!==repository
+            ||!["OWNER","MEMBER","COLLABORATOR"].includes(pr.author_association)
+            ||!/^<!-- photo-recovery(?::[1-9][0-9]*)? -->\r?$/m.test(body)
+            ||approval?.version!==1||approval.kind!=="news"||approval.approved_head!==pr.head.sha
+            ||approval.first_read!=="passed"||approval.merge_after_ci!==true
+            ||approval.article_sha256?.[plan.slug]!==articleSha256)
+            throw Error("Merged source PR does not identify the reviewed article for recovery");
+          const branch="photo-recovery/"+plan.slug+"-"+articleSha256.slice(0,12);
+          const [existing]=await matchingHeads(branch);
+          if(existing)throw Error("Recovery branch already exists; continue its owner PR");
+          const main=await fetchJSON("/branches/main?read_nonce="+freshNonce());
+          if(main.name!=="main"||main.commit?.sha!==expectedHeadSha)throw Error("Main changed during photo recovery preparation");
+          return {branch,sourceHead:pr.head.sha};
+        }
+        const pr=await fetchJSON("/pulls/"+prNumber);
         if(pr.number!==pullRequestNumber||pr.state!=="open"||pr.merged===true
           ||pr.head?.sha!==expectedHeadSha||pr.head?.repo?.full_name!==repository
           ||pr.base?.repo?.full_name!==repository||pr.base?.ref!=="main"
           ||typeof pr.head.ref!=="string"||!pr.head.ref||pr.head.ref==="main"
           ||pr.head.ref.startsWith("native-image-"))throw Error("Working publication PR changed or is not an open same-repository PR to main");
-        return pr;
+        return {branch:pr.head.ref,sourceHead:pr.head.sha};
       }
-      const pr=await currentPR(),commit=await fetchJSON("/git/commits/"+expectedHeadSha);
+      const target=await publicationTarget(),commit=await fetchJSON("/git/commits/"+expectedHeadSha);
       if(commit.sha!==expectedHeadSha||!GIT.test(commit.tree?.sha||""))throw Error("Working PR commit/tree response mismatch");
       const tree=await fetchJSON("/git/trees/"+commit.tree.sha+"?recursive=1");
       if(tree.sha!==commit.tree.sha||tree.truncated!==false||!Array.isArray(tree.tree)
@@ -327,9 +350,9 @@ var NativeImageStage = (function () {
           receipt_sha256:saved.receipt_sha256,original_png_parts:r.source.parts,
           transport_preflight:g.transport_preflight,generation_claim:g.generation_claim}};
       const manifestSource=manifestPatch.appendImage({manifestSource:current.raw[PROTECTED[1]],slug:plan.slug,imageSource:JSON.stringify(record,null,2)});
-      const latest=await currentPR();
-      if(latest.head.ref!==pr.head.ref)throw Error("Working publication branch changed during preparation");
-      return {status:"prepared_not_published",repository,pullRequestNumber,branch:pr.head.ref,
+      const latest=await publicationTarget();
+      if(latest.branch!==target.branch||latest.sourceHead!==target.sourceHead)throw Error("Working publication branch changed during preparation");
+      return {status:"prepared_not_published",repository,...(recovery?{originPullRequestNumber}:{pullRequestNumber}),branch:target.branch,
         expectedHeadSha,baseTreeSha:commit.tree.sha,articleSha256,
         candidate:{commitSha:candidateCommitSha,receiptPath:plan.directory+"/receipt.json",receiptSha256:saved.receipt_sha256,
           sourcePngSha256:r.source.sha256,jpegSha256:r.jpeg.sha256,jpegBlobSha:r.jpeg.blob_sha},

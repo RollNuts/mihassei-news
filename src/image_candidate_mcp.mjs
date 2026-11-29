@@ -260,13 +260,28 @@ async function readWeeklyPng(args,fetchImpl){
   const prefix="maintenance/photo-issue-plans/"+issue+"/";
   if(!path.startsWith(prefix)||!WEEKLY_ORIGINAL.test(path.slice(prefix.length)))
     throw failure("invalid_arguments");
-  const url=RAW+commit+"/"+path;
-  const response=await fetchImpl(url,{method:"GET",redirect:"manual",cache:"no-store",credentials:"omit",
-    headers:{accept:"image/png"},signal:AbortSignal.timeout(5000)});
-  if(response.status!==200||response.redirected||response.url&&response.url!==url)throw failure("file_unavailable");
-  const type=(response.headers.get("content-type")||"").split(";",1)[0].trim().toLowerCase();
-  if(type!=="image/png")throw failure("unexpected_file_type");
-  return pngResult(await limited(response,MAX_PNG),{commit,path},expected_sha256);
+  // Both GitHub representations address the same public file at the same commit.
+  async function download(url,accept,rawHost){
+    const response=await fetchImpl(url,{method:"GET",redirect:"manual",credentials:"omit",
+      headers:{accept,"user-agent":"Mihassei-Weekly-Original-Reader"},signal:AbortSignal.timeout(5000)});
+    if(response.redirected||response.url&&response.url!==url)throw failure("file_unavailable");
+    if(rawHost&&[502,503,504].includes(response.status)){
+      await response.body?.cancel();
+      return null;
+    }
+    if(response.status!==200)throw failure("file_unavailable");
+    const type=(response.headers.get("content-type")||"").split(";",1)[0].trim().toLowerCase();
+    if(type!=="image/png"&&(rawHost||!["application/vnd.github.raw+json","application/octet-stream"].includes(type)))
+      throw failure("unexpected_file_type");
+    return limited(response,MAX_PNG);
+  }
+  let bytes;
+  try{bytes=await download(RAW+commit+"/"+path,"image/png",true);}
+  catch(error){
+    if(!(error instanceof TypeError)&&!["TimeoutError","AbortError"].includes(error?.name))throw error;
+  }
+  if(!bytes)bytes=await download(API+"/contents/"+path+"?ref="+commit,"application/vnd.github.raw+json",false);
+  return pngResult(bytes,{commit,path},expected_sha256);
 }
 function encodedBase64(bytes){
   if(typeof bytes.toBase64==="function")return bytes.toBase64();

@@ -180,7 +180,7 @@ test('weekly PNG reader preserves a 2.3 MB original and an actual supplemental p
       assert.equal(String(url),'https://raw.githubusercontent.com/RollNuts/mihassei-news/'+weeklyCommit+'/'+args.path);
       assert.equal(opts.method,'GET');
       assert.equal(opts.redirect,'manual');
-      assert.equal(opts.cache,'no-store');
+      assert.equal(opts.cache,undefined);
       assert.equal(opts.credentials,'omit');
       assert.ok(opts.signal instanceof AbortSignal);
       const headers=new Headers(opts.headers);
@@ -217,6 +217,37 @@ test('weekly reader rejects moving refs, out-of-scope files and extra source opt
   assert.equal(requests,0);
 });
 
+test('a transient error reading a public weekly original uses its pinned GitHub Contents representation once',async()=>{
+  const args={...weeklyArgs,expected_sha256:sha(bytes)};
+  const rawMedia='application/vnd.github.raw+json';
+  for(const first of [
+    ()=>new Response(null,{status:503}),
+    ()=>{throw new DOMException('timed out','TimeoutError');},
+    ()=>new Response(new ReadableStream({start(controller){controller.error(new TypeError('interrupted'));}}),
+      {headers:{'content-type':'image/png'}})
+  ]){
+    let calls=0;
+    const response=await send(weeklyCall(args),(url,options)=>{
+      if(++calls===1)return first();
+      assert.equal(url,'https://api.github.com/repos/RollNuts/mihassei-news/contents/'+args.path+'?ref='+args.commit);
+      assert.equal(options.credentials,'omit');
+      assert.equal(options.redirect,'manual');
+      assert.equal(new Headers(options.headers).get('accept'),rawMedia);
+      assert.equal(new Headers(options.headers).has('authorization'),false);
+      return new Response(bytes,{headers:{'content-type':rawMedia+'; charset=utf-8'}});
+    });
+    assert.equal(calls,2);
+    assert.equal(response.result.structuredContent.sha256,args.expected_sha256);
+    assert.equal(response.result.structuredContent.image_url,'data:image/png;base64,'+bytes.toString('base64'));
+  }
+  let calls=0;
+  safeError(await send(weeklyCall({...args,expected_sha256:'0'.repeat(64)}),()=>{
+    if(++calls===1)return new Response(null,{status:502});
+    return new Response(bytes,{headers:{'content-type':rawMedia}});
+  }),'sha256_mismatch');
+  assert.equal(calls,2);
+});
+
 test('weekly PNG read fails on hash mismatch, empty or oversized bytes, wrong MIME and redirect',async()=>{
   const args={...weeklyArgs,expected_sha256:sha(bytes)};
   const cases=[
@@ -226,6 +257,7 @@ test('weekly PNG read fails on hash mismatch, empty or oversized bytes, wrong MI
     ['file_too_large',args,()=>new Response(bytes,{headers:{'content-type':'image/png','content-length':String(maxPng+1)}})],
     ['file_too_large',args,()=>new Response(new Uint8Array(maxPng+1),{headers:{'content-type':'image/png'}})],
     ['unexpected_file_type',args,()=>new Response(bytes,{headers:{'content-type':'text/plain'}})],
+    ...[403,404,429].map(status=>['file_unavailable',args,()=>new Response(null,{status})]),
     ['file_unavailable',args,()=>new Response(null,{status:302,headers:{location:'https://example.com/elsewhere.png'}})]
   ];
   for(const [error,request,upstream] of cases){

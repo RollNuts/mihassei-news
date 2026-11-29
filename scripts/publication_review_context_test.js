@@ -1169,8 +1169,7 @@ test("ordinary empty first-read inventory finds only explicit merged photograph 
     const u = new URL(url), route = u.pathname.replace("/repos/" + REPO, "");
     if (route === "/git/ref/heads/main") return { object: { sha: REF } };
     if (route === "/pulls") return open;
-    if (route === "/pulls/1040/files") return [{ filename: changedPath, status: "modified" }];
-    if (route.startsWith("/compare/")) return { merge_base_commit: { sha: BASE } };
+    if (route === "/compare/" + REF + "..." + GIT(20)) return ownerComparison(changedPath);
     if (route.endsWith("/check-runs")) return { check_runs: [{ name: "Photograph completion", head_sha: REF,
       app: { slug: "github-actions" }, status: "completed", conclusion: "failure", output: { text: JSON.stringify(report) } }] };
     if (route === "/search/issues") {
@@ -1236,6 +1235,10 @@ test("ordinary empty first-read inventory finds only explicit merged photograph 
   assert.equal((await context.readPhotoHandoffs({ fetchRepository: () => { throw Error("offline"); }, ref: REF })).status, "unverified");
 });
 
+function ownerComparison(path, base = BASE) {
+  return { base_commit: { sha: REF }, merge_base_commit: { sha: base }, files: [{ filename: path, status: "modified" }] };
+}
+
 function docsAdvance() {
   const side = GIT(3), head = GIT(4), path = "docs/VISUAL_OPERATIONS.md";
   const rows = ["morning", "evening", "weekend", "reserve"].map((slug, i) =>
@@ -1255,7 +1258,7 @@ function docsAdvance() {
       fixture.calls.push(route);
       if (route === "/git/ref/heads/main") return { object: { sha: fixture.main } };
       if (route === "/pulls") return fixture.open;
-      if (route === "/pulls/1040/files") return [{ filename: "assets/generated/morning.jpg", status: "modified" }];
+      if (route === "/compare/" + REF + "..." + GIT(8)) return ownerComparison("assets/generated/morning.jpg");
       if (route === "/commits/" + REF + "/check-runs") return fixture.missing;
       if (route === "/commits/" + BASE + "/check-runs") return fixture.checked;
       if (route === "/compare/" + REF + "~1..." + REF) return fixture.diff;
@@ -1274,6 +1277,51 @@ function docsAdvance() {
   };
   return fixture;
 }
+
+test("an explicit recovery slug checks only the named follow-up with the usual source and open-owner guards", async () => {
+  const w = docsAdvance(), target = w.rows.at(-1);
+  const report = { checkout_sha: REF, photo_followup: w.rows };
+  const opts = { ...w, ref: REF, report, slug: target.slug };
+  const found = await context.readPhotoHandoffs(opts);
+  assert.equal(found.status, "checked"); assert.equal(found.scoped_slug, target.slug); assert.equal(found.next_offset, null);
+  assert.deepEqual(found.selected.map(row => [row.pr, row.article_sha256]), [[104, target.article_sha256]]);
+  assert.equal(w.calls.filter(path => path === "/search/issues").length, 1);
+  assert.equal(found.may_generate, false);
+  w.open.push({ number: 1040, state: "open", draft: true, body: "slug: " + target.slug,
+    head: { sha: GIT(8), repo: { full_name: REPO } }, base: { sha: REF, ref: "main", repo: { full_name: REPO } } });
+  const owned = await context.readPhotoHandoffs(opts);
+  assert.deepEqual(owned.selected, []); assert.deepEqual(owned.attention, [{ slug: target.slug, reason: "open_owner", pr: 1040 }]);
+  for (const invalid of [{ slug: "unknown" }, { slug: "../invalid" }, { offset: 1 },
+    { report: { ...report, checkout_sha: BASE } },
+    { report: { ...report, photo_followup: [{ ...target, status: "rejected" }] } }]) {
+    const result = await context.readPhotoHandoffs({ ...opts, ...invalid });
+    assert.equal(result.status, "unverified"); assert.equal(result.may_generate, false); assert.equal(result.selected, undefined);
+  }
+});
+
+test("later editions quoting a held photograph do not mask its original approval", async () => {
+  const w = docsAdvance(), [target, other] = w.rows;
+  const hit = (number, row) => ({ number, body: "<!-- photo-recovery -->\n" + target.article_sha256 + "\n"
+    + marker(GIT(4), { article_sha256: { [row.slug]: row.article_sha256 } }) });
+  const original = hit(101, target), quote = hit(1093, other);
+  async function lookup(items) {
+    w.calls.length = 0;
+    return context.readPhotoHandoffs({ ref: REF, report: { checkout_sha: REF, photo_followup: [target] },
+      fetchRepository: args => args.url.startsWith("https://api.github.com/search/issues?") ?
+        { incomplete_results: false, total_count: items.length, items: items.slice(0, 8) } : w.fetchRepository(args) });
+  }
+  const found = await lookup([quote, original, hit(1099, other)]);
+  assert.deepEqual(found.selected.map(row => row.pr), [101]);
+  assert.equal(found.may_generate, false);
+  assert.deepEqual(w.calls.filter(p => /^\/pulls\/\d+$/.test(p)), ["/pulls/101"]);
+  for (const second of [hit(102, target), { number: 102 }, { number: 102, body: "broken marker" }]) {
+    const ambiguous = await lookup([original, second]);
+    assert.deepEqual(ambiguous.selected, []); assert.equal(ambiguous.attention[0].reason, "ambiguous_source_pr");
+  }
+  assert.equal((await lookup([quote, hit(1099, other)])).attention[0].reason, "source_pr_not_found");
+  assert.equal((await lookup([original, ...Array.from({ length: 8 }, (_, i) => hit(200 + i, other))]))
+    .attention[0].reason, "ambiguous_source_pr");
+});
 
 test("missing photo rows expose only validated original checkpoint pointers without extra GitHub reads", async () => {
   const w = docsAdvance(), row = w.rows[0], id = "a".repeat(64);
@@ -1376,9 +1424,9 @@ test("daily snapshot pages the default photo lookup within budget when several o
   for (const number of [1040, 1063, 1064]) w.open.push({ number, state: "open", draft: false, body: "",
     head: { sha: GIT(number), repo: { full_name: REPO } }, base: { sha: REF, ref: "main", repo: { full_name: REPO } } });
   const opts = { ref: REF, fetchRepository: async arg => {
-    if (/\/pulls\/\d+\/files\?/.test(arg.url)) {
+    if (w.open.some(pr => arg.url.includes("/compare/" + REF + "..." + pr.head.sha + "?"))) {
       w.calls.push(arg.url);
-      return [{ filename: "docs/GUIDE.md", status: "modified" }];
+      return ownerComparison("docs/GUIDE.md");
     }
     return w.fetchRepository(arg);
   } };
@@ -1402,11 +1450,8 @@ test("current photo inventory paginates with a shared article edit and another o
   const opts = { ref: REF, fetchRepository: async arg => {
     const route = new URL(arg.url).pathname.replace("/repos/" + REPO, "");
     if (route.startsWith("/compare/")) {
-      w.calls.push(route); return { merge_base_commit: { sha: BASE } };
-    }
-    if (/^\/pulls\/\d+\/files$/.test(route)) {
       w.calls.push(route);
-      return [{ filename: route.includes("/1037/") ? "content/articles.json" : "docs/OPERATIONS.md", status: "modified" }];
+      return ownerComparison(route.endsWith(GIT(1037)) ? "content/articles.json" : "docs/OPERATIONS.md");
     }
     return w.fetchRepository(arg);
   }, fetchFile: async ({ path, ref }) => {
@@ -1414,15 +1459,51 @@ test("current photo inventory paginates with a shared article edit and another o
     return { path, sha: GIT(25), encoding: "utf-8", content: JSON.stringify([{ slug: "evening", title: ref }]) };
   } };
   const first = await context.readPhotoHandoffs(opts);
-  assert.equal(first.status, "checked"); assert.equal(first.next_offset, 2);
-  assert.deepEqual(first.selected.map(row => row.pr), [101]);
+  assert.equal(first.status, "checked"); assert.equal(first.next_offset, 3);
+  assert.deepEqual(first.selected.map(row => row.pr), [101, 103]);
   assert.deepEqual(first.attention, [{ slug: "evening", reason: "open_owner", pr: 1037 }]);
   assert.equal(first.may_generate, false); assert(w.calls.length <= 14);
   w.calls.length = 0;
   const next = await context.readPhotoHandoffs({ ...opts, offset: first.next_offset });
   assert.equal(next.status, "checked"); assert.equal(next.next_offset, null);
-  assert.deepEqual(next.selected.map(row => row.pr), [103, 104]);
+  assert.deepEqual(next.selected.map(row => row.pr), [104]);
   assert.equal(next.may_generate, false); assert(w.calls.length <= 14);
+});
+
+test("a readership snapshot and two open article PRs fit a single photo handoff within 14 reads", async () => {
+  const w = dailySnapshotAdvance(), ledger = "content/articles.json";
+  for (const number of [1091, 1093]) w.open.push({ number, state: "open", draft: true, body: "",
+    head: { sha: GIT(number), repo: { full_name: REPO } }, base: { sha: REF, ref: "main", repo: { full_name: REPO } } });
+  let editTarget = false, damage = () => {};
+  const opts = { ref: REF, batchSize: 1, fetchRepository: args => {
+    const owner = w.open.find(pr => args.url.endsWith("/compare/" + REF + "..." + pr.head.sha + "?per_page=1"));
+    if (!owner) return w.fetchRepository(args);
+    w.calls.push(args.url);
+    const diff = ownerComparison(ledger, owner.number === 1091 ? BASE : REF);
+    damage(diff);
+    return diff;
+  }, fetchFile: ({ path, ref }) => {
+    assert.equal(path, ledger); w.calls.push(ref);
+    const title = editTarget && ref === w.open[1].head.sha ? "in review" : "unchanged";
+    return { path, sha: GIT(25), encoding: "utf-8", content: JSON.stringify([{ slug: "morning", title }]) };
+  } };
+  const first = await context.readPhotoHandoffs(opts);
+  assert.equal(first.status, "checked"); assert.equal(first.next_offset, 1);
+  assert.deepEqual(first.selected.map(row => row.pr), [101]);
+  assert.deepEqual(first.attention, []); assert.equal(first.may_generate, false);
+  assert.equal(w.calls.length, 14);
+  w.calls.length = 0; editTarget = true;
+  const owned = await context.readPhotoHandoffs(opts);
+  assert.deepEqual(owned.selected, []);
+  assert.deepEqual(owned.attention, [{ slug: "morning", reason: "open_owner", pr: 1093 }]);
+  assert.equal(w.calls.length, 14);
+  for (damage of [diff => { diff.base_commit.sha = BASE; }, diff => { delete diff.merge_base_commit; },
+    diff => { diff.files = Array(100).fill(diff.files[0]); }, diff => { diff.files[0].status = "renamed"; }]) {
+    w.calls.length = 0;
+    const invalid = await context.readPhotoHandoffs(opts);
+    assert.equal(invalid.status, "unverified"); assert.equal(invalid.may_generate, false);
+    assert.equal(invalid.selected, undefined); assert(w.calls.length <= 14);
+  }
 });
 
 test("snapshot carry rejects edits, mixed or unproven changes and a changed main", async () => {
