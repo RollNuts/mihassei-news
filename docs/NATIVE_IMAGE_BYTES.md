@@ -451,11 +451,18 @@ const handoff = H.create({runtime, github, cloudStatus, readCandidatePng});
 text(await handoff.checkOriginalTransport({route:"file", file:probeSource, offlineProbeCommit:reviewedMainCommit}));
 ```
 
-For the read-only Library route, use this call in place of `checkOriginalTransport`. Set `file` to the actual local path provided by the current authorized export.
+For the Library export, use two fresh cells in place of `checkOriginalTransport`. Load the three helpers and the pinned SHA dependency in each cell (four callbacks). Set `file` to the actual local path from the current authorized export. Save only the small checkpoint between cells.
 
 ```js
-text(await handoff.checkReceivedOriginalTransport({file, issue, commit, receipt_sha256, source_sha256,
-  model_id, source_chat_url}));
+const ref = {file, issue, commit, receipt_sha256, source_sha256, model_id, source_chat_url};
+const pending = await handoff.checkReceivedOriginalTransportStep(ref);
+text(pending); // retain the checkpoint only if status is file_probe_pending
+```
+
+Stop on a blocked result. For `file_probe_pending`, reload the same helpers in the next cell and pass the exact reference and returned checkpoint. Only a `verified` result completes the check.
+
+```js
+text(await handoff.checkReceivedOriginalTransportStep(ref, pending.checkpoint));
 ```
 
 This checks the producer, immutable receipt and entire local original. It verifies the first stored part before and after submitting those same bytes (at most 512 KiB) to their existing Git blob. The fixture route likewise verifies its existing blob. Remove only a temporary fixture you created. It creates no branch, image, or reservation. A successful probe verifies **downstream transport only**. With the matching generator and return format available, continue in this run with the [normal reservation](#weekly-photo-quota). After a fresh grant, generate one original, checkpoint and re-read its full SHA before the next. On failure retain the operation and safe connector error, or name the missing generator/reader and observed result type. Keep a pending original on its own reservation.

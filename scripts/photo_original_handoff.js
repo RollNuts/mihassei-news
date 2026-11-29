@@ -271,7 +271,7 @@ var PhotoOriginalHandoff = (() => {
         /^BLOCKED_FILE_REFERENCE(?:$|:)/.test(typeof error === "string" ? error : detail));
       const message = blockedFile ? "Photo transport tool failed (BLOCKED_FILE_REFERENCE)" :
         detail.startsWith("Cloud image operations stopped:") ? "Cloud image operations stopped" : detail;
-      const safe = /^(?:Wrong producer chat|Original receipt changed|Invalid immutable original reference|Missing original in receipt|Saved original PNG changed|Saved PNG (?:dimensions|part|part blob) changed|Missing original PNG route|Missing file handle or readCandidatePng|No materialized probe file|Offline probe needs its file and a commit SHA|Unexpected probe file|Probe bytes changed|Unconfirmed probe blob|Cloud image operations stopped|Photo transport tool failed(?: [(][a-zA-Z0-9_-]{1,48}[)])?|Unexpected original PNG response|Original PNG changed|Invalid Git blob response)$/;
+      const safe = /^(?:Changed received-file probe reference|Wrong producer chat|Original receipt changed|Invalid immutable original reference|Missing original in receipt|Saved original PNG changed|Saved PNG (?:dimensions|part|part blob) changed|Missing original PNG route|Missing file handle or readCandidatePng|No materialized probe file|Offline probe needs its file and a commit SHA|Unexpected probe file|Probe bytes changed|Unconfirmed probe blob|Cloud image operations stopped|Photo transport tool failed(?: [(][a-zA-Z0-9_-]{1,48}[)])?|Unexpected original PNG response|Original PNG changed|Invalid Git blob response)$/;
       return {status:"blocked", route:["inline_png","file"].includes(route) ? route : null, operation,
         reason:safe.test(message) ? message : "Transport callback failed", ...(Number.isInteger(error?.status) ? {http_status:error.status} : {})};
     }
@@ -452,15 +452,23 @@ var PhotoOriginalHandoff = (() => {
       requireThat(record.issue === issue && record.status === "originals_only_unreviewed" && record.version === 1, "Invalid original receipt");
       return record;
     }
-    async function checkReceivedOriginalTransport(ref = {}) {
+    async function receivedOriginalTransport(ref, prepareOnly, continuation) {
       let operation = "select_route";
       const reportOperation = stage => { operation = stage; };
       try {
         requireThat(typeof ref.file === "string" && /^\/(?!\/)/.test(ref.file) && !/[\\\x00-\x1f\x7f]/.test(ref.file) &&
           !ref.file.split("/").some(part => part === "." || part === "..") && typeof readCandidatePng === "function",
           "Missing file handle or readCandidatePng");
-        operation = "cloud_status";
-        await guard();
+        const reference = hashText(JSON.stringify([ref.issue, ref.commit, ref.receipt_sha256, ref.source_sha256,
+          ref.model_id, ref.source_chat_url, ref.file]));
+        if (continuation === null) {
+          operation = "cloud_status";
+          await guard();
+        } else {
+          operation = "verify_checkpoint";
+          requireThat(continuation?.version === 1 && continuation.reference === reference,
+            "Changed received-file probe reference");
+        }
         operation = "verify_receipt";
         requireThat([ref.commit, ref.receipt_sha256, ref.source_sha256].every(value => typeof value === "string"),
           "Invalid immutable original reference");
@@ -469,6 +477,9 @@ var PhotoOriginalHandoff = (() => {
         const asset = completeAsset(record, ref.source_sha256);
         operation = "verify_producer";
         await checkProducer(record);
+        // This checkpoint is only a routing hint. The next cell independently rechecks the receipt,
+        // registered producer, actual local file and remote part, and performs a live guard before writing.
+        if (prepareOnly) return {status:"file_probe_pending", route:"file", checkpoint:{version:1, reference}};
         const png = await readPngFile(ref.file, asset.source_sha256, reportOperation);
         requireThat(png.bytes === asset.source_bytes && png.width === asset.width && png.height === asset.height,
           "Original PNG changed");
@@ -489,6 +500,9 @@ var PhotoOriginalHandoff = (() => {
         return transportFailure(error, "file", operation);
       }
     }
+    const checkReceivedOriginalTransport = (ref = {}) => receivedOriginalTransport(ref, false, null);
+    const checkReceivedOriginalTransportStep = (ref = {}, checkpoint = null) =>
+      receivedOriginalTransport(ref, checkpoint === null, checkpoint);
     async function readOriginal(ref) {
       return readParts(await originalRecord(ref), ref.commit, directory(ref.issue), ref.source_sha256);
     }
@@ -1570,7 +1584,8 @@ var PhotoOriginalHandoff = (() => {
       requireThat((ack.sha ?? ack.commit_sha ?? ack.object?.sha) === prepared.commit, "Unconfirmed stock release ref");
       return {status:"submitted_pending_branch_readback",commit:prepared.commit};
     }
-    return {upload, uploadDataUrl, checkOriginalTransport, checkReceivedOriginalTransport, saveTransferStep, prepare, publish, readOriginal, prepareSuppliedCut, openReviewedSelection, openUnassignedStock,
+    return {upload, uploadDataUrl, checkOriginalTransport, checkReceivedOriginalTransport, checkReceivedOriginalTransportStep,
+      saveTransferStep, prepare, publish, readOriginal, prepareSuppliedCut, openReviewedSelection, openUnassignedStock,
       startReviewedPacket, continueReviewedPacket, readReviewedRelease, prepareReviewedTree,
       planNumberedStockCut, readStockCut, readStagedStockCut, checkStockSiblings, prepareStockCutTree, commitStockCutTree, publishStockCut,
       uploadNumberedOriginal, prepareNumberedOriginal, submitNumberedOriginal, confirmNumberedOriginal, publishNumberedOriginal,
