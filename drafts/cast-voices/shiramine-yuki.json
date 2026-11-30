@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "shiramine-yuki",
   "name": "白峰ゆき",
-  "created_date": "2026-11-29",
+  "created_date": "2026-11-30",
   "source_chat_url": "https://chatgpt.com/c/6af86786-cc10-83ee-bf77-00e22698de42",
   "photo_reference": {
     "issue_slug": "november-a-longer-breath-yuki-005",
-    "cut_id": "08",
-    "image_sha256": "77ab3ba35a4f6dd72f7d5f338d5b06603134c00a09e0087f0825d64e7c1110b1"
+    "cut_id": "09",
+    "image_sha256": "f49c5219b06bb08d774b26fc09b42d18f851c4cfa5d8448d9e0b58c9bccd9e52"
   },
-  "post_text": "夕暮れの海辺で、風に飛ばされそうな帽子を両手で押さえました。帰ってからつばを整えて、明日も持っていくことにしました。",
-  "spoken_line": "明日もこの帽子を持っていきます。",
-  "future_idea": "2031年11月、海辺で風を感じる夕暮れ。"
+  "post_text": "夕食の席で、温めてあったお皿に手を添えました。冷えた指が少しずつほどけていくようで、最初のひと口までゆっくり待ちました。",
+  "spoken_line": "温かいお皿がうれしかったです。",
+  "future_idea": "2031年11月、旅先で温かな夕食。"
 }
