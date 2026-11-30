@@ -6992,4 +6992,124 @@
       }
     ]
   }
+,
+  {
+    "slug": "2026-11-30-noon",
+    "day": "2026-11-30",
+    "slot": "noon",
+    "coverage": "investor",
+    "published_at": "2026-11-30T12:45:26+09:00",
+    "title": "非鉄金属6.62%高、グロース250は下落に転じる　TOPIX1.37%高",
+    "summary": "30日12時43分のJPX更新で非鉄金属は6.62%高、TOPIXは1.37%高。グロース250は0.72%安に転じた。日経平均は前引けで1.28%高。",
+    "lead": "30日後場の東京株式市場では、JPXの12時43分更新で非鉄金属が27日終値比6.62%上昇しました。TOPIXは1.37%高を維持する一方、朝に上昇していた東証グロース市場250指数は0.72%安に転じました。大型株と新興株の値動きに差が出ています。",
+    "sections": [
+      {
+        "heading": "非鉄金属が朝から上げ幅を拡大",
+        "paragraphs": [
+          "非鉄金属は12時43分に3,372.07ポイント（27日終値比209.36ポイント高）、電気機器は3.23%高でした。朝9時18分の本紙掲載値はそれぞれ3.48%高、2.57%高で、いずれも上昇率が拡大しています。",
+          "日経平均は11時30分の前引けで59,465.29円（754.18円高、1.28%高）、日経半導体株指数は17,331.67ポイント（2.76%高）でした。これは後場の値ではなく、前場終了時点の値です。"
+        ]
+      },
+      {
+        "heading": "大型株は上昇、新興株とREITは下落",
+        "paragraphs": [
+          "12時43分のJPX更新ではTOPIXは3,867.39ポイント（52.19ポイント高）、規模別の大型株指数は1.62%高、小型株指数は0.38%高でした。東証グロース市場250指数は675.50ポイント（0.72%安）、スタートアップ急成長100指数は1.64%安でした。",
+          "朝9時18分に0.48%高だった東証REIT指数も12時43分には0.67%安となりました。市場全体を代表するTOPIXは上昇していますが、株式の規模や市場区分、不動産投資信託では同じ方向に動いていません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nonferrous-electronics-nov30-noon",
+        "kind": "bars",
+        "title": "非鉄金属と電気機器",
+        "note": "30日12時43分JPX更新の取引途中値、27日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-11-30T12:43:00+09:00",
+        "values": [
+          {
+            "label": "非鉄金属",
+            "value": 6.62,
+            "state": "実績"
+          },
+          {
+            "label": "電気機器",
+            "value": 3.23,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "large-small-nov30-noon",
+        "kind": "bars",
+        "title": "大型株と小型株",
+        "note": "30日12時43分JPX更新の取引途中値、27日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-11-30T12:43:00+09:00",
+        "values": [
+          {
+            "label": "大型株",
+            "value": 1.62,
+            "state": "実績"
+          },
+          {
+            "label": "小型株",
+            "value": 0.38,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "topix-growth-nov30-noon",
+        "kind": "bars",
+        "title": "TOPIXとグロース250",
+        "note": "30日12時43分JPX更新の取引途中値、27日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-11-30T12:43:00+09:00",
+        "values": [
+          {
+            "label": "TOPIX",
+            "value": 1.37,
+            "state": "実績"
+          },
+          {
+            "label": "グロース250",
+            "value": -0.72,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "JPX：30日12時43分現物指数更新値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "JPX：現物指数ファイル更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "日経平均プロフィル：30日前引けの指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "本紙30日寄り後：9時18分JPX掲載値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-11-30-open/",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      }
+    ]
+  }
 ]
