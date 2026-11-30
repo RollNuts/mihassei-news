@@ -1,5 +1,72 @@
 [
   {
+    "slug": "school-lunch-harvest-menu-farmers-recipe",
+    "category": "社会",
+    "flash": "給食の献立を畑の収穫に合わせる",
+    "art": "generic",
+    "fiction_company": "穂舟市（架空）",
+    "fiction_at": "2031-12-01T08:10:03+09:00",
+    "published_at": "2026-12-01T08:10:03+09:00",
+    "publication_slot": "2026-12-01T07:30:00+09:00",
+    "title": "栄養教諭、給食の献立を畑に合わせる　市内18校で農家の冬料理が定番に",
+    "summary": "2031年、穂舟市の栄養教諭が、農家の収穫見込みを基に給食の副菜を決める仕組みを市内18校で導入した。農家が家庭で作ってきたカブの料理を給食用に改良し、冬の献立に加えたところ、家庭でも同じ料理を作る人が現れた。",
+    "paragraphs": [
+      "穂舟市の給食センターで、栄養教諭が白いカブを半分に切った。隣に立つ地元農家の女性は、葉も刻んで煮物に入れるよう勧めた。先月、収穫が予定より早まったカブを使うために考案した給食の試作で、農家が自宅で作ってきた味を、市内の小学校18校へ届けることになった。",
+      "市では今年度から、農家が収穫の見込み量と時期を共同の注文表に毎週入力している。給食センターはその表を見て、毎月の献立を決める際に、通常の副菜に加えて地元の野菜を使う日を設ける。使用する野菜は提供日の2週間前までに確定し、栄養量やアレルギー情報を確認した上で保護者へ知らせる。献立を当日の収穫で急に変えるわけではない。",
+      "以前は献立に合わせて、決められた量の野菜を農家に注文していた。天候で収穫が早まれば、給食には間に合わず別の販路を探す必要がある。市は5年間かけて農家の出荷時期と給食の使用量を記録し、地域内の複数の農家が同じ注文を分担できる契約を整えた。給食センターが副菜を決める前に収穫見込みを知ることで、農家も無理に出荷時期を合わせずに済む。",
+      "今回のカブは農家5軒で必要量を確保した。栄養教諭と調理員は、農家の煮物を大きな釜でも均一に火が通るように作り直し、塩分も給食の基準に合わせた。農家には食材代のほかに試作への協力費が支払われる。市は献立を調整する職員の時間と試作費を負担するが、収穫が足りない場合は従来どおり市場から仕入れ、あらかじめ用意した別の献立を使う。",
+      "11月の試験提供では、カブの煮物を食べた児童から作り方を知りたいという声が寄せられた。給食センターは農家の了承を得て、家庭で4人分を作る手順を献立表に添えた。市内の直売所では同じカブと葉を並べ、栄養教諭が作った家庭用のレシピを持ち帰れるようにした。給食で初めてその料理を知った保護者も、週末の食卓に出すようになった。",
+      "1日、市はこの煮物を冬の定番献立として採用した。直売所に来た母親がカブを選んでいると、隣の子どもが葉を指して言った。「そこも買って。学校では、そこがおいしかったんだよ」"
+    ],
+    "source": {
+      "kind": "官公庁の公式発表",
+      "publisher": "農林水産省",
+      "published_at": "2026-11-30T00:00:00+09:00",
+      "url": "https://www.maff.go.jp/j/press/nousin/kouryu/261130.html",
+      "topic": "2026年11月30日、農林水産省と文部科学省は学校給食の地場産物活用について全国16市町村の事例集を作成したと発表。関係者の連携体制や献立を紹介している。2031年の穂舟市、18校の共同注文、カブ料理と家庭への普及は創作。"
+    },
+    "scene_prompt": "Realistic Japanese newspaper documentary photograph, horizontal 16:9, winter school lunch center test kitchen, a Japanese adult female nutrition teacher in her thirties wearing a clean white work coat and hair covering, standing with an adult female local farmer in her fifties in a clean apron, looking at a freshly cut white turnip and its green leaves on a stainless preparation counter, warm but realistic morning light, hygienic food preparation area, no children, no legible text or logos.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "学校給食",
+      "農業",
+      "食文化"
+    ],
+    "satire_tags": [],
+    "x_tags": [
+      "学校給食",
+      "地産地消"
+    ],
+    "x_tickers": [],
+    "reader_interest": "general_society",
+    "editorial_lane": "social_life",
+    "editorial_form": "feature",
+    "editorial_tone": "plausible_future",
+    "editorial_payoff": "dialogue",
+    "editorial_signature": {
+      "present": "農水省と文科省が地場産物を活用する学校給食の事例を集め、生産者と学校の連携を推進している",
+      "target": "収穫見込みを共同で把握し地元の食文化を給食に取り入れる市の献立づくり",
+      "action": "栄養教諭が農家の収穫時期と量を基に副菜を選び、農家のカブ料理を給食用に試作して家庭用のレシピも配る",
+      "outcome": "市内18校の冬の定番献立となり、給食で料理を知った児童が直売所で親にカブの葉も買うよう頼む"
+    },
+    "reader_clarity": {
+      "who": "栄養教諭",
+      "action": "農家の収穫見込みを基に給食の副菜を決め、農家のカブ料理を給食に取り入れる",
+      "oddity": "給食の献立に農家が収穫を合わせるだけでなく、給食側が畑の収穫に合わせて献立を決め、家庭にも料理が広がる"
+    },
+    "behavior_basis": {
+      "motive": "収穫時期がずれた地元野菜も給食に使い地域の食文化を伝えたい",
+      "ordinary_alternative": "献立を先に固定し必要な野菜を市場や農家から仕入れる",
+      "why_not": "収穫見込みを事前に共有し複数農家で注文を分担すれば出荷時期を無理に合わせず献立に地元野菜を使える",
+      "evidence_quote": "給食センターが副菜を決める前に収穫見込みを知ることで、農家も無理に出荷時期を合わせずに済む。"
+    },
+    "plausibility_basis": {
+      "present_signal": "2026年に地場産物活用の事例集が公表され、生産者や栄養教諭などの連携が推進されている",
+      "continuation_force": "収穫時期の変動に対応しながら地場産物を継続して使うため、出荷見込みと献立の共有および複数農家の契約整備が進む",
+      "future_result": "共同注文表を使った献立づくりで農家の家庭料理が市内の学校給食に定着し、家庭にも広がる"
+    }
+  },
+  {
     "slug": "wetland-bird-call-low-power-recorders",
     "category": "技術",
     "flash": "渡り鳥の夜の通り道を発見",

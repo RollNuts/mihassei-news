@@ -12564,6 +12564,174 @@
     }
   }
 }
+  ,
+    "school-lunch-harvest-menu-farmers-recipe": {
+  "article_sha256": "c1c2fd8c5cce8dd0a5a617ce88ac931a8d407b89c8ab01bd7811a85ebf618ff5",
+  "bytes": 179576,
+  "generated_at": "2026-11-30T23:12:24.567Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "48feff77-229e-4c83-a77f-7a874c40e06d",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:48feff77-229e-4c83-a77f-7a874c40e06d",
+  "generation_prompt": "Realistic Japanese newspaper documentary photograph, horizontal 16:9, winter school lunch center test kitchen, a Japanese adult female nutrition teacher in her thirties wearing a clean white work coat and hair covering, standing with an adult female local farmer in her fifties in a clean apron, looking at a freshly cut white turnip and its green leaves on a stainless preparation counter, warm but realistic morning light, hygienic food preparation area, no children, no legible text or logos.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "6e2f0fe4816ada1e13a21e0d07674007936baeaa686a26d13ced9f1469588e79",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:52b238b2-28a9-4e91-ab86-3b7fcc252a93",
+    "instanceID": "xmp:iid:48feff77-229e-4c83-a77f-7a874c40e06d",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          168,
+          184,
+          248,
+          231,
+          88,
+          81,
+          157,
+          107,
+          211,
+          66,
+          246,
+          27,
+          218,
+          6,
+          167,
+          248,
+          181,
+          152,
+          148,
+          14,
+          227,
+          37,
+          5,
+          24,
+          184,
+          248,
+          37,
+          47,
+          120,
+          247,
+          82,
+          165
+        ]
+      },
+      "org.contentauth.c2pa_rs": "0.79.2",
+      "specVersion": "2.2.0"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-11-30T23:12:20.455774661Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-11-30T23:12:20.455779844Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-11-30T23:12:20.454837563Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "4b71f1853d360ec513f52837e0f00c0924dbf105be56db8417eb43947d8717a4",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:c1c2fd8c5cce8dd0a5a617ce88ac931a8d407b89c8ab01bd7811a85ebf618ff5",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/65dc39cb28ec/generated_images as /workspace/scratch/65dc39cb28ec/generated_images/exec-318f584b-a5f2-4a15-8f54-8afe8c410f29.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-11-30T23:12:24.567Z",
+    "bytes": 2370736,
+    "width": 1672,
+    "height": 941,
+    "caBX_sha256": "612afbe01617d78fcf067539814d29669337bd5829fa5f0364113392912dd6b4",
+    "candidate_branch": "native-image-candidate/school-lunch-harvest-menu-farmers-recipe/c1c2fd8c5cce8dd0-a8478f9ec282",
+    "candidate_commit": "a133da4a6f2a3a7b55afa48a9c83f1eb0d022f5d",
+    "receipt_path": "maintenance/native-image-candidates/school-lunch-harvest-menu-farmers-recipe/receipt.json",
+    "receipt_sha256": "a73f00ef7dbdbf1415b5a5f4a73f83384f037bd7985231118782cad4bc07419e",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/school-lunch-harvest-menu-farmers-recipe/source.png.part000",
+        "bytes": 524288,
+        "sha256": "64feacebda3873fc5d09a753b63d0eb8e838457f152fa835fd3a6299e07e1c24",
+        "blob_sha": "25f006fb16c4660768c5fe64e0f4fdca44873851"
+      },
+      {
+        "path": "maintenance/native-image-candidates/school-lunch-harvest-menu-farmers-recipe/source.png.part001",
+        "bytes": 524288,
+        "sha256": "b042901c8298f454ec76fc2ccd301604f96704c108f1fc26dac1f82015d3bf88",
+        "blob_sha": "369a880b29082ecfbd06f5b01f115db9dd10ccf9"
+      },
+      {
+        "path": "maintenance/native-image-candidates/school-lunch-harvest-menu-farmers-recipe/source.png.part002",
+        "bytes": 524288,
+        "sha256": "bc0404005fc9a123822033682699f301f76ae6834f779c6f1b10521a0e9f367e",
+        "blob_sha": "cf4e02d5d4322b0d7b38dd389e8d9458085f54e6"
+      },
+      {
+        "path": "maintenance/native-image-candidates/school-lunch-harvest-menu-farmers-recipe/source.png.part003",
+        "bytes": 524288,
+        "sha256": "47d5618ef16b0c4de36c07b0bae4f82305100c76e35a064088f73e98554e31a3",
+        "blob_sha": "118fa1d887e587c4f851d96e26721724d253b309"
+      },
+      {
+        "path": "maintenance/native-image-candidates/school-lunch-harvest-menu-farmers-recipe/source.png.part004",
+        "bytes": 273584,
+        "sha256": "90c90caa800347296f0f1aaaa9f010d76d33f9f5e46b4eede2af54a4171da544",
+        "blob_sha": "0a0245b20ea6f551b72ca36eef83a9da88325f18"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-preflight/transport",
+      "commit_sha": "5b3d5b26f5990c3f0b21ddc9a85b65d27691a271",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "82ce1d33c6bd2517808e0c3c731f2f51a5ff39eb669024b7eed1e5d03985f6f7",
+      "observed_at": "2026-11-30T23:11:05.024Z",
+      "route": "PNG data URL in this code runtime to GitHub candidate storage",
+      "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+      "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/8f0cff400872c0ae1f5a6f2036db0c3202e008d0ee513abe5a4ae30d59fb42b2",
+      "receipt_path": "maintenance/native-image-generation-claims/8f0cff400872c0ae1f5a6f2036db0c3202e008d0ee513abe5a4ae30d59fb42b2.json",
+      "receipt_sha256": "1d8ab53d767830c00542e7fa02701f660334d9738dc06aeb83d1f8b9bdb971dd",
+      "commit_sha": "2a59bc5e855f3802aa4dfdd293eeb549ca8fcb98"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {
