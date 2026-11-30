@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "kiritani-sumire",
   "name": "桐谷すみれ",
-  "created_date": "2026-11-29",
+  "created_date": "2026-11-30",
   "source_chat_url": "https://chatgpt.com/c/6af867a7-8a9c-83ee-b05d-abb1eadd9f5d",
   "photo_reference": {
-    "issue_slug": "november-favorite-colors-sumire-007",
-    "cut_id": "03",
-    "image_sha256": "3698a5c023f24de5671ac0043cabfa994efdb36ca96e24c22a78b05cd296b973"
+    "issue_slug": "november-rooftop-pool-sumire-011",
+    "cut_id": "10",
+    "image_sha256": "b70936a9d0656955b54e0382b24e4c762be7275529131522480ed133d6be0911"
   },
-  "post_text": "昼食のあと、古い銀のカトラリーを磨いた。一本だけ柄の模様が違っていたけれど、並べてみるとそれがいちばん好きだった。",
-  "spoken_line": "それがいちばん好きだった。",
-  "future_idea": "古い銀器と新しい食器を合わせる企画。"
+  "post_text": "昼過ぎ、厚手のカーテンを冬用に替えた。部屋の光が柔らかくなって、いつもの白い花瓶まで違って見える。",
+  "spoken_line": "いつもの白い花瓶まで違って見える。",
+  "future_idea": "冬の室内光と白い小物の配色。"
 }
