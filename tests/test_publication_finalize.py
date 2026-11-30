@@ -204,6 +204,19 @@ class FinalizationTests(unittest.TestCase):
         self.assertEqual(self.go(api)["status"], "ci_pending")
         self.assertEqual(api.writes, [])
 
+    def test_editorial_approval_while_ci_is_running_waits_and_the_same_head_can_finish(self):
+        api = self.editorial_api()
+        api.pr["mergeable_state"] = "unstable"
+        api.run["status"] = "in_progress"
+        self.assertEqual(self.go(api, body_edit=True)["status"], "ci_pending")
+        self.assertEqual(api.writes, [])
+        api.pr["mergeable_state"] = "clean"
+        api.run["status"] = "completed"
+        api.verify_body_editor = lambda pr, login: self.assertEqual(login, "RollNuts")
+        with patch.object(f, "verify_editorial_revision", return_value={"status": "verified"}):
+            self.assertEqual(self.go(api)["status"], "verified")
+        self.assertEqual(api.writes, [("PUT", "/pulls/819/merge", {"sha": H, "merge_method": "merge"})])
+
     def test_merged_editorial_receipt_checks_real_parents_and_tree(self):
         for parents, delta, message in (
                 (H + " " + B, "", "parents differ"),

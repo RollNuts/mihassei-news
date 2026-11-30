@@ -526,7 +526,7 @@ def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, vali
     # An optional failed finalizer can itself leave a conflict-free PR unstable.
     # Exact primary CI and the fresh source/merge guards still precede every PUT.
     if not (same_approved_open_pr(pr, expected_head, attestation)
-            and pr.get("mergeable") is True and pr.get("mergeable_state") in merge_states):
+            and pr.get("mergeable") is True and pr.get("mergeable_state") in {"clean", "unstable"}):
         raise PublicationBlocked(pr, expected_head, "preflight", "PR is not safely mergeable")
     if run_id is None or editorial:
         latest_id = latest_validation_id(api, expected_head)
@@ -537,6 +537,10 @@ def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, vali
     run = api.get(f"/actions/runs/{run_id}")
     if run.get("status") in {"queued", "in_progress", "waiting", "pending", "requested"}:
         return {"status": "ci_pending", "pr": number, "head": expected_head}
+    # GitHub can report unstable simply because the approved head's CI is running.
+    # A body edit must not leave a failed finalizer check for that future CI run.
+    if pr.get("mergeable_state") not in merge_states:
+        raise PublicationBlocked(pr, expected_head, "preflight", "PR is not safely mergeable")
     require(run.get("path") == WORKFLOW and run.get("event") == "pull_request"
             and run.get("id") == run_id and type(run.get("run_attempt")) is int
             and run["run_attempt"] > 0
