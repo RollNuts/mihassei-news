@@ -150,6 +150,21 @@
         "cut_id": "08",
         "image_sha256": "b6e0992eecb6877663c93a767c48447d793856c9a281c77458de03741dba8773"
       }
+    },
+    {
+      "id": "hanase-mio-post-20261130115532404000",
+      "model_id": "hanase-mio",
+      "published_at": "2026-11-30T11:55:32.404+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "昼、港の直売所で大きな大根を買った。葉が袋から飛び出して、電車では抱っこするみたいに持って帰った。今夜はおでんにしよう。",
+      "source": {
+        "issue_slug": "november-mio-on-the-move-016",
+        "cut_id": "09",
+        "image_sha256": "ad9637c80795a3a0d76306ba589bf36d41b60bef57b8bed7e2dbe9997ded3322"
+      }
     }
   ]
 }

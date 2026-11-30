@@ -6750,5 +6750,486 @@
         "checked_on": "2026-11-27"
       }
     ]
+  },
+  {
+    "slug": "2026-11-30-am",
+    "day": "2026-11-30",
+    "slot": "am",
+    "coverage": "investor",
+    "published_at": "2026-11-30T09:05:08+09:00",
+    "title": "米ナスダック2.31%高、週間では6.7%上昇　主要3指数が上昇",
+    "summary": "米国27日の短縮取引でナスダック総合は2.31%高、S&P500は1.60%高、ダウ平均は1.18%高。感謝祭を挟んだ週ではナスダック総合が6.7%上昇した。",
+    "lead": "米国27日の株式市場では、ナスダック総合が24,129.50ポイントと25日終値比2.31%上昇しました。S&P500は1.60%高、ダウ平均は1.18%高で、主要3指数がそろって上昇しました。感謝祭翌日の短縮取引で、日本時間28日午前3時に取引を終えています。",
+    "sections": [
+      {
+        "heading": "ナスダックの上昇率が主要3指数で最大",
+        "paragraphs": [
+          "ナスダック算出元の27日付データでは、同指数は25日終値23,585.80ポイントから543.70ポイント上昇しました。S&P500は7,297.49ポイント（114.71ポイント高）、ダウ平均は50,774.94ポイント（591.99ポイント高）でした。ダウ平均はFRED掲載の算出元データ、S&P500の27日値はMotley Foolの終値報道に基づきます。",
+          "ナスダック総合の騰落率はダウ平均を1.13ポイント上回りました。Motley Foolの27日付終値報道では、半導体株のマイクロン・テクノロジーも7.60%上昇しました。指数や株価の上昇だけで、個別企業の業績改善が確定するわけではありません。"
+        ]
+      },
+      {
+        "heading": "週間ではナスダック6.7%高、S&P500も5.6%高",
+        "paragraphs": [
+          "27日までの週は、20日終値との比較でナスダック総合が6.7%高、S&P500が5.6%高でした。20日終値はそれぞれ22,617.73ポイント、6,910.39ポイントで、27日終値から当サイトが計算し、小数第1位に丸めています。1営業日と週間のどちらで比べても、ナスダック総合の上昇率がS&P500を上回りました。"
+        ]
+      },
+      {
+        "heading": "30日は日米とも通常取引",
+        "paragraphs": [
+          "米国26日は感謝祭で休場し、27日は現地13時に短縮終了しました。30日は東京市場、NYSEとも通常取引日です。本稿が伝える最新の終値は米国27日のもので、日本の30日の株価や米国の30日取引の結果ではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "us-index-day-nov30",
+        "kind": "bars",
+        "title": "米国主要指数の27日騰落率",
+        "note": "米国27日13時の短縮取引終値、25日終値比。",
+        "unit": "%",
+        "source_url": "https://www.fool.com/coverage/stock-market-today/2026/11/27/stock-market-today-nov-27-s-and-p-500-posts-best-week-in-19-months-as-ai-stocks-rebound/",
+        "observed_at": "2026-11-28T03:00:00+09:00",
+        "values": [
+          {
+            "label": "ナスダック総合",
+            "value": 2.31,
+            "state": "実績"
+          },
+          {
+            "label": "S&P500",
+            "value": 1.6,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "us-index-week-nov30",
+        "kind": "bars",
+        "title": "米国主要指数の週間騰落率",
+        "note": "米国27日終値、20日終値比。当サイト計算、小数第1位。",
+        "unit": "%",
+        "source_url": "https://indexes.nasdaq.com/Index/Overview/COMP",
+        "observed_at": "2026-11-28T03:00:00+09:00",
+        "values": [
+          {
+            "label": "ナスダック総合",
+            "value": 6.7,
+            "state": "公開資料から計算"
+          },
+          {
+            "label": "S&P500",
+            "value": 5.6,
+            "state": "公開資料から計算"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "Nasdaq：27日付ナスダック総合指数",
+        "url": "https://indexes.nasdaq.com/Index/Overview/COMP",
+        "published_on": "2026-11-27",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "Motley Fool：27日主要指数終値",
+        "url": "https://www.fool.com/coverage/stock-market-today/2026/11/27/stock-market-today-nov-27-s-and-p-500-posts-best-week-in-19-months-as-ai-stocks-rebound/",
+        "published_on": "2026-11-27",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "FRED：算出元提供のダウ平均27日・25日終値",
+        "url": "https://fred.stlouisfed.org/series/DJIA",
+        "published_on": "2026-11-27",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "FRED：S&P500の25日・20日終値（27日終値未掲載）",
+        "url": "https://fred.stlouisfed.org/series/SP500",
+        "published_on": "2026-11-27",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "FRED：ナスダック総合の25日・20日終値",
+        "url": "https://fred.stlouisfed.org/series/NASDAQCOM",
+        "published_on": "2026-11-25",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "NYSE：2026年休場日・短縮取引日",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "JPX：2026年休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      }
+    ]
+  }
+,
+  {
+    "slug": "2026-11-30-open",
+    "day": "2026-11-30",
+    "slot": "open",
+    "coverage": "investor",
+    "published_at": "2026-11-30T09:37:37+09:00",
+    "title": "日経平均1.44%高、半導体株3.16%高　非鉄金属や銀行も上昇",
+    "summary": "30日朝の日経平均は59,557.06円（27日終値比1.44%高）。日経半導体株指数は3.16%高、JPXの9時18分更新ではTOPIXが1.17%高、非鉄金属が3.48%高となった。",
+    "lead": "30日朝の東京株式市場で、日経平均は9時07分に59,557.06円と27日終値比845.95円（1.44%）上昇しました。日経半導体株指数も3.16%高でした。JPXの9時18分更新ではTOPIXが1.17%高となり、非鉄金属や電気機器、銀行業にも上昇が見られました。",
+    "sections": [
+      {
+        "heading": "半導体株に加え素材・金融株も上昇",
+        "paragraphs": [
+          "日経半導体株指数は9時07分に17,399.97ポイント（27日終値比532.99ポイント高）。上昇率は同時刻の日経平均を1.72ポイント上回りました。",
+          "JPXの9時18分更新では非鉄金属が3.48%高、電気機器が2.57%高、銀行業が1.75%高でした。TOPIXは3,859.95ポイント（44.75ポイント高）です。半導体関連だけでなく素材や金融の業種指数も上昇しています。一方、小売業は0.43%安で、すべての業種が上昇したわけではありません。"
+        ]
+      },
+      {
+        "heading": "新興株は上昇率が相対的に小さい",
+        "paragraphs": [
+          "東証グロース市場250指数は9時18分更新で683.05ポイント（27日終値比0.39%高）、東証REIT指数は1,655.79ポイント（0.48%高）でした。27日に4.26%上昇したグロース250は、この朝の観測ではTOPIXの上昇率を0.78ポイント下回っています。",
+          "いずれも30日の取引途中の値で、比較元は27日の日本市場終値です。日経とJPXでは更新時刻が異なります。業種指数の動きだけで企業ごとの業績や上昇理由を特定することはできません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-semiconductor-nov30-open",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "30日9時07分の途中値、27日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave",
+        "observed_at": "2026-11-30T09:07:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": 1.44,
+            "state": "実績"
+          },
+          {
+            "label": "日経半導体株",
+            "value": 3.16,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "nonferrous-retail-nov30-open",
+        "kind": "bars",
+        "title": "非鉄金属と小売業",
+        "note": "JPX30日9時18分更新の途中値、27日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-11-30T09:18:00+09:00",
+        "values": [
+          {
+            "label": "非鉄金属",
+            "value": 3.48,
+            "state": "実績"
+          },
+          {
+            "label": "小売業",
+            "value": -0.43,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "topix-growth-nov30-open",
+        "kind": "bars",
+        "title": "TOPIXとグロース250",
+        "note": "JPX30日9時18分更新の途中値、27日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-11-30T09:18:00+09:00",
+        "values": [
+          {
+            "label": "TOPIX",
+            "value": 1.17,
+            "state": "実績"
+          },
+          {
+            "label": "グロース250",
+            "value": 0.39,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：30日9時07分の指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "JPX：30日9時18分現物指数更新値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "JPX：現物指数ファイル更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "27日引け後の既刊：グロース250終値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-11-27-close/",
+        "published_on": "2026-11-27",
+        "checked_on": "2026-11-30"
+      }
+    ]
+  }
+,
+  {
+    "slug": "2026-11-30-noon",
+    "day": "2026-11-30",
+    "slot": "noon",
+    "coverage": "investor",
+    "published_at": "2026-11-30T12:45:26+09:00",
+    "title": "非鉄金属6.62%高、グロース250は下落に転じる　TOPIX1.37%高",
+    "summary": "30日12時43分のJPX更新で非鉄金属は6.62%高、TOPIXは1.37%高。グロース250は0.72%安に転じた。日経平均は前引けで1.28%高。",
+    "lead": "30日後場の東京株式市場では、JPXの12時43分更新で非鉄金属が27日終値比6.62%上昇しました。TOPIXは1.37%高を維持する一方、朝に上昇していた東証グロース市場250指数は0.72%安に転じました。大型株と新興株の値動きに差が出ています。",
+    "sections": [
+      {
+        "heading": "非鉄金属が朝から上げ幅を拡大",
+        "paragraphs": [
+          "非鉄金属は12時43分に3,372.07ポイント（27日終値比209.36ポイント高）、電気機器は3.23%高でした。朝9時18分の本紙掲載値はそれぞれ3.48%高、2.57%高で、いずれも上昇率が拡大しています。",
+          "日経平均は11時30分の前引けで59,465.29円（754.18円高、1.28%高）、日経半導体株指数は17,331.67ポイント（2.76%高）でした。これは後場の値ではなく、前場終了時点の値です。"
+        ]
+      },
+      {
+        "heading": "大型株は上昇、新興株とREITは下落",
+        "paragraphs": [
+          "12時43分のJPX更新ではTOPIXは3,867.39ポイント（52.19ポイント高）、規模別の大型株指数は1.62%高、小型株指数は0.38%高でした。東証グロース市場250指数は675.50ポイント（0.72%安）、スタートアップ急成長100指数は1.64%安でした。",
+          "朝9時18分に0.48%高だった東証REIT指数も12時43分には0.67%安となりました。市場全体を代表するTOPIXは上昇していますが、株式の規模や市場区分、不動産投資信託では同じ方向に動いていません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nonferrous-electronics-nov30-noon",
+        "kind": "bars",
+        "title": "非鉄金属と電気機器",
+        "note": "30日12時43分JPX更新の取引途中値、27日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-11-30T12:43:00+09:00",
+        "values": [
+          {
+            "label": "非鉄金属",
+            "value": 6.62,
+            "state": "実績"
+          },
+          {
+            "label": "電気機器",
+            "value": 3.23,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "large-small-nov30-noon",
+        "kind": "bars",
+        "title": "大型株と小型株",
+        "note": "30日12時43分JPX更新の取引途中値、27日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-11-30T12:43:00+09:00",
+        "values": [
+          {
+            "label": "大型株",
+            "value": 1.62,
+            "state": "実績"
+          },
+          {
+            "label": "小型株",
+            "value": 0.38,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "topix-growth-nov30-noon",
+        "kind": "bars",
+        "title": "TOPIXとグロース250",
+        "note": "30日12時43分JPX更新の取引途中値、27日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-11-30T12:43:00+09:00",
+        "values": [
+          {
+            "label": "TOPIX",
+            "value": 1.37,
+            "state": "実績"
+          },
+          {
+            "label": "グロース250",
+            "value": -0.72,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "JPX：30日12時43分現物指数更新値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "JPX：現物指数ファイル更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "日経平均プロフィル：30日前引けの指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "本紙30日寄り後：9時18分JPX掲載値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-11-30-open/",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      }
+    ]
+  }
+,
+  {
+    "slug": "2026-11-30-close",
+    "day": "2026-11-30",
+    "slot": "close",
+    "coverage": "investor",
+    "published_at": "2026-11-30T15:50:19+09:00",
+    "title": "日経平均6万円回復、半導体株5.03%高　新興株・REITは下落",
+    "summary": "30日の日経平均は2.32%高の60,070.75円で大引け。日経半導体株指数は5.03%高。JPXの15時34分更新でTOPIXは1.66%高、グロース250は1.02%安でした。",
+    "lead": "30日の東京株式市場で、日経平均は27日終値比1,359.64円（2.32%）高の60,070.75円で取引を終え、終値で6万円台に戻りました。日経半導体株指数は5.03%高と前引けの2.76%高から上げ幅を拡大。一方、JPXの15時34分更新ではグロース250とREITが下落しています。",
+    "sections": [
+      {
+        "heading": "半導体株と電気機器が後場に上げ幅を拡大",
+        "paragraphs": [
+          "日経半導体株指数は15時30分に17,715.34ポイント（848.36ポイント高）。日経平均も前引けの1.28%高から上昇率を広げました。JPXの15時34分更新では非鉄金属が6.55%高、電気機器は4.12%高、化学は2.65%高でした。電気機器は12時43分の3.23%高を上回り、当日の高値で取引を終えました。",
+          "TOPIXは3,878.66ポイント（63.46ポイント高、1.66%高）。上昇は半導体関連に限らず、銀行業も1.59%高、機械も1.91%高でした。指数・業種の値動きは同じ方向ですが、これらの数字だけで共通の上昇要因を特定することはできません。"
+        ]
+      },
+      {
+        "heading": "大型株と新興株で異なる引け",
+        "paragraphs": [
+          "JPXの15時34分更新で大型株指数は2.00%高、小型株指数は0.36%高でした。東証グロース市場250指数は673.46ポイント（1.02%安）と12時43分の0.72%安より下落率が拡大。スタートアップ急成長100指数も1.59%安でした。",
+          "東証REIT指数は1,626.25ポイント（21.58ポイント安、1.31%安）と日中安値で引けました。医薬品は1.31%安、小売業は0.73%安。日経平均が6万円台を回復した日でも、新興株や不動産投資信託などでは下落が続きました。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-semiconductor-nov30-close",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "30日大引け・15時30分の日経指数、27日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave",
+        "observed_at": "2026-11-30T15:30:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": 2.32,
+            "state": "実績"
+          },
+          {
+            "label": "日経半導体株",
+            "value": 5.03,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "nonferrous-electronics-nov30-close",
+        "kind": "bars",
+        "title": "非鉄金属と電気機器",
+        "note": "30日15時34分JPX更新の引け後値、27日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-11-30T15:34:00+09:00",
+        "values": [
+          {
+            "label": "非鉄金属",
+            "value": 6.55,
+            "state": "実績"
+          },
+          {
+            "label": "電気機器",
+            "value": 4.12,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "topix-growth-nov30-close",
+        "kind": "bars",
+        "title": "TOPIXとグロース250",
+        "note": "30日15時34分JPX更新の引け後値、27日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-11-30T15:34:00+09:00",
+        "values": [
+          {
+            "label": "TOPIX",
+            "value": 1.66,
+            "state": "実績"
+          },
+          {
+            "label": "グロース250",
+            "value": -1.02,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：30日大引け・半導体株指数15時30分",
+        "url": "https://indexes.nikkei.co.jp/nkave",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "JPX：30日15時34分現物指数更新値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "JPX：現物指数ファイル更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "本紙30日後場：前引けと12時43分のJPX掲載値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-11-30-noon/",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      }
+    ]
   }
 ]

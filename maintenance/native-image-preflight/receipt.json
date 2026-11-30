@@ -3,25 +3,25 @@
   "kind": "native_image_transport_preflight",
   "status": "probe_only_not_an_article_candidate",
   "repository": "RollNuts/mihassei-news",
-  "candidate_identity": "e7eb13abe8146660360206001cf2fb8cb397347f7ed14234bbafd5070716a1f8",
-  "logical_run_id": "news-photo-v1:95c00d6af605c4af45f947c1664b5e29e51e7e638cc8b30316db84328c56afd4",
-  "observed_at": "2026-11-29T23:06:27.854Z",
-  "route": "PNG data URL in this code runtime to GitHub candidate storage",
-  "probe_source_ref": "RollNuts/mihassei-news@3fc967e9e856c1e80d8336dbf8cebbbe3d11df7d:assets/editorial-scenes/robot-job-hopping.png",
+  "candidate_identity": "459df73964966257b0d6350ad55a3dc633600c373745598d3f0e227b89a99db0",
+  "logical_run_id": "news-photo-v1:aae4ac20b0ba837808802e33c0421c0efd69aa56c40f1424336ec4ed070fa002",
+  "observed_at": "2026-11-30T11:11:33.127Z",
+  "route": "read_candidate_png actual workspace file adapter",
+  "probe_source_ref": "/workspace/scratch/6ed440714af4/probe.png",
   "source": {
-    "sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
-    "bytes": 50570
+    "sha256": "e7d768652abcb3292c99905f5544c3eeb91933aef573ee912e7babb3450d1744",
+    "bytes": 138
   },
   "jpeg": {
-    "sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98",
-    "bytes": 84865
+    "sha256": "974a39a8a8e509df3b2324fab77f42a85738a897e1ee5644244ba5c1ca545b33",
+    "bytes": 92351
   },
   "baseline": {
-    "commit_sha": "31843edb704dd9bca0cdde6e15799aacf2adc9e2",
+    "commit_sha": "8e22dcc92397271cfe5fd80d45d18fd2d444fc9f",
     "protected_hashes": {
-      "content/articles.json": "d25204cea159365981b2376727107a8c8951848c8c04850a4d2d8be30941db64",
-      "assets/generated/manifest.json": "f5240628312d41e2e1d68f9d8f76c37c8a44ffd2876a71c51e28a74eeda6abd2",
-      "content/visual_reviews.json": "9024af6a30d060d088d19950e6ed362517be0bf629ee267919a5f4f57b0f0540"
+      "content/articles.json": "c2a273f0977dc6f9438882f786c0b9751254fae9a520943b8d505762c3ee1836",
+      "assets/generated/manifest.json": "fdd9574bc8f8abaaa22c8d78efa78b1f25f32105d313539879c04a9237f0b1cf",
+      "content/visual_reviews.json": "0c2bb517d8ccea828243c0e64383808780d56444539b5b55b2a1ba502bab8781"
     }
   }
 }

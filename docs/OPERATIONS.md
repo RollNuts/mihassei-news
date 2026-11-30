@@ -16,7 +16,7 @@
 | 週刊グラビア編集・公開 | 毎日06:00 JST | 日曜〜土曜の7人を週初めに一度だけシャッフルして固定し、毎日当日担当1人の新しい10枚とコラムを公開する。既刊第1号は保持し、新号は公開済み特集だけを目次へ順に追加する。素材は既存のモデル別GPT制作チャットから受領し、編集・掲載担当は新規生成をしない。日次近況は下記の人物別既存タスクへ分担し、編集は未完了の復旧だけを扱う。新しいタスク・workflowは作らない。既存7人の制作タスクは毎日の近況と、EDITORIAL_LOOP「写真ストックと制作量」に定める在庫連動の補充・原本受渡しを同じ既存枠で行う。100枚は累計目標で、追加の枠や臨時起動による埋め合わせはしない。形式・固定順・遅延・品質・プロフィールはEDITORIAL_LOOPを正本とする |
 | 未来相場観測室 | 平日08:30（寄り前）・09:40（寄り後）・12:40（後場）・15:50（引け後）の4枠 | 週20枠。確認できた日米の市況と注目株の値動き・公表材料を既存枠で届ける。新材料がない枠は見送る。記事・出典・既刊の扱いは[SERIAL_EDITING_GUIDE](SERIAL_EDITING_GUIDE.md#未来相場観測室の市況と注目株)を参照 |
 | X朝・X夜 | 一時停止 | 手動投稿の原稿案と配信後の編集メモ |
-| X自動投稿（記事紹介のみ） | cron 09:05〜21:05＋同一枠の複数再確認＋記事公開push 09:00〜21:59 | 通常ニュースと株連載（選定はsocial-bot/article-picks/README.md）から論理7枠（09:05〜21:05、2時間刻み）ごとに最大1本、記事レーンで1日最大7本。同一枠のcron/push重複と、Buffer実送信時刻からの最低2時間間隔を別々に判定する。Actionsの遅延時刻や停止済み旧レーンの履歴を記事枠消費には使わないが、同じXチャンネルの実送信は間隔判定へ含める。送信中・直近の予約・時刻不明の送信は安全側でその枠を見送り、後から埋め合わせない。選定記事はBuffer `shareNow`で即時送信を依頼し、通常キュー待ちにしない。`createPost`の同一成功応答からstatus・createdAt・sentAt・externalLink等の初期provider証拠を保存する。state保存だけ失敗した復旧ではsentAt/dueAtを優先し、送信途中ならcreatedAtから元の論理枠へ帰属させ、各枠約30分後に読み取り専用の送達監査で再照合する。workflow完了直後の監査ではBuffer `sending`を15分以内なら正常な送信中として扱い、15分超だけ要確認にする。`error`時はBufferの表示用messageとHTTPS supportUrlだけを保存し、rawErrorは扱わない。各論理枠は主チェックに加えて同一枠内で複数回再確認し、定時cronが一部欠落・遅延しても次枠まで待たない。詳細時刻はsocial-bot/README.mdとworkflowを正本とする。既存のslot/slug/provider重複防止と同一concurrencyで二重送信を防ぐ。公開pushもcron欠落時の補助で、07:30/23:30枠はBufferへ接続しない。旧シュール・useful・漫画は自動送信しない。危機ニュースは自動除外 |
+| X自動投稿 | 停止中 | 本人の明示依頼でのみ再開する。[送信設定と停止手順](../social-bot/article-picks/README.md#配信) |
 
 | 内容 | 正本 |
 | --- | --- |
@@ -41,7 +41,7 @@
 3. **日次編集は必要な既刊の再読・改稿と次候補を担当する。** 読み取りに迷う原文を具体化し、意味の理解を妨げる箇所の修正を最優先に、既刊改稿は1〜2本までとする。具体的な判定・記録はEDITORIAL_LOOPに従う。全体の配分・スケジュール・Xの配信方式を毎朝変更しない。`page_views_per_hour` と `continuation_share` は補助指標として使い、少数例から当たり型や回遊施策を確定しない。
 4. **週次編集だけが継続ルールを見直す。** 7日分の実測と実文を比べ、翌週に変えることは原則1つ。緊急障害を除き、複数の編集ルール・配分・運用を同時に変えない。
 5. **公開後レビュー・画像回収は、明示的に引き継がれた未公開PRの初読と公開、新着の理解と写真の完了を担当する。** 発行担当は、独立した読み手を使えない場合にPR本文の既存欄へ「初読待ち／変更担当reviewer／slug／現head／記事SHA／元run ID」を残し、以後は同枠の再試行でも書込み・新生成・mergeを止める。reviewerはmain差分0でもこのPRを優先し、公開予定文だけの初読を作者の説明より先に行う。必要な修正・再読・最新headのCI・安全な統合・本番確認は同じPRで引き継ぐ。初読が未完了なら担当を維持して次の既存枠へ渡し、paused/in_progressだけで担当を戻さない。通常の新着・改稿・明示未完了も、公開文だけで主語・動作・因果・時間順・見出しとの一致を確認する。EDITORIAL_LOOPの既存6点に従い、理解を妨げる具体的な箇所だけを直して再読し、本文を確定してから写真を扱う。題材・出典・編集レーン・自動化・X設定へ広げない。修正不要な本文と正常なaccepted画像は変更せず、各回最大3記事で未完了を優先する。
-6. **X自動投稿担当は記事紹介レーンだけを担当する。** 記事本文や発行スケジュールを直してX枠を埋めない。配信障害はsocial-bot側で直し、反応が弱いだけなら単発データで選定規則を書き換えない。
+6. X送信が停止中でも記事・市況の公開を続ける。配信履歴の確認は読み取り専用の監査で行う。
 7. **実測は役割別に読む。** 日次PVはサイトの動き、`page_views_per_hour` は公開年齢差を少しならす補助、`continuation_share` は記事から別記事へ進んだ粗い回遊、`x_arrivals` / `search_arrivals` は入口の補助指標。どれも実人数・読了・満足度・因果の証明にはしない。
 
 **記事の本文処理と公開はMacの画像運転から独立させる。** 通常の新着は、独立初読で本文を確定し、その作業commitを基に写真を生成・保存・実表示で採否を決め、同じPRへ反映してから現headを機械処理へ渡す。画像工程を始めないまま本文だけを先行公開し、次の定期枠が拾うことを通常経路にしない。画像処理は1実行25分以内・新規生成1回までとし、停止・利用枠不足・実ツールエラー・時間切れの場合は、合格済み本文と適合する既存代替で記事公開を継続する。画像の実行場所別guardはVISUAL_OPERATIONSに従い、クラウドのためにMac接続を要求しない。
@@ -82,7 +82,7 @@
 
 ニュース・市況・本人近況の承認済みPRが未統合なら、同じPR・head・実CIを下記の`readHandoffStatus`へ渡す。本人近況のPR・headは初読一覧の`outside_scope`で確認できる。`finalizer_run_id`を省くと当該CI実行・attemptに対応する失敗runを1回探す。許可を後で記入した場合は`Publication head <head> (PR #<番号>)`の実run IDを渡す。`latest_main_requires_fresh_ci`は、種別・PR・head・CIが一致した失敗ログに基づく。`tested_main`と`current_main`は停止時の値なので、現担当と最新の実行状況を照合して上の手順で復旧する。
 
-朝編集の `docs/DAILY_EDITORIAL_BRIEF.md`・`docs/EDITORIAL_IDEAS.md` のみを更新したPRでは、編集担当が候補・引継ぎ・最新mainを確認した後、同PR本文の既存引継ぎ欄に次の許可を1つだけ保存・読み戻す。下書きなら同じ担当がreadyへ変更する。
+朝編集は、日次メモ・候補表（`docs/DAILY_EDITORIAL_BRIEF.md`・`docs/EDITORIAL_IDEAS.md`）を確認したら、同PR本文の既存引継ぎ欄に次の許可を1つ保存して読み戻し、公開可能なPRをreadyにする。既刊1件を新たに動画選抜する場合は、採用済み写真と3字幕を実際に照合し、この許可に `"broadcast_slug":"対象の実slug"` を加える。
 
 ```text
 <!-- ordinary-editorial-merge
@@ -90,7 +90,7 @@
 -->
 ```
 
-既存の公開検証workflowが、GitHub記録上の本文編集者、同一headの最新CI、検査したmainが現mainと一致すること、差分が対象2文書内の通常ファイルの変更だけであることを確認して通常mergeする。統合後は本番revisionが一致するか、その祖先から文書差分だけかを確認する。許可後にheadかmainが動いた場合は、同PRへ最新mainを取り込み、現headで確認して許可を更新する。写真・動画選抜・記事本文などを含む通常統合は、既存担当が下記の `readValidationStatus` と現main差分を確認し、CI成功後にGitHubの `merge_pull_request` へ `expected_head_sha` と `merge_method: merge` を渡す。
+GitHubが許可を保存した編集者・現head・最新main・CIを照合して通常統合する。文書更新は本番revisionを照合する。動画選抜は、既刊1本の `broadcast_feature` の有効化と、`content/broadcasts.json` への同じ記事SHAの3字幕の追加を検査する。統合後は既存の無料動画処理と本番検証へ渡し、配信は動画commitのMP4・VTTで確認する。mainやheadが進んで許可が失効した時は、同PRを更新・再確認する。これらの範囲を超える通常統合は、既存担当が `readValidationStatus` と現main差分を確認し、CI成功後に `merge_pull_request` へ `expected_head_sha` と `merge_method: merge` を渡す。
 
 通常統合のPRに対応外ファイルを通すための`publication-finalize`許可を付けない。現headの必要CIと既存統合条件を満たして通常mergeし、返却merge SHAに対応する既存の本番確認へ進む。放送室は既存動画処理の最終commit・MP4・字幕の配信まで追い、統合だけで完了としない。
 
@@ -116,6 +116,8 @@
 const R = new Function(helperSource + "\nreturn PublicationReviewContext;")();
 text(await R.read({fetchFile, fetchRepository, ref: mainSha, limit: 3}));
 ```
+
+複数PRが並ぶときは、最古のPRを先に調べ、未照合の番号とheadを `uninspected_prs` に返す。今回の初読・未完の一覧を確定するまで、そこにある各 `target` を同じ固定mainの次のセルで `R.read({fetchFile, fetchRepository, ref: mainSha, target, limit: 残りの初読件数})` に渡す。残り0なら本文を返さず未読の参照だけを残す。各セルの `attention` も合わせて引き継ぎ、main・対象PRが変われば最新の一覧で照合し直す。写真待ちの照合は全対象の初読後に一度だけ行う。承認済みPRで `handoff_status_required` が返った場合は既存の `readHandoffStatus` でCIと公開段階を確認する。
 
 `fetchFile` はGitHubの `fetch_file`、`fetchRepository` は同じ接続の `fetch({url})` へ束縛する。helperはDraftを含むopen PRを列挙し、PRの分岐点と固定headから対象の公開文だけを返す。近況・写真特集・放送室等の対応外を含む明示未完は、上記「既存PRの停止・公開待ちの回収」で別途照合する。上限外の対象、未対応の変更、古い承認や取得失敗を対象0件へ置き換えない。承認済みのCIは同じPR・headの `check.yml` 実行へ結び付ける。CI成功でも未統合なら公開処理の確認対象として残し、独立初読を重ねず、既存finalizerの進行・失敗・未確認を区別して同じ引継ぎから続ける。進行中の処理へ重複着手せず、確認なしに再実行しない。`empty`は初読待ちと写真引継ぎの双方を確認した結果とし、open PR数は`open_pr_count`を使う。`photo_recovery.status`が`lookup_required`なら次のCodeModeセルで`R.readPhotoHandoffs({fetchRepository, fetchFile, ref: mainSha})`を実行する。`after_first_read`は独立初読後に同じメソッドを使う。`selected[].ready_candidate` が返れば、同じ回で[写真の公開手順](NATIVE_IMAGE_BYTES.md#publish-a-reviewed-photo-after-the-article-has-merged)を実行する。他の候補は[画像の採用条件](VISUAL_OPERATIONS.md#画像の採用条件)に従う。
 

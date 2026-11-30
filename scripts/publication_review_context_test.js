@@ -278,13 +278,72 @@ test("existing ordinary editorial handoffs reach attention without exposing the 
     w.files.set(10, files.map(filename => ({ filename, status: "modified" }))); pr.changed_files = files.length;
     w.add(11); // The other PR still needs a blinded first read.
     const result = await w.read();
-    assert.deepEqual(result.selected.map(target => target.pr), [11]);
+    assert.deepEqual(result.selected, []);
+    assert.equal(result.empty, false);
+    assert.deepEqual(result.uninspected_prs, [{ ref: REF, pr: 11, head: w.prs[1].head.sha }]);
+    const next = await w.read({ target: result.uninspected_prs[0] });
+    assert.deepEqual(next.selected.map(target => target.pr), [11]);
     assert.deepEqual(result.attention.map(({ pr, head, draft, reason }) => ({ pr, head, draft, reason })),
       [{ pr: 10, head: pr.head.sha, draft, reason: "ordinary_editorial_handoff" }]);
     assert.equal(result.publication_authorized, false);
     assert(!JSON.stringify(result).includes("PR_BODY_SECRET"));
     assert(!w.calls.some(call => call.route.startsWith("/actions/")));
   }
+});
+
+test("mixed editorial, market and creator PRs fit independent cold reviewer cells", async () => {
+  for (const approved of [false, true]) {
+    const w = world(), desk = w.add(1091, ARTICLES, []);
+    desk.body = "## 通常統合の既存引継ぎ\nPRIVATE_HANDOFF";
+    const files = ["docs/EDITORIAL_IDEAS.md","docs/DAILY_EDITORIAL_BRIEF.md","content/broadcasts.json", ARTICLES];
+    w.files.set(1091, files.map(filename => ({filename, status:"modified"}))); desk.changed_files = files.length;
+    const bulletin = w.add(1107, MARKET, [market()]);
+    if (approved) {
+      bulletin.body = marker(bulletin.head.sha, {kind:"market", article_sha256:{}});
+      bulletin.draft = false;
+    }
+    const cast = w.add(1108);
+    w.files.set(1108, [{ filename:"content/photo_stories/shioba-rio.json", status:"modified" }]);
+    async function cell(options) {
+      const before = w.calls.length + w.fileCalls.length;
+      const result = await w.read(options);
+      assert.ok(2 + w.calls.length + w.fileCalls.length - before <= 16, "main, helper import and GitHub callbacks");
+      assert(!JSON.stringify(result).includes("PRIVATE_HANDOFF"));
+      return result;
+    }
+    const first = await cell({});
+    assert.deepEqual(first.attention.map(r => r.reason), ["ordinary_editorial_handoff"]);
+    assert.deepEqual(first.uninspected_prs.map(r => r.pr), [1107, 1108]);
+    assert.equal(first.empty, false);
+    const next = await cell({target:first.uninspected_prs[0]});
+    assert.equal(next.open_prs, "target_only");
+    assert.equal(next.open_pr_count, null);
+    if (approved) assert.deepEqual(next.attention.map(r => r.reason), ["publication_unverified"]);
+    else {
+      assert.deepEqual(next.selected.map(r => r.slug), ["2026-11-19-noon"]);
+      const full = await cell({target:first.uninspected_prs[0], limit:0});
+      assert.equal(full.selected.length, 0); assert.equal(full.pending.length, 1);
+      assert.equal(Object.hasOwn(full.pending[0], "reader"), false);
+    }
+    const last = await cell({target:first.uninspected_prs[1]});
+    assert.deepEqual(last.outside_scope.map(r => r.pr), [cast.number]);
+    assert.equal(last.empty, false);
+    await assert.rejects(w.read({target:{...first.uninspected_prs[0],head:GIT(998)}}), /target changed/);
+    await assert.rejects(w.read({target:{...first.uninspected_prs[0],ref:GIT(998)}}), /Invalid fixed PR/);
+  }
+});
+
+test("a heavily paginated PR reports an incomplete scan and keeps every later fixed-head target", async () => {
+  const w = world(), large = w.add(10), next = w.add(11);
+  const files = Array.from({length:900}, (_, n) => ({filename:"docs/reports/" + n, status:"modified"}));
+  files[0].filename = ARTICLES;
+  w.files.set(10,files); large.changed_files = files.length;
+  const report = await w.read();
+  assert.ok(w.calls.length + w.fileCalls.length + 2 <= 16);
+  assert.deepEqual(report.attention.map(row => row.reason), ["pr_scan_incomplete"]);
+  assert.equal(report.open_prs, "uninspected_prs_remaining");
+  assert.equal(report.empty, false);
+  assert.deepEqual(report.uninspected_prs, [{ref:REF, pr:next.number, head:next.head.sha}]);
 });
 
 test("ordinary handoff discovery requires its scope and heading, and never skips changed reader text", async () => {

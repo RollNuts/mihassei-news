@@ -12222,6 +12222,174 @@
     }
   }
 }
+  ,
+    "factory-improvement-design-license": {
+  "article_sha256": "95c00d6af605c4af45f947c1664b5e29e51e7e638cc8b30316db84328c56afd4",
+  "bytes": 211790,
+  "generated_at": "2026-11-29T23:07:49.195Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "541ee746-18c3-44be-8016-07ed2cb14a7c",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:541ee746-18c3-44be-8016-07ed2cb14a7c",
+  "generation_prompt": "Horizontal 16:9 realistic Japanese local newspaper documentary photograph inside a small metalworking workshop, a modest blue metal tilting parts-bin workbench with a rectangular gray parts box supported in its cradle, adult worker in plain work clothes showing a colleague a printed photograph of a yellow counterpart workbench, ordinary workshop benches and tools, natural morning light, no legible writing, no logos, plausible real mechanical equipment, not science fiction.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "d917ff8d080980f7810e48be92f6e260fa702f1ffb7efced519a0cb683cd95f4",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:e68e90bd-ddbd-4771-81f1-2a99cca32749",
+    "instanceID": "xmp:iid:541ee746-18c3-44be-8016-07ed2cb14a7c",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          117,
+          97,
+          171,
+          77,
+          2,
+          211,
+          128,
+          117,
+          1,
+          194,
+          255,
+          57,
+          173,
+          64,
+          7,
+          179,
+          21,
+          43,
+          95,
+          0,
+          84,
+          163,
+          159,
+          247,
+          199,
+          154,
+          187,
+          215,
+          205,
+          59,
+          154,
+          31
+        ]
+      },
+      "specVersion": "2.2.0",
+      "org.contentauth.c2pa_rs": "0.79.2"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-11-29T23:07:45.842149552Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-11-29T23:07:45.842151199Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-11-29T23:07:45.840661478Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "e8451b8fdbfd84b3565eb0845eb0fe024d6d69025ac4182fda3d028c6c285051",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:95c00d6af605c4af45f947c1664b5e29e51e7e638cc8b30316db84328c56afd4",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/3c1e1d42f3d5/generated_images as /workspace/scratch/3c1e1d42f3d5/generated_images/exec-4335bc67-8072-4259-ac83-18cebc90de6b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-11-29T23:07:49.195Z",
+    "bytes": 2580416,
+    "width": 1672,
+    "height": 941,
+    "caBX_sha256": "3f6519d8964c51392dbcd92c1d44aab3faa221bb680de1002bf582c6800edaea",
+    "candidate_branch": "native-image-candidate/factory-improvement-design-license/95c00d6af605c4af-fd72007e1f1b",
+    "candidate_commit": "d52e4f443a18bb8b5f640463874f57990c6b80cd",
+    "receipt_path": "maintenance/native-image-candidates/factory-improvement-design-license/receipt.json",
+    "receipt_sha256": "dbef6bbb2d5aac03b716018cce8a7cf2b41c3f8616aee5a59feb43d85a2e412d",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/factory-improvement-design-license/source.png.part000",
+        "bytes": 524288,
+        "sha256": "ac72916661eab96462aebb160e9ce4cefb3e5decb742697444bcf58a6c726404",
+        "blob_sha": "5536c90ea8482b9409fdb32a4dcda47fe0ef9fc6"
+      },
+      {
+        "path": "maintenance/native-image-candidates/factory-improvement-design-license/source.png.part001",
+        "bytes": 524288,
+        "sha256": "3ea1fd6dfc8a8d9b52dfe14ae6b728046c8811dd177bcb3adb010ed157ed9fd9",
+        "blob_sha": "a889ad9dc9bdd72ee7cce13c405fe2366116a5e6"
+      },
+      {
+        "path": "maintenance/native-image-candidates/factory-improvement-design-license/source.png.part002",
+        "bytes": 524288,
+        "sha256": "1c7d0dd2ad3fc0c8830f9dea702767c2886a660a583e3026eb112f640cf1f141",
+        "blob_sha": "8ae432dda3d5183e332097dec18b98d5569912e5"
+      },
+      {
+        "path": "maintenance/native-image-candidates/factory-improvement-design-license/source.png.part003",
+        "bytes": 524288,
+        "sha256": "300cebf649f99bedc9a0f6c09eff86ca6f094aa2c5e57c84a29c47c4af4de76a",
+        "blob_sha": "e7ed632c60df4e24ba8a64d3a38ec2da30cf984b"
+      },
+      {
+        "path": "maintenance/native-image-candidates/factory-improvement-design-license/source.png.part004",
+        "bytes": 483264,
+        "sha256": "3a774c018fc405b492cb0adf68da88acdb62d0d7dbdbdc21226ce39d057cd4ea",
+        "blob_sha": "cceb53adb5f5046506a47c3c19bb7857173bf66b"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-preflight/transport",
+      "commit_sha": "11096e049d50061813dfcaaebe11b11116dac49e",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "48bd6e27c1a7f095cfb4bb5161a8ca739d0bc568b0f1828fde5f160d6b4a3914",
+      "observed_at": "2026-11-29T23:06:27.854Z",
+      "route": "PNG data URL in this code runtime to GitHub candidate storage",
+      "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+      "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/e7eb13abe8146660360206001cf2fb8cb397347f7ed14234bbafd5070716a1f8",
+      "receipt_path": "maintenance/native-image-generation-claims/e7eb13abe8146660360206001cf2fb8cb397347f7ed14234bbafd5070716a1f8.json",
+      "receipt_sha256": "8cb19022e745f92ffd89686039af8630d766c5563220aca9b331b1302543481d",
+      "commit_sha": "14641786bbbc1088c4fe1780c260ca1b50a5ce54"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {
