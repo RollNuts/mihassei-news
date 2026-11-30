@@ -695,6 +695,68 @@
         "column_status": "pending_final_four_cuts",
         "next_owner_task": "6af874ba79b88191b77bbe8e7b7e2b2e",
         "next_operation": "本人の既存枠で最新guardと原本保存経路を確認し、別場面の未掲載原本4枚以上を優先回収。原本・JPEG・receipt・固定commit・SHAを渡す。既存9枚の再送・再変換不要。次の編集枠は同候補で10枚・最新guardが揃った時に正式採否・入稿へ進む。"
+      },
+      "verified_numbered_sources": {
+        "status": "six_distinct_recoverable_pairs_four_additional_scenes_needed",
+        "edition": "issue-003",
+        "model_id": "tsukishiro-rena",
+        "screened_at": "2026-11-30T09:42:48+09:00",
+        "catalog_revision": "9d7d7900cf63d727c6f264b69b507abdb1aa0062",
+        "catalog_blob": "b08a5e395530413415096973da3bb210addbfab5",
+        "reference_sha256": {
+          "face": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313",
+          "body": "543d8d16e2fcfa53c5ce6ad70417f88631809fb4a6530790509e04db2447dc28",
+          "body_profile": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d"
+        },
+        "visual_review": "顔・全身参照と6枚を並べて、前髪と顔周り、横顔、肩と姿勢のつながりを確認。02の階段での座り、03の通路の立ち姿、05の窓際の横向き、07の椅子、08の水面に近い横位置、浜辺02の砂上の振り向きを選定。同じポーズに近い室内01・04・06を除外した。水着6枚のうち、08は上半身のみ写る。",
+        "source_index": {
+          "indoor_commit": "a8a079d8759c3ee07f18ea98028cf95a5284177f",
+          "originals_receipt_commit": "648c694c364843b48c3cb9690c818dabf2fa7c62",
+          "handoff_path": "maintenance/photo-issue-plans/november-indoor-pool-rena-014/handoff.json",
+          "pairs": [
+            {
+              "source_ordinal": 2,
+              "numbered_png_path": "maintenance/photo-issue-plans/november-indoor-pool-rena-014/originals/02.png",
+              "original_blob": "5cc3605a9226e736857cffb80acf8841e3067a59",
+              "jpeg_blob": "02561288f62e296463f7cfdab277a38291de6d36"
+            },
+            {
+              "source_ordinal": 3,
+              "numbered_png_path": "maintenance/photo-issue-plans/november-indoor-pool-rena-014/originals/03.png",
+              "original_blob": "9f1b6b6b80f0494c6b48f2e3642973a643b6cf9b",
+              "jpeg_blob": "14edbfd7ea051417e524b83b785d2d12e27083af"
+            },
+            {
+              "source_ordinal": 5,
+              "numbered_png_path": "maintenance/photo-issue-plans/november-indoor-pool-rena-014/originals/05.png",
+              "original_blob": "de1db6fec3a69c27bf7211ca33a885ded52a7bfc",
+              "jpeg_blob": "87ee82781280f16ee9329a75e613966caf8679f9"
+            },
+            {
+              "source_ordinal": 7,
+              "numbered_png_path": "maintenance/photo-issue-plans/november-indoor-pool-rena-014/originals/07.png",
+              "original_blob": "a5407bb09dc07aef668b7f40240b73d5b649f904",
+              "jpeg_blob": "46bf7c931b2be6b90044bafad33773ae71609e51"
+            },
+            {
+              "source_ordinal": 8,
+              "numbered_png_path": "maintenance/photo-issue-plans/november-indoor-pool-rena-014/originals/08.png",
+              "original_blob": "4ecf11567bd030b222caf93429cc62b023e05000",
+              "jpeg_blob": "2d97b91e4c920ced44013bc5d279e297253d8abc"
+            }
+          ],
+          "beach_commit": "c4f3835f929a30a99bccf38b1231ddc54de3a06d",
+          "beach_handoff_path": "maintenance/photo-issue-plans/november-rena-after-rehearsal/handoff.json",
+          "candidate_number": "02",
+          "beach_original_blob": "28cf80813f6da96c2cc4d0331c55dba874e6cc94",
+          "beach_jpeg_blob": "47e1dd4859557c10bf512349f89300edbb5fb0bc"
+        },
+        "duplicate_check": "今回の6組の原本・JPEGは掲載カタログ、ニュース画像manifest、既刊近況の登録SHA、および既存の公開画像blobと一致しない。既刊003・008の見送りカットは今回の未掲載候補に含めない。",
+        "ready_pairs": 6,
+        "distinct_pairs_still_needed": 4,
+        "formal_release_receipts": 0,
+        "next_owner_task": "6af874ba79b88191b77bbe8e7b7e2b2e",
+        "next_operation": "室内02・03・05・07・08の番号付き原本と砂浜の候補番号02を再変換せず使用。残る4場面は editorial_screening_20261125.required_new_distinct_cuts のとおり。本人枠で既存在庫・新規実参照から回収し、編集が10枚・本人コラムを決めて特集を固定後、室内はopenUnassignedStock、浜辺はplanNumberedStockCutで第3号へ入稿する。"
       }
     },
     "weekly_generation_coverage": {
