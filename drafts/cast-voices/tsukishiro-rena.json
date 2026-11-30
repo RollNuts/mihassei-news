@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "tsukishiro-rena",
   "name": "月城れな",
-  "created_date": "2026-11-29",
+  "created_date": "2026-11-30",
   "source_chat_url": "https://chatgpt.com/c/6af8675f-49b8-83e8-881e-b31a8ee1f481",
   "photo_reference": {
     "issue_slug": "november-sea-and-city-rena-003",
-    "cut_id": "05",
-    "image_sha256": "49e19241d819cc4d1dc9ee37b71129026efd409a4162333bab733ef5edcf7480"
+    "cut_id": "09",
+    "image_sha256": "3b42aae17c54715b0476966ce6c097274fd502cd387f648fe561e5b9970816dc"
   },
-  "post_text": "帰宅してマフラーを椅子に掛けたら、背もたれが急に人の肩みたいに見えた。今夜はそこに置いておくことにした。",
+  "post_text": "帰りに靴のかかとを直してもらった。店を出て歩くと、いつもより足音が小さい。少しだけ遠回りして帰った。",
   "spoken_line": null,
   "future_idea": null
 }
