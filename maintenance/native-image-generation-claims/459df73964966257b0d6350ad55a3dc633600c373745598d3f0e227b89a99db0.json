@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "native_image_generation_claim",
+  "status": "reserved_generation_unconfirmed",
+  "repository": "RollNuts/mihassei-news",
+  "identity": "459df73964966257b0d6350ad55a3dc633600c373745598d3f0e227b89a99db0",
+  "slug": "wetland-bird-call-low-power-recorders",
+  "article_sha256": "aae4ac20b0ba837808802e33c0421c0efd69aa56c40f1424336ec4ed070fa002",
+  "logical_run_id": "news-photo-v1:aae4ac20b0ba837808802e33c0421c0efd69aa56c40f1424336ec4ed070fa002",
+  "prompt_sha256": "db2eb5e87faac4e6ac75a9cf3d0fe6a4b1523852a948b3ded297229526bd8a14",
+  "reserved_at": "2026-11-30T11:12:01.614Z",
+  "baseline": {
+    "commit_sha": "8e22dcc92397271cfe5fd80d45d18fd2d444fc9f",
+    "tree_sha": "59fc897f5e0e9976cc9a630f461d789468ab1135",
+    "protected_hashes": {
+      "content/articles.json": "c2a273f0977dc6f9438882f786c0b9751254fae9a520943b8d505762c3ee1836",
+      "assets/generated/manifest.json": "fdd9574bc8f8abaaa22c8d78efa78b1f25f32105d313539879c04a9237f0b1cf",
+      "content/visual_reviews.json": "0c2bb517d8ccea828243c0e64383808780d56444539b5b55b2a1ba502bab8781"
+    }
+  },
+  "transport_preflight": {
+    "kind": "native_image_transport_preflight",
+    "status": "passed",
+    "branch": "native-image-preflight/transport",
+    "commit_sha": "08d4a1c5484fe312df9d157485f3c52b0608ece1",
+    "receipt_path": "maintenance/native-image-preflight/receipt.json",
+    "receipt_sha256": "a35cd3b55f58c64b046d44577e68f0e0523f822f70d0ffc11c6d5d94bdc69012",
+    "observed_at": "2026-11-30T11:11:33.127Z",
+    "route": "read_candidate_png actual workspace file adapter",
+    "source_sha256": "e7d768652abcb3292c99905f5544c3eeb91933aef573ee912e7babb3450d1744",
+    "jpeg_sha256": "974a39a8a8e509df3b2324fab77f42a85738a897e1ee5644244ba5c1ca545b33"
+  }
+}
