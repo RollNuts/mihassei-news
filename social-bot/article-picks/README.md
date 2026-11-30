@@ -1,6 +1,6 @@
 # 未発生新聞の記事をXへ自動紹介する
 
-Xの自動投稿はこの`article-picks`経路だけを使う。旧シュール短文、キャラ日常、`useful`独自稿、旧連載漫画は自動送信しない。既存のBuffer FreeチャンネルとGitHub Actionsだけを使い、追加費用は0円を維持する。
+記事紹介の自動送信は停止中。通常ニュース、株連載、承認済み記事漫画は同じ送信設定に従う。
 
 ### 株連載の紹介
 
@@ -56,4 +56,4 @@ X文面は投稿ごとに勝ち型を固定しない。新規記録の`copy_mode
 
 `createPost`成功応答のID・status・時刻・externalLink等は存在する範囲で保存する。親と返信は[公式の`metadata.twitter.thread`](https://developers.buffer.com/examples/create-threaded-post.html)の2要素を1回で作り、画像は`thread[0].assets`だけに添付する。復旧・監査も親/返信本文と画像sourceを同じ受付IDで照合する。返信が欠け、元intentも失われた場合は、再現した親本文や既知repoの固定画像sourceから保守的に再送を止める。元intentが失われた場合はproviderの本文・画像sourceだけを観測証拠として残し、元画像SHAは創作しない。受付・親のsent・スレッド構成一致は返信のX実公開完了を意味しない。返信個別IDがないため未確認を明記し、部分状態・error・sending・不明な受付を自動再送しない。
 
-停止は`article-picks/config.json.enabled: false`だけで行う。旧自動レーンは停止状態を維持し、本人の明示的な再開依頼なしに有効化しない。
+停止時はGitHubで送信workflow `x-original-experiments.yml` を無効にし、[設定](config.json)の `enabled` を `false` にする。実行中の送信とBufferに受理済みの予約は個別に確認する。再開には本人の明示依頼が必要。Bufferの待機期限が過ぎても停止を維持する。

@@ -89,7 +89,9 @@ class XWorkflowTests(unittest.TestCase):
         self.assertIs(useful["enabled"], False)
         self.assertIs(experiments["experiment_publishing_enabled"], False)
         self.assertIs(experiments["two_daily_midday_enabled"], False)
-        self.assertIs(picks["enabled"], True)
+        # Article promotion has an operator-controlled switch. Both states
+        # are valid; the retired lanes above must stay off.
+        self.assertIs(type(picks["enabled"]), bool)
         self.assertEqual(picks["max_per_jst_day"], 7)
         self.assertEqual(picks["minimum_interval_hours"], 2)
 
