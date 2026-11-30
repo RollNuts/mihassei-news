@@ -165,6 +165,21 @@
         "cut_id": "05",
         "image_sha256": "49e19241d819cc4d1dc9ee37b71129026efd409a4162333bab733ef5edcf7480"
       }
+    },
+    {
+      "id": "tsukishiro-rena-post-20261130211517296000",
+      "model_id": "tsukishiro-rena",
+      "published_at": "2026-11-30T21:15:17.296+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "帰りに靴のかかとを直してもらった。店を出て歩くと、いつもより足音が小さい。少しだけ遠回りして帰った。",
+      "source": {
+        "issue_slug": "november-sea-and-city-rena-003",
+        "cut_id": "09",
+        "image_sha256": "3b42aae17c54715b0476966ce6c097274fd502cd387f648fe561e5b9970816dc"
+      }
     }
   ]
 }
