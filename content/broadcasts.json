@@ -1,6 +1,26 @@
 {
   "version": 1,
   "stories": {
+    "factory-improvement-design-license": {
+      "article_sha256": "95c00d6af605c4af45f947c1664b5e29e51e7e638cc8b30316db84328c56afd4",
+      "cues": [
+        {
+          "at": 0,
+          "label": "発送する部品なし",
+          "text": "町工場が売ったのは、部品でなく作業台の設計。"
+        },
+        {
+          "at": 4,
+          "label": "現地で組み立て",
+          "text": "買い手の工場で台を製作し、荷重を載せて試験。"
+        },
+        {
+          "at": 8,
+          "label": "青い台と黄色い台",
+          "text": "同じ仕掛けの黄色い台の写真が、考案者に届いた。"
+        }
+      ]
+    },
     "family-toy-track-virtual-revival-bridge": {
       "article_sha256": "5890a9faeee453be3774a24c13c19fccc2288b4299752f97d387bdbaa7d71950",
       "cues": [
