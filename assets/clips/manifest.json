@@ -273,6 +273,19 @@
       "fps": 24,
       "duration_ms": 12000,
       "created_at": "2026-11-28T01:31:41.108768+00:00"
+    },
+    "family-toy-track-virtual-revival-bridge": {
+      "origin": "verified-still-motion",
+      "motion_style_version": 3,
+      "article_sha256": "5890a9faeee453be3774a24c13c19fccc2288b4299752f97d387bdbaa7d71950",
+      "image_sha256": "cb1adc8cb014ea411ac88548f4aa65b08d81f920a1b750462b8664452b854f63",
+      "sha256": "09344bbaf2a199c793fd78c03c2e305d55e079b5116825bfc2f59813d9c4863f",
+      "bytes": 173446,
+      "width": 640,
+      "height": 360,
+      "fps": 24,
+      "duration_ms": 12000,
+      "created_at": "2026-11-30T00:44:36.479690+00:00"
     }
   }
 }
