@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "nagino-saya",
   "name": "凪野さや",
-  "created_date": "2026-11-30",
+  "created_date": "2026-12-01",
   "source_chat_url": "https://chatgpt.com/c/6af854c9-0598-83ee-8958-b762ea028909",
   "photo_reference": {
     "issue_slug": "winter-coat-swimsuit-saya-001",
-    "cut_id": "04",
-    "image_sha256": "8197550fb0dad0ef792b5eca77bba30e7067226802dbde887ca3d5c953b49e30"
+    "cut_id": "06",
+    "image_sha256": "aff27bceb7762b9a9ce2f65715035776aadc3c47c75416d4e0364a71988cb068"
   },
-  "post_text": "朝、温かい飲み物の紙コップに毛糸のカバーをかぶせてもらいました。手にすっぽり収まって、空になっても外すのが惜しいです。",
+  "post_text": "朝、窓の外が白くなっていて、思わずカーテンを全部開けました。雪の上に小さな足跡が続いていて、誰のかなって眺めています。",
   "spoken_line": null,
   "future_idea": null
 }
