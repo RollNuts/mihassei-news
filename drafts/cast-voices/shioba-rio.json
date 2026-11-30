@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "shioba-rio",
   "name": "汐羽りお",
-  "created_date": "2026-11-29",
+  "created_date": "2026-11-30",
   "source_chat_url": "https://chatgpt.com/c/6af86744-fb88-83e8-991f-4e2e9d3d8a7f",
   "photo_reference": {
-    "issue_slug": "november-coast-city-rio-015",
-    "cut_id": "10",
-    "image_sha256": "83bb041957fcec3703cde9cb0e766e309e2cb9326231dfa4d3c962b2037b6423"
+    "issue_slug": "november-off-clock-rio-002",
+    "cut_id": "06",
+    "image_sha256": "9cb1c4448c327db12c045547c35c28a262e899265fd0a554fce62ee19f44d0b6"
   },
-  "post_text": "昨夜、窓から街の灯りを眺めていたら、消えるまで見届けたい窓がひとつ。今朝は私のほうが、なかなかカーテンを開けられませんでした。",
-  "spoken_line": "もう少しだけ、朝寝坊。",
+  "post_text": "昨夜の食事で出た焼きリンゴが忘れられず、今朝は家でも作ってみました。台所に甘い香りが残って、出勤前なのに少し休日気分です。",
+  "spoken_line": "もう一切れだけ。",
   "future_idea": null
 }
