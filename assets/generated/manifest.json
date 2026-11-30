@@ -12390,6 +12390,180 @@
     }
   }
 }
+  ,
+    "wetland-bird-call-low-power-recorders": {
+  "article_sha256": "aae4ac20b0ba837808802e33c0421c0efd69aa56c40f1424336ec4ed070fa002",
+  "bytes": 203542,
+  "generated_at": "2026-11-30T11:13:00.604Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "e34ff564-9efb-4c6a-a425-cfe3374db219",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:e34ff564-9efb-4c6a-a425-cfe3374db219",
+  "generation_prompt": "Realistic Japanese newspaper documentary photograph, horizontal 16:9, winter dawn at a quiet reed wetland, adult field researcher in plain outdoor jacket kneeling at a small weatherproof acoustic recorder attached to a short wooden stake, holding a small memory card, a flock of waterbirds in the far distance over water, subdued natural morning light, realistic field equipment, no logos, no legible text.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "eb966535a4b8d5c2f9252fb818a14b4fa2d3613910e532bfa0359a51d543bd34",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:ae6c8458-3fe9-4969-a162-3b2835deed64",
+    "instanceID": "xmp:iid:e34ff564-9efb-4c6a-a425-cfe3374db219",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          80,
+          70,
+          162,
+          39,
+          250,
+          66,
+          44,
+          110,
+          204,
+          30,
+          39,
+          207,
+          196,
+          120,
+          107,
+          98,
+          100,
+          89,
+          52,
+          63,
+          94,
+          211,
+          18,
+          145,
+          15,
+          78,
+          182,
+          86,
+          71,
+          180,
+          176,
+          175
+        ]
+      },
+      "org.contentauth.c2pa_rs": "0.79.2",
+      "specVersion": "2.2.0"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-11-30T11:12:55.421936964Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-11-30T11:12:55.421940940Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-11-30T11:12:55.421067863Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "8afff2b2c7004d853de81ea3ecdf6db5315ca4e1274417df4bdb15e172a8baf7",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:aae4ac20b0ba837808802e33c0421c0efd69aa56c40f1424336ec4ed070fa002",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/6ed440714af4/generated_images as /workspace/scratch/6ed440714af4/generated_images/exec-7b4e5622-c287-4457-9261-edb0959a2b1f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-11-30T11:13:00.604Z",
+    "bytes": 2690669,
+    "width": 1672,
+    "height": 941,
+    "caBX_sha256": "b53847df853e9d9e996998dcbbaae29c6455ba36cce551b4a7e4f267bfc13ba3",
+    "candidate_branch": "native-image-candidate/wetland-bird-call-low-power-recorders/aae4ac20b0ba8378-f63f1a2e62e1",
+    "candidate_commit": "9dd54fa429639cd868547143e63985b5e0896325",
+    "receipt_path": "maintenance/native-image-candidates/wetland-bird-call-low-power-recorders/receipt.json",
+    "receipt_sha256": "baa94ada0fdf4eae3fabef5c988147fa653f11b2c53b0fbc95b6db7f13bc3b5c",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/wetland-bird-call-low-power-recorders/source.png.part000",
+        "bytes": 524288,
+        "sha256": "fb62f7ce6fc2766e956bfbbb115fedb0d65a6bbbb2d59b65a88d52eee2c360d1",
+        "blob_sha": "75758710a38d0b930856e36870b946df56bc3af8"
+      },
+      {
+        "path": "maintenance/native-image-candidates/wetland-bird-call-low-power-recorders/source.png.part001",
+        "bytes": 524288,
+        "sha256": "33531f8ae5538a000f39c14ed0a06e8c473b5b6c4830f3042b00a40bb69f1314",
+        "blob_sha": "61e27b96a108926f35de156e9ac0f3786c4c2c54"
+      },
+      {
+        "path": "maintenance/native-image-candidates/wetland-bird-call-low-power-recorders/source.png.part002",
+        "bytes": 524288,
+        "sha256": "e710a1115bf1d2077f01475a1124b69f2c715da551661ea60e00b4d19dd63989",
+        "blob_sha": "752708634f1868a0eeb329847345114a45bc9787"
+      },
+      {
+        "path": "maintenance/native-image-candidates/wetland-bird-call-low-power-recorders/source.png.part003",
+        "bytes": 524288,
+        "sha256": "99e984b6ed081a28da57b6f1daf9ef1d338190b4cba6f3baed2bf3f7514ae68c",
+        "blob_sha": "4ae575f3ee998b02257e0942cd5fbffb4fe61716"
+      },
+      {
+        "path": "maintenance/native-image-candidates/wetland-bird-call-low-power-recorders/source.png.part004",
+        "bytes": 524288,
+        "sha256": "64ce2500d81ddada24eae0d262a57d4fa0c48fe7da0a7c8e443c32e7e93ab65f",
+        "blob_sha": "f53f574a7606f2d221fcf7fc27df6ebd6147c64d"
+      },
+      {
+        "path": "maintenance/native-image-candidates/wetland-bird-call-low-power-recorders/source.png.part005",
+        "bytes": 69229,
+        "sha256": "443d9521700e3eeef34c64f6ff837d5a1888d2db150e8ef973b88333b37a2953",
+        "blob_sha": "ef514d5161478577892c315f27ec92976af2bf2e"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-preflight/transport",
+      "commit_sha": "08d4a1c5484fe312df9d157485f3c52b0608ece1",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "a35cd3b55f58c64b046d44577e68f0e0523f822f70d0ffc11c6d5d94bdc69012",
+      "observed_at": "2026-11-30T11:11:33.127Z",
+      "route": "read_candidate_png actual workspace file adapter",
+      "source_sha256": "e7d768652abcb3292c99905f5544c3eeb91933aef573ee912e7babb3450d1744",
+      "jpeg_sha256": "974a39a8a8e509df3b2324fab77f42a85738a897e1ee5644244ba5c1ca545b33"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/459df73964966257b0d6350ad55a3dc633600c373745598d3f0e227b89a99db0",
+      "receipt_path": "maintenance/native-image-generation-claims/459df73964966257b0d6350ad55a3dc633600c373745598d3f0e227b89a99db0.json",
+      "receipt_sha256": "c2d44bbc878488043687b97996780dc40278666589a9d0daffd2ca07fcdaad00",
+      "commit_sha": "58a24245366184a86decfc6933acdf957c1409ca"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {
