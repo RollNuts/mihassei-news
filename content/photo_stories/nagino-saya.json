@@ -180,6 +180,21 @@
         "cut_id": "04",
         "image_sha256": "8197550fb0dad0ef792b5eca77bba30e7067226802dbde887ca3d5c953b49e30"
       }
+    },
+    {
+      "id": "nagino-saya-post-20261201071224055000",
+      "model_id": "nagino-saya",
+      "published_at": "2026-12-01T07:12:24.055+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "朝、窓の外が白くなっていて、思わずカーテンを全部開けました。雪の上に小さな足跡が続いていて、誰のかなって眺めています。",
+      "source": {
+        "issue_slug": "winter-coat-swimsuit-saya-001",
+        "cut_id": "06",
+        "image_sha256": "aff27bceb7762b9a9ce2f65715035776aadc3c47c75416d4e0364a71988cb068"
+      }
     }
   ]
 }
