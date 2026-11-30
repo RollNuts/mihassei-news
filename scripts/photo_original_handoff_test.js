@@ -1091,6 +1091,61 @@ test("received-file preflight verifies the whole current local PNG but only tran
   assert.equal((await api.checkReceivedOriginalTransport(ref)).operation,"cloud_status");
 });
 
+test("Library file probe finishes in two cold cells with live guards and a real file read", async () => {
+  const source = largePng(512,384), digest = hash(source);
+  const {api, state, github} = setup(source);
+  const input = packet();
+  input.assets = [{...await api.uploadDataUrl(dataUrl(source),digest,0,2),source_ordinal:1}];
+  const saved = await api.publish(input,await api.prepare(input));
+  const ref = {file:"/current-export/original.png",issue:input.issue,model_id:input.model_id,
+    source_chat_url:input.source_chat_url,source_sha256:digest,receipt_sha256:saved.receipt_sha256,commit:saved.commit};
+  const writes = state.writes.length;
+  function operations() { return state.reads.length + state.writes.length + state.fileReads; }
+  async function cell(checkpoint = null, changes = {}) {
+    const before = operations();
+    const readCloudWorkflow = async ({nonce}) => {
+      state.reads.push("read_image_control");
+      return {version:1,repository:repo,nonce,checked_at:new Date().toISOString(),
+        path:".github/workflows/free-cpu-scenes.yml",state:state.active?"active":"disabled_manually"};
+    };
+    state.guard = stage.create({controlOnly:true,github,repository:repo,readCloudWorkflow}).cloudStatus;
+    const result = await api.checkReceivedOriginalTransportStep({...ref,...changes},checkpoint);
+    const coldSourceReads = 4; // The bytes, staging and handoff helpers plus the pinned SHA dependency.
+    assert.ok(operations() - before + coldSourceReads <= 16);
+    return result;
+  }
+  const pending = await cell();
+  assert.equal(pending.status,"file_probe_pending");
+  assert.equal(state.fileReads,0);
+  assert.equal(state.writes.length,writes);
+  const checkpoint = JSON.parse(JSON.stringify(pending.checkpoint));
+  const changedFile = await cell(checkpoint,{file:"/another-export/original.png"});
+  assert.equal(changedFile.operation,"verify_checkpoint");
+  assert.equal(changedFile.reason,"Changed received-file probe reference");
+  state.fileMetadata = {image_url:dataUrl(png)};
+  assert.equal((await cell(checkpoint)).status,"blocked");
+  state.fileMetadata = {};
+  state.active = false;
+  assert.equal((await cell()).operation,"cloud_status");
+  assert.equal((await cell(checkpoint)).operation,"cloud_status");
+  assert.equal(state.writes.length,writes);
+  state.active = true;
+  // A legitimate main update between cells cannot turn a previous capacity check into a write grant.
+  state.liveMain = "b".repeat(40);
+  state.commits.set(state.liveMain,{tree:{sha:baseTree}});
+  let partReads = 0;
+  const fetch = github.fetch_file;
+  github.fetch_file = async args => {
+    if (args.path.endsWith(".png.part000")) partReads++;
+    return fetch(args);
+  };
+  const done = await cell(checkpoint);
+  assert.equal(done.status,"verified");
+  assert.equal(done.sha256,digest);
+  assert.equal(partReads,2);
+  assert.deepEqual(state.writes.slice(writes),["create_blob"]);
+});
+
 test("real file-reader refusals and failed immutable readbacks never certify a received-file transport", async () => {
   const {api,state,github,runtime} = setup(), input = packet(), source_sha256 = hash(png);
   const asset = await api.uploadDataUrl(dataUrl(png),source_sha256);
