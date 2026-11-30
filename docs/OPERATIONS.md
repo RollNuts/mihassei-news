@@ -82,7 +82,7 @@
 
 ニュース・市況・本人近況の承認済みPRが未統合なら、同じPR・head・実CIを下記の`readHandoffStatus`へ渡す。本人近況のPR・headは初読一覧の`outside_scope`で確認できる。`finalizer_run_id`を省くと当該CI実行・attemptに対応する失敗runを1回探す。許可を後で記入した場合は`Publication head <head> (PR #<番号>)`の実run IDを渡す。`latest_main_requires_fresh_ci`は、種別・PR・head・CIが一致した失敗ログに基づく。`tested_main`と`current_main`は停止時の値なので、現担当と最新の実行状況を照合して上の手順で復旧する。
 
-朝編集の `docs/DAILY_EDITORIAL_BRIEF.md`・`docs/EDITORIAL_IDEAS.md` のみを更新したPRでは、編集担当が候補・引継ぎ・最新mainを確認した後、同PR本文の既存引継ぎ欄に次の許可を1つだけ保存・読み戻す。下書きなら同じ担当がreadyへ変更する。
+朝編集は、日次メモ・候補表（`docs/DAILY_EDITORIAL_BRIEF.md`・`docs/EDITORIAL_IDEAS.md`）を確認したら、同PR本文の既存引継ぎ欄に次の許可を1つ保存して読み戻し、公開可能なPRをreadyにする。既刊1件を新たに動画選抜する場合は、採用済み写真と3字幕を実際に照合し、この許可に `"broadcast_slug":"対象の実slug"` を加える。
 
 ```text
 <!-- ordinary-editorial-merge
@@ -90,7 +90,7 @@
 -->
 ```
 
-既存の公開検証workflowが、GitHub記録上の本文編集者、同一headの最新CI、検査したmainが現mainと一致すること、差分が対象2文書内の通常ファイルの変更だけであることを確認して通常mergeする。統合後は本番revisionが一致するか、その祖先から文書差分だけかを確認する。許可後にheadかmainが動いた場合は、同PRへ最新mainを取り込み、現headで確認して許可を更新する。写真・動画選抜・記事本文などを含む通常統合は、既存担当が下記の `readValidationStatus` と現main差分を確認し、CI成功後にGitHubの `merge_pull_request` へ `expected_head_sha` と `merge_method: merge` を渡す。
+GitHubが許可を保存した編集者・現head・最新main・CIを照合して通常統合する。文書更新は本番revisionを照合する。動画選抜は、既刊1本の `broadcast_feature` の有効化と、`content/broadcasts.json` への同じ記事SHAの3字幕の追加を検査する。統合後は既存の無料動画処理と本番検証へ渡し、配信は動画commitのMP4・VTTで確認する。mainやheadが進んで許可が失効した時は、同PRを更新・再確認する。これらの範囲を超える通常統合は、既存担当が `readValidationStatus` と現main差分を確認し、CI成功後に `merge_pull_request` へ `expected_head_sha` と `merge_method: merge` を渡す。
 
 通常統合のPRに対応外ファイルを通すための`publication-finalize`許可を付けない。現headの必要CIと既存統合条件を満たして通常mergeし、返却merge SHAに対応する既存の本番確認へ進む。放送室は既存動画処理の最終commit・MP4・字幕の配信まで追い、統合だけで完了としない。
 
@@ -116,6 +116,8 @@
 const R = new Function(helperSource + "\nreturn PublicationReviewContext;")();
 text(await R.read({fetchFile, fetchRepository, ref: mainSha, limit: 3}));
 ```
+
+複数PRが並ぶときは、最古のPRを先に調べ、未照合の番号とheadを `uninspected_prs` に返す。今回の初読・未完の一覧を確定するまで、そこにある各 `target` を同じ固定mainの次のセルで `R.read({fetchFile, fetchRepository, ref: mainSha, target, limit: 残りの初読件数})` に渡す。残り0なら本文を返さず未読の参照だけを残す。各セルの `attention` も合わせて引き継ぎ、main・対象PRが変われば最新の一覧で照合し直す。写真待ちの照合は全対象の初読後に一度だけ行う。承認済みPRで `handoff_status_required` が返った場合は既存の `readHandoffStatus` でCIと公開段階を確認する。
 
 `fetchFile` はGitHubの `fetch_file`、`fetchRepository` は同じ接続の `fetch({url})` へ束縛する。helperはDraftを含むopen PRを列挙し、PRの分岐点と固定headから対象の公開文だけを返す。近況・写真特集・放送室等の対応外を含む明示未完は、上記「既存PRの停止・公開待ちの回収」で別途照合する。上限外の対象、未対応の変更、古い承認や取得失敗を対象0件へ置き換えない。承認済みのCIは同じPR・headの `check.yml` 実行へ結び付ける。CI成功でも未統合なら公開処理の確認対象として残し、独立初読を重ねず、既存finalizerの進行・失敗・未確認を区別して同じ引継ぎから続ける。進行中の処理へ重複着手せず、確認なしに再実行しない。`empty`は初読待ちと写真引継ぎの双方を確認した結果とし、open PR数は`open_pr_count`を使う。`photo_recovery.status`が`lookup_required`なら次のCodeModeセルで`R.readPhotoHandoffs({fetchRepository, fetchFile, ref: mainSha})`を実行する。`after_first_read`は独立初読後に同じメソッドを使う。`selected[].ready_candidate` が返れば、同じ回で[写真の公開手順](NATIVE_IMAGE_BYTES.md#publish-a-reviewed-photo-after-the-article-has-merged)を実行する。他の候補は[画像の採用条件](VISUAL_OPERATIONS.md#画像の採用条件)に従う。
 

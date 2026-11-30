@@ -166,13 +166,22 @@ var PublicationReviewContext = (function () {
     if (!object(claim)) return claim;
     return claim.approved_head === pr.head.sha ? "current_head_claim" : "stale";
   }
-  async function read({ fetchFile, fetchRepository, ref, limit = 3, photoReport } = {}) {
+  async function read({ fetchFile, fetchRepository, ref, limit = 3, photoReport, target } = {}) {
     require(typeof fetchFile === "function" && typeof fetchRepository === "function"
-      && matches(GIT, ref) && Number.isInteger(limit) && limit >= 1 && limit <= 3,
+      && matches(GIT, ref) && Number.isInteger(limit) && limit >= (target ? 0 : 1) && limit <= 3,
     "Provide GitHub readers, a full main SHA and a limit from 1 to 3");
-    let reads = 0;
-    async function get(path) {
+    require(target === undefined || object(target) && Number.isSafeInteger(target.pr) && target.pr > 0
+      && matches(GIT, target.head) && target.ref === ref, "Invalid fixed PR target");
+    // One cold cell also fetches main and imports this helper.
+    const budget = 14;
+    const budgetLimit = Error("Review callback limit reached; review scope is unverified");
+    let reads = 0, reserved = 0;
+    function countRead() {
+      if (reads >= budget - reserved) throw budgetLimit;
       reads++;
+    }
+    async function get(path) {
+      countRead();
       let reply;
       try { reply = await fetchRepository({ url: API + path }); }
       catch (_) { throw Error("GitHub GET failed: " + path + "; review scope is unverified"); }
@@ -210,7 +219,7 @@ var PublicationReviewContext = (function () {
       const key = revision + ":" + path;
       if (!files.has(key)) files.set(key, (async () => {
         let reply;
-        reads++;
+        countRead();
         try { reply = await fetchFile({ repository_full_name: REPOSITORY, path, ref: revision, encoding: "utf-8" }); }
         catch (_) { throw Error("GitHub file read failed: " + key + "; review scope is unverified"); }
         const file = unwrap(reply, path, true);
@@ -262,15 +271,21 @@ var PublicationReviewContext = (function () {
     }
 
     await main();
-    const prs = await inventory(), candidates = [], attention = [], machine = [], outside = [], current = [];
+    const prs = target ? [await get("/pulls/" + target.pr)] : await inventory();
+    const candidates = [], attention = [], machine = [], outside = [], current = [];
     const observed = JSON.stringify(prs.map(identity));
-    for (const listed of prs) {
-      const pr = await get("/pulls/" + listed.number);
+    require(!target || prs[0].number === target.pr && prs[0].head.sha === target.head, "PR target changed");
+    // A large inventory is only for discovery. Each remaining owner can be read
+    // by its exact head without fetching or rescanning any other PR.
+    const inspect = target || prs.length < PAGE_SIZE ? prs.slice(0, 1) : [];
+    const uninspected = prs.slice(inspect.length).map(pr => ({ ref, pr: pr.number, head: pr.head.sha }));
+    async function inspectPR(listed) {
+      const pr = target ? listed : await get("/pulls/" + listed.number);
       require(JSON.stringify(identity(pr)) === JSON.stringify(identity(listed)), "PR changed during input collection");
       const binding = { pr: pr.number, head: pr.head.sha };
       if (pr.head?.repo?.full_name !== REPOSITORY) {
         attention.push({ ...binding, reason: "foreign_head_requires_existing_review" });
-        continue;
+        return;
       }
       const changed = await pages("/pulls/" + pr.number + "/files");
       require(Number.isSafeInteger(pr.changed_files) && changed.length === pr.changed_files
@@ -314,20 +329,27 @@ var PublicationReviewContext = (function () {
           next_operation: "After first read, check the latest handoff, owner/run, changed files against current main, "
             + "then call readValidationStatus for this PR/head. Once ownership, required CI and current main "
             + "have been checked, continue the ordinary merge in the same run." });
-        continue;
+        return;
       }
       if (!relevant.length && !unsupported.length && (photo || !images.length)) {
         const story = !pr.draft && changed.length === 1 && changed[0].status === "modified"
           && /^content\/photo_stories\/[a-z0-9-]+\.json$/.test(paths[0]) && handoff(pr, ["cast_story"]) === "current_head_claim";
         outside.push({ ...binding, reason: photo ? "photo_or_cast_story" : "outside_first_read_scope",
           ...(story ? { finalizer_title_prefix: "Publication head " + pr.head.sha } : {}) });
-        continue;
+        return;
       }
       if (state === "current_head_claim" && pr.draft === false) {
-        const ci = await ciState(pr);
+        let ci;
+        try { ci = await ciState(pr); }
+        catch (error) {
+          if (error !== budgetLimit) throw error;
+          attention.push({ ...binding, reason: "handoff_status_required", paths, targets: references,
+            next_operation: "Call readHandoffStatus for this approved PR/head in the next cell; its CI is unverified." });
+          return;
+        }
         if (ci.state === "ci_pending") {
           machine.push({ ...binding, ...ci, verification: "self_reported_handoff_only", paths, targets: references });
-          continue;
+          return;
         }
         attention.push({ ...binding, ...ci, reason: ci.state === "ci_success" ? "publication_unverified" : ci.state,
           handoff: state, paths, targets: references,
@@ -336,7 +358,7 @@ var PublicationReviewContext = (function () {
             + "handoff after checking current main. Do not repeat first read, create another PR, or rerun blindly." } : {}) });
         // A current-head claimed first read needs gate recovery, not a duplicate
         // first read. This row is explicitly unresolved, never a normal zero.
-        continue;
+        return;
       }
       if (unsupported.length) attention.push({ ...binding, reason: "market_inputs_require_existing_review", paths: unsupported });
       if (!targets.length) {
@@ -350,25 +372,43 @@ var PublicationReviewContext = (function () {
         attention.push({ ...binding, reason: "merge_blocked", targets: references });
       candidates.push(...targets);
     }
-    require(JSON.stringify((await inventory()).map(identity)) === observed, "Open PR inventory changed during review");
+    for (const listed of inspect) {
+      reserved = 2; // Reserve the closing PR/inventory and main reads.
+      try { await inspectPR(listed); }
+      catch (error) {
+        if (error !== budgetLimit) throw error;
+        attention.push({ pr: listed.number, head: listed.head.sha, reason: "pr_scan_incomplete",
+          next_operation: "Inspect this individual change set in bounded pages at the fixed head; reader and release status are unverified." });
+      } finally { reserved = 0; }
+    }
+    if (target) {
+      const latest = await get("/pulls/" + target.pr);
+      require(JSON.stringify([identity(latest)]) === observed, "PR target changed during review");
+    } else if (inspect.length || !prs.length) {
+      require(JSON.stringify((await inventory()).map(identity)) === observed, "Open PR inventory changed during review");
+    }
     await main();
     const selected = candidates.slice(0, limit);
     const pending = candidates.slice(limit).map(({ reader, ...row }) => row);
     // Keep the existing first-read and the photograph lookup within the same cold cell
     // only when its four inventory reads leave room for every optional callback.
     let photoRecovery;
-    if (selected.length) photoRecovery = { status: "after_first_read" };
-    else if (reads > 4) photoRecovery = { status: "lookup_required", next_operation: "readPhotoHandoffs" };
+    if (uninspected.length) photoRecovery = { status: "after_open_pr_scan" };
+    else if (selected.length) photoRecovery = { status: "after_first_read" };
+    else if (target || reads > 4) photoRecovery = { status: "lookup_required", next_operation: "readPhotoHandoffs" };
     else photoRecovery = await readPhotoHandoffs({ fetchRepository, fetchFile, ref, report: photoReport }, 14 - reads);
     return { schema_version: 1, verification: "review_input_only", review_completed: false,
       publication_authorized: false, source: { repository: REPOSITORY, ref },
-      scope: "open_pr_reader_text", open_prs: "complete", open_pr_count: prs.length,
+      scope: target ? "single_pr_reader_text" : "open_pr_reader_text",
+      open_prs: target ? "target_only" : (uninspected.length ? "uninspected_prs_remaining" : "complete"),
+      open_pr_count: target ? null : prs.length,
+      uninspected_prs: uninspected,
       total: candidates.length, selected_count: selected.length, pending_count: pending.length,
       selected, pending, attention, machine_pending: machine, outside_scope: outside, already_on_main: current,
       photo_recovery: photoRecovery, open_prs_empty: prs.length === 0,
       empty: prs.length === 0 && photoRecovery.status === "checked" && !photoRecovery.selected.length
         && !photoRecovery.attention.length && photoRecovery.next_offset === null,
-      note: "Read the reader fields before opening PR explanations. Retain pending and attention in the existing handoff. "
+      note: "Read the reader fields before opening PR explanations. Continue uninspected_prs in fresh cells and retain pending and attention. "
         + "This snapshot is not a lock; existing guards still decide ownership and publication. "
         + "Main-only changes and market outlook/serial widgets need their existing review." };
   }
