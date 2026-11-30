@@ -212,9 +212,16 @@ jobs:
               exit 1
             fi
             git diff --cached --check
-            python3 scripts/build.py
+            if git diff --cached --quiet --diff-filter=M -- ':(glob)assets/clips/*.mp4'; then
+              # The SiteTests fixture builds this attempt's current checkout once.
+              python3 -m unittest -q tests.test_site.SiteTests.test_image_review_gate_applies_to_cached_photos_and_ogp \
+                tests.test_motion_publisher tests.test_broadcast_captions tests.test_broadcast_tracks tests.test_news_broadcast
+            else
+              # Replacing a legacy clip or an outdated source keeps the full suite.
+              python3 -m unittest discover -s tests -q
+            fi
+            python3 scripts/publish_motion_clips.py --verify-staged
             python3 scripts/audit_search_index.py
-            python3 -m unittest discover -s tests -q
             git commit -m "media: publish one verified multi-shot article clip"
             if git push origin HEAD:main; then
               echo "Clip-only commit pushed safely. Dispatching exact public release verification."

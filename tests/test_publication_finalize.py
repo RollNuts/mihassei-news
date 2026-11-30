@@ -144,6 +144,44 @@ class FinalizationTests(unittest.TestCase):
         verify.assert_called_once_with(f.ROOT, M, B, H)
         self.assertEqual(api.writes, [("PUT", "/pulls/819/merge", {"sha": H, "merge_method": "merge"})])
 
+    def test_broadcast_opt_in_requires_both_inputs_and_a_live_guard_and_dispatches_once(self):
+        def prepare(slug):
+            api = self.editorial_api()
+            obj = f.handoff(api.pr)
+            obj.pop("kind")
+            obj["broadcast_slug"] = slug
+            api.pr["body"] = "<!-- ordinary-editorial-merge\n" + json.dumps(obj) + "\n-->"
+            api.files.extend({"filename": path, "status": "modified"} for path in f.BROADCAST_DATA)
+            api.verify_body_editor = lambda pr, login: self.assertEqual(login, pr["user"]["login"])
+            return api
+
+        for slug in (None, "../escape", "name\n", ["news"]):
+            api = prepare(slug)
+            with self.assertRaises(ValueError): self.go(api)
+            self.assertEqual(api.writes, [])
+        for mutate in (lambda api: api.files.pop(),
+                       lambda api: api.files.append({"filename": "content/visual_reviews.json", "status": "modified"}),
+                       lambda api: setattr(api, "workflow_state", "disabled_manually"),
+                       lambda api: setattr(api, "race", lambda current: setattr(current, "workflow_state", "disabled_manually"))):
+            api = prepare("toy")
+            mutate(api)
+            with self.assertRaises(ValueError): self.go(api)
+            self.assertEqual(api.writes, [])
+        api = prepare("toy")
+        with patch.object(f, "check_editorial_parents") as parents, patch.object(f, "git", return_value=B):
+            self.assertEqual(self.go(api)["motion_dispatch"], "requested")
+            parents.assert_called_once_with(f.ROOT, M, B, H)
+            self.assertEqual(self.go(api)["status"], "already_merged")
+        self.assertEqual(api.writes, [
+            ("PUT", "/pulls/819/merge", {"sha": H, "merge_method": "merge"}),
+            ("POST", f.VERIFY, {"ref": "main", "inputs": {"expected_sha": M}}),
+            ("POST", f.MOTION, {"ref": "main"})])
+        api = prepare("toy")
+        with patch.object(f, "check_editorial_parents"), patch.object(f, "git", side_effect=[M, H]):
+            with self.assertRaisesRegex(ValueError, "tree differs"): self.go(api)
+        self.assertEqual([method for method, *_ in api.writes], ["PUT"])
+
+
     def test_docs_decline_changed_or_mixed_receipts_non_editorial_files_and_non_latest_ci(self):
         for change in (lambda a: a.pr.update(body=a.pr["body"] + body(handoff())),
                        lambda a: a.pr.update(body=a.pr["body"].replace(H, B)),
@@ -165,6 +203,19 @@ class FinalizationTests(unittest.TestCase):
         api = self.editorial_api(); api.run["status"] = "queued"
         self.assertEqual(self.go(api)["status"], "ci_pending")
         self.assertEqual(api.writes, [])
+
+    def test_editorial_approval_while_ci_is_running_waits_and_the_same_head_can_finish(self):
+        api = self.editorial_api()
+        api.pr["mergeable_state"] = "unstable"
+        api.run["status"] = "in_progress"
+        self.assertEqual(self.go(api, body_edit=True)["status"], "ci_pending")
+        self.assertEqual(api.writes, [])
+        api.pr["mergeable_state"] = "clean"
+        api.run["status"] = "completed"
+        api.verify_body_editor = lambda pr, login: self.assertEqual(login, "RollNuts")
+        with patch.object(f, "verify_editorial_revision", return_value={"status": "verified"}):
+            self.assertEqual(self.go(api)["status"], "verified")
+        self.assertEqual(api.writes, [("PUT", "/pulls/819/merge", {"sha": H, "merge_method": "merge"})])
 
     def test_merged_editorial_receipt_checks_real_parents_and_tree(self):
         for parents, delta, message in (
@@ -812,7 +863,7 @@ class AdapterTests(unittest.TestCase):
             with self.assertRaises(ValueError): client.get(path)
         self.assertEqual(len(responses), 1)
 
-    def test_real_mutation_adapter_only_targets_fixed_merge_and_verifier(self):
+    def test_real_mutation_adapter_only_targets_fixed_merge_verifier_and_default_motion(self):
         client = f.GitHub(); calls = []
         def open_request(request, timeout):
             calls.append((request.get_method(), request.full_url, json.loads(request.data)))
@@ -821,12 +872,16 @@ class AdapterTests(unittest.TestCase):
         with patch.dict(os.environ, {"GH_TOKEN": "synthetic-test-token"}):
             self.assertTrue(client.request("PUT", "/pulls/819/merge", {"sha": H})["merged"])
             self.assertIsNone(client.request("POST", f.VERIFY, {"ref": "main", "inputs": {"expected_sha": M}}))
+            self.assertIsNone(client.request("POST", f.MOTION, {"ref": "main"}))
+            for payload in ({"ref": "topic"}, {"ref": "main", "inputs": {"caster_preview": True}}):
+                with self.assertRaises(ValueError): client.request("POST", f.MOTION, payload)
             for method, path in [("PATCH", "/git/refs/heads/main"), ("POST", "https://evil.example/")]:
                 with self.assertRaises(ValueError): client.request(method, path, {})
         self.assertEqual(calls, [
             ("PUT", "https://api.github.com/repos/" + f.REPO + "/pulls/819/merge", {"sha": H}),
             ("POST", "https://api.github.com/repos/" + f.REPO + f.VERIFY,
-             {"ref": "main", "inputs": {"expected_sha": M}})])
+             {"ref": "main", "inputs": {"expected_sha": M}}),
+            ("POST", "https://api.github.com/repos/" + f.REPO + f.MOTION, {"ref": "main"})])
 
     def test_finalizer_serializes_by_pr_without_sharing_production_concurrency(self):
         workflow = (f.ROOT / ".github/workflows/verify-public-photos.yml").read_text()
@@ -837,6 +892,65 @@ class AdapterTests(unittest.TestCase):
 
 
 class MergedSourceTests(unittest.TestCase):
+    def test_existing_broadcast_selection_binds_only_one_article_three_current_cues_and_its_photo(self):
+        from hashlib import sha256
+        from scripts.generated_photos import article_fingerprint
+        from tests.test_visual_review import fake_jpeg
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            git = partial(f.git, root)
+            git("init", "-q")
+            git("config", "user.email", "test@example.org")
+            git("config", "user.name", "Fixture")
+            (root / "content").mkdir()
+            (root / "assets/generated").mkdir(parents=True)
+            def write(path, payload):
+                (root / path).write_text(json.dumps(payload))
+            story = {"slug": "toy", "title": "Toy", "published_at": "2020-01-01T00:00:00Z"}
+            other = {"slug": "prior", "broadcast_feature": False}
+            fingerprint = article_fingerprint(story)
+            photo = fake_jpeg()
+            digest = sha256(photo).hexdigest()
+            (root / "assets/generated/toy.jpg").write_bytes(photo)
+            write("assets/generated/manifest.json", {"version": 1, "images": {"toy": {
+                "origin": "local-comfyui", "model": "fixture.safetensors", "prompt_version": 2,
+                "article_sha256": fingerprint, "sha256": digest, "bytes": len(photo)}}})
+            write("content/visual_reviews.json", {"version": 1, "reviews": {"toy": {
+                "article_sha256": fingerprint, "image_sha256": digest, "reviewed_at": "2020-01-02T00:00:00Z",
+                "decision": "accepted", "note": "Synthetic fixture."}}})
+            previous = {"version": 1, "stories": {"prior": {"cues": []}}}
+            write("content/articles.json", [story, other])
+            write("content/broadcasts.json", previous)
+            git("add", ".")
+            git("commit", "-qm", "Existing articles, captions and accepted photo")
+            base = git("rev-parse", "HEAD")
+            proposed = [{**story, "broadcast_feature": True}, other]
+            captions = copy.deepcopy(previous)
+            cues = [{"at": at, "label": "現場", "text": "状況"} for at in (0, 4, 8)]
+            captions["stories"]["toy"] = {"article_sha256": fingerprint, "cues": cues}
+            def validate(articles, document):
+                write("content/articles.json", articles)
+                write("content/broadcasts.json", document)
+                git("commit", "-qam", "Candidate selection", "--allow-empty")
+                head = git("rev-parse", "HEAD")
+                f.verify_editorial_paths(root, base, head, "toy")
+                f.validate_broadcast_selection(root, base, head, "toy")
+            validate(proposed, captions)
+            for mutate in (lambda a, c: a.reverse(), lambda a, c: a[0].update(title="Rewritten"),
+                           lambda a, c: a[1].update(broadcast_feature=0),
+                           lambda a, c: c["stories"]["prior"].update(cues=[1]),
+                           lambda a, c: c["stories"]["toy"].update(article_sha256="0"*64),
+                           lambda a, c: c["stories"]["toy"]["cues"][2].update(at=4),
+                           lambda a, c: c["stories"]["toy"]["cues"][1].update(extra=True)):
+                articles, data = copy.deepcopy(proposed), copy.deepcopy(captions)
+                mutate(articles, data)
+                with self.assertRaises(ValueError):
+                    validate(articles, data)
+            with patch("scripts.visual_review.reviewed_generated_scene", return_value=False):
+                with self.assertRaisesRegex(ValueError, "accepted photograph"):
+                    validate(proposed, captions)
+
     def test_main_daily_snapshot_advance_rechecks_data_but_never_admits_runtime_or_history_changes(self):
         metric_path = "analytics/daily/2026-11-18.json"
         old_path = "analytics/daily/2026-11-17.json"

@@ -7,8 +7,11 @@ never calls network services, commits, deploys, or changes Mac settings.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -147,6 +150,55 @@ def run(root: Path = ROOT, *, env: dict | None = None) -> list[str]:
                     min_free_gib=config["min_free_gib"])
 
 
+def verify_staged_clip(root: Path = ROOT) -> str:
+    """Check one generated MP4, its registry history, and the fresh export."""
+    registry = "assets/clips/manifest.json"
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=root)
+
+    changes = git("diff", "--cached", "--name-status", "--no-renames", "HEAD", "--").decode().splitlines()
+    if len(changes) != 2 or "M\t" + registry not in changes:
+        raise ValueError("Expected exactly one MP4 and the modified clip manifest")
+    changes.remove("M\t" + registry)
+    movie = re.fullmatch(r"([AM])\tassets/clips/([a-z0-9]+(?:-[a-z0-9]+)*)\.mp4", changes[0])
+    if not movie:
+        raise ValueError("Expected a single added or regenerated MP4")
+    status, slug = movie.groups()
+    git("diff", "--quiet", "--")  # The bytes verified below must match the index.
+    previous = json.loads(git("show", "HEAD:" + registry))
+    current = json.loads((root / registry).read_bytes())
+    old_records, new_records = previous["clips"], current["clips"]
+    if (slug not in new_records or (slug in old_records) != (status == "M")
+            or new_records[slug] == old_records.get(slug)
+            or current != {**previous, "clips": {**old_records, slug: new_records[slug]}}):
+        raise ValueError("Only the generated clip's record may change")
+
+    articles = json.loads((root / "content/articles.json").read_bytes())
+    article = next((item for item in articles if item["slug"] == slug), None)
+    if (not article or article.get("broadcast_feature") is not True
+            or not reviewed_generated_scene(article, root=root)):
+        raise ValueError("Expected a selected article with its reviewed photograph")
+    clip = usable_clip(article, root=root)
+    if not clip or clip != new_records[slug]:
+        raise ValueError("Staged clip or source fingerprint is invalid")
+
+    if __package__:
+        from . import build
+    else:
+        import build
+    expected_track = build.broadcast_vtt(article, clip)
+    track_url = build.broadcast_track_url(article, clip)
+    movie_url = f"/clips/{slug}.mp4?v={clip['sha256'][:12]}"
+    media = root / "dist/clips"
+    page = (root / "dist/articles" / slug / "index.html").read_text(encoding="utf-8")
+    if (not expected_track or (media / (slug + ".vtt")).read_text(encoding="utf-8") != expected_track
+            or hashlib.sha256((media / (slug + ".mp4")).read_bytes()).hexdigest() != clip["sha256"]
+            or f'src="{movie_url}"' not in page or f'src="{track_url}"' not in page):
+        raise ValueError("Fresh article export must include the exact clip and its current subtitles")
+    return slug
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Read-only status or bounded trusted-runner motion clip maker")
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -155,8 +207,12 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--plan", action="store_true", help="Explain each selected story's readiness without encoding")
     mode.add_argument("--health", action="store_true", help="Report newsroom freshness and reviewed unselected sources")
     mode.add_argument("--generate", action="store_true", help="Generate at most one video, only on main Actions")
+    mode.add_argument("--verify-staged", action="store_true", help="Verify staged clip history and fresh site output")
     args = parser.parse_args(argv)
     try:
+        if args.verify_staged:
+            print(verify_staged_clip())
+            return 0
         if args.status:
             print("true" if load_settings()["enabled"] else "false")
             return 0
@@ -172,7 +228,7 @@ def main(argv: list[str] | None = None) -> int:
         produced = run()
         print("GitHub-only video generation:", produced or "nothing needed / disabled")
         return 0
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as exc:
         print("Motion clip publication halted safely: " + str(exc), file=sys.stderr)
         return 1
 
