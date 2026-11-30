@@ -6750,5 +6750,126 @@
         "checked_on": "2026-11-27"
       }
     ]
+  },
+  {
+    "slug": "2026-11-30-am",
+    "day": "2026-11-30",
+    "slot": "am",
+    "coverage": "investor",
+    "published_at": "2026-11-30T09:05:08+09:00",
+    "title": "米ナスダック2.31%高、週間では6.7%上昇　主要3指数が上昇",
+    "summary": "米国27日の短縮取引でナスダック総合は2.31%高、S&P500は1.60%高、ダウ平均は1.18%高。感謝祭を挟んだ週ではナスダック総合が6.7%上昇した。",
+    "lead": "米国27日の株式市場では、ナスダック総合が24,129.50ポイントと25日終値比2.31%上昇しました。S&P500は1.60%高、ダウ平均は1.18%高で、主要3指数がそろって上昇しました。感謝祭翌日の短縮取引で、日本時間28日午前3時に取引を終えています。",
+    "sections": [
+      {
+        "heading": "ナスダックの上昇率が主要3指数で最大",
+        "paragraphs": [
+          "ナスダック算出元の27日付データでは、同指数は25日終値23,585.80ポイントから543.70ポイント上昇しました。S&P500は7,297.49ポイント（114.71ポイント高）、ダウ平均は50,774.94ポイント（591.99ポイント高）でした。ダウ平均はFRED掲載の算出元データ、S&P500の27日値はMotley Foolの終値報道に基づきます。",
+          "ナスダック総合の騰落率はダウ平均を1.13ポイント上回りました。Motley Foolの27日付終値報道では、半導体株のマイクロン・テクノロジーも7.60%上昇しました。指数や株価の上昇だけで、個別企業の業績改善が確定するわけではありません。"
+        ]
+      },
+      {
+        "heading": "週間ではナスダック6.7%高、S&P500も5.6%高",
+        "paragraphs": [
+          "27日までの週は、20日終値との比較でナスダック総合が6.7%高、S&P500が5.6%高でした。20日終値はそれぞれ22,617.73ポイント、6,910.39ポイントで、27日終値から当サイトが計算し、小数第1位に丸めています。1営業日と週間のどちらで比べても、ナスダック総合の上昇率がS&P500を上回りました。"
+        ]
+      },
+      {
+        "heading": "30日は日米とも通常取引",
+        "paragraphs": [
+          "米国26日は感謝祭で休場し、27日は現地13時に短縮終了しました。30日は東京市場、NYSEとも通常取引日です。本稿が伝える最新の終値は米国27日のもので、日本の30日の株価や米国の30日取引の結果ではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "us-index-day-nov30",
+        "kind": "bars",
+        "title": "米国主要指数の27日騰落率",
+        "note": "米国27日13時の短縮取引終値、25日終値比。",
+        "unit": "%",
+        "source_url": "https://www.fool.com/coverage/stock-market-today/2026/11/27/stock-market-today-nov-27-s-and-p-500-posts-best-week-in-19-months-as-ai-stocks-rebound/",
+        "observed_at": "2026-11-28T03:00:00+09:00",
+        "values": [
+          {
+            "label": "ナスダック総合",
+            "value": 2.31,
+            "state": "実績"
+          },
+          {
+            "label": "S&P500",
+            "value": 1.6,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "us-index-week-nov30",
+        "kind": "bars",
+        "title": "米国主要指数の週間騰落率",
+        "note": "米国27日終値、20日終値比。当サイト計算、小数第1位。",
+        "unit": "%",
+        "source_url": "https://indexes.nasdaq.com/Index/Overview/COMP",
+        "observed_at": "2026-11-28T03:00:00+09:00",
+        "values": [
+          {
+            "label": "ナスダック総合",
+            "value": 6.7,
+            "state": "公開資料から計算"
+          },
+          {
+            "label": "S&P500",
+            "value": 5.6,
+            "state": "公開資料から計算"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "Nasdaq：27日付ナスダック総合指数",
+        "url": "https://indexes.nasdaq.com/Index/Overview/COMP",
+        "published_on": "2026-11-27",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "Motley Fool：27日主要指数終値",
+        "url": "https://www.fool.com/coverage/stock-market-today/2026/11/27/stock-market-today-nov-27-s-and-p-500-posts-best-week-in-19-months-as-ai-stocks-rebound/",
+        "published_on": "2026-11-27",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "FRED：算出元提供のダウ平均27日・25日終値",
+        "url": "https://fred.stlouisfed.org/series/DJIA",
+        "published_on": "2026-11-27",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "FRED：S&P500の25日・20日終値（27日終値未掲載）",
+        "url": "https://fred.stlouisfed.org/series/SP500",
+        "published_on": "2026-11-27",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "FRED：ナスダック総合の25日・20日終値",
+        "url": "https://fred.stlouisfed.org/series/NASDAQCOM",
+        "published_on": "2026-11-25",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "NYSE：2026年休場日・短縮取引日",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      },
+      {
+        "title": "JPX：2026年休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-11-30"
+      }
+    ]
   }
 ]
