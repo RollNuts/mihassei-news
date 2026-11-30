@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "native_image_generation_claim",
+  "status": "reserved_generation_unconfirmed",
+  "repository": "RollNuts/mihassei-news",
+  "identity": "8f0cff400872c0ae1f5a6f2036db0c3202e008d0ee513abe5a4ae30d59fb42b2",
+  "slug": "school-lunch-harvest-menu-farmers-recipe",
+  "article_sha256": "c1c2fd8c5cce8dd0a5a617ce88ac931a8d407b89c8ab01bd7811a85ebf618ff5",
+  "logical_run_id": "news-photo-v1:c1c2fd8c5cce8dd0a5a617ce88ac931a8d407b89c8ab01bd7811a85ebf618ff5",
+  "prompt_sha256": "6c3d7b7be5475c6cfa5856f7c6d6f6607b521782828b7f46a9f955167a2e67f7",
+  "reserved_at": "2026-11-30T23:11:31.734Z",
+  "baseline": {
+    "commit_sha": "d0bb1c92b5cd78132b94e3066d45fddd7e28e59d",
+    "tree_sha": "39cd62c92629fa1f1e09213c5b0cd46ba505dca8",
+    "protected_hashes": {
+      "content/articles.json": "ada12ed4882b23ca616ae564d668e4289e6b29f5da4bb12e74757bf78423ba4a",
+      "assets/generated/manifest.json": "67d4761df9a09dc48622a937c22480b1dd6300e62af3edfb1ed37c91f656cf7c",
+      "content/visual_reviews.json": "6447fd8518e8b9b34a3eb0895d2cf9c068ece10a774bb4cfca5f4e2f5311c475"
+    }
+  },
+  "transport_preflight": {
+    "kind": "native_image_transport_preflight",
+    "status": "passed",
+    "branch": "native-image-preflight/transport",
+    "commit_sha": "5b3d5b26f5990c3f0b21ddc9a85b65d27691a271",
+    "receipt_path": "maintenance/native-image-preflight/receipt.json",
+    "receipt_sha256": "82ce1d33c6bd2517808e0c3c731f2f51a5ff39eb669024b7eed1e5d03985f6f7",
+    "observed_at": "2026-11-30T23:11:05.024Z",
+    "route": "PNG data URL in this code runtime to GitHub candidate storage",
+    "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+    "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+  }
+}
