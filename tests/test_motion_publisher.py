@@ -5,6 +5,8 @@ from contextlib import redirect_stderr, redirect_stdout
 import io
 from datetime import datetime, timezone
 import json
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +14,7 @@ from unittest.mock import patch
 
 from scripts import motion_clips
 from scripts import publish_motion_clips as publisher
+from tests.site_build_fixture import ensure_site_build
 
 
 GOOD = {"version": 1, "enabled": True, "max_per_run": 1, "min_free_gib": 2}
@@ -23,6 +26,54 @@ TRUSTED = {
 
 
 class MotionPublisherTests(unittest.TestCase):
+    def test_verify_staged_clip_checks_history_and_the_actual_export(self):
+        from scripts import build
+        ensure_site_build()
+        article = next(a for a in motion_clips.selected_articles()
+                       if motion_clips.preparation_state(a) == "current")
+        slug = article["slug"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            def git(*args):
+                subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
+
+            def copy(path):
+                (root / path).parent.mkdir(exist_ok=True, parents=True)
+                shutil.copyfile(publisher.ROOT / path, root / path)
+
+            git("init", "-q")
+            for path in ("content/articles.json", "content/broadcasts.json", "content/visual_reviews.json",
+                         "assets/generated/manifest.json", f"assets/generated/{slug}.jpg"):
+                copy(path)
+            registry = root / "assets/clips/manifest.json"
+            copy("assets/clips/manifest.json")
+            manifest = json.loads(registry.read_bytes())
+            new_record = manifest["clips"].pop(slug)
+            registry.write_text(json.dumps(manifest))
+            git("add", ".")
+            git("-c", "user.name=Test", "-c", "user.email=test@example.test", "commit", "-qm", "baseline")
+            manifest["clips"][slug] = new_record
+            registry.write_text(json.dumps(manifest))
+            for path in (f"assets/clips/{slug}.mp4", f"dist/clips/{slug}.mp4", f"dist/clips/{slug}.vtt",
+                         f"dist/articles/{slug}/index.html"):
+                copy(path)
+            git("add", "assets/clips")
+            with patch.object(build, "BASE", root):
+                self.assertEqual(publisher.verify_staged_clip(root), slug)
+                (root / f"dist/clips/{slug}.vtt").write_text("WEBVTT")
+                with self.assertRaisesRegex(ValueError, "subtitles"):
+                    publisher.verify_staged_clip(root)
+                other = next(key for key in manifest["clips"] if key != slug)
+                del manifest["clips"][other]
+                registry.write_text(json.dumps(manifest))
+                git("add", "assets/clips")
+                with self.assertRaisesRegex(ValueError, "record may change"):
+                    publisher.verify_staged_clip(root)
+                git("add", "-f", f"dist/clips/{slug}.mp4")
+                with self.assertRaisesRegex(ValueError, "exactly one MP4"):
+                    publisher.verify_staged_clip(root)
+
     def _config(self, path: Path, value: dict):
         folder = path / ".github"
         folder.mkdir(exist_ok=True)
