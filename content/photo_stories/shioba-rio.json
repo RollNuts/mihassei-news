@@ -180,6 +180,21 @@
         "cut_id": "06",
         "image_sha256": "9cb1c4448c327db12c045547c35c28a262e899265fd0a554fce62ee19f44d0b6"
       }
+    },
+    {
+      "id": "shioba-rio-post-20261201091609719000",
+      "model_id": "shioba-rio",
+      "published_at": "2026-12-01T09:16:09.719+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "十二月最初の朝、手帳に忘年会の予定を書き込みました。帰りの時間まで決めたのに、お店の料理を見ているうちに少し延ばしたくなりました。",
+      "source": {
+        "issue_slug": "november-off-clock-rio-002",
+        "cut_id": "09",
+        "image_sha256": "014f20a7461672cf486252576c0f68be789964f8e9a8485772b49a761c0dba69"
+      }
     }
   ]
 }

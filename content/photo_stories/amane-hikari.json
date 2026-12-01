@@ -180,6 +180,21 @@
         "cut_id": "09",
         "image_sha256": "75758b45829380e7c313bc320cb870b5b1e7bd119f51ee121a751123a348d53b"
       }
+    },
+    {
+      "id": "amane-hikari-post-20261201154329274",
+      "model_id": "amane-hikari",
+      "published_at": "2026-12-01T15:43:29.274+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "12月のライブに向けて、衣装のリボンを結ぶ練習をしたよ。きれいに結べたから外すのが惜しくて、しばらく鏡の前にいた。",
+      "source": {
+        "issue_slug": "november-hikari-city-and-pool-013",
+        "cut_id": "10",
+        "image_sha256": "a324465467eed07e29aa9ae057eb2aa963486c2e67958b8589bfefd1da1e57f3"
+      }
     }
   ]
 }
