@@ -1,5 +1,68 @@
 [
   {
+    "slug": "miniature-serial-fans-follow-own-extras",
+    "category": "エンタメ",
+    "flash": "来場者の人形が毎週違う場面に",
+    "art": "generic",
+    "fiction_company": "箱庭連映館",
+    "fiction_at": "2031-12-01T20:07:14+09:00",
+    "published_at": "2026-12-01T20:07:14+09:00",
+    "publication_slot": "2026-12-01T19:30:00+09:00",
+    "title": "ミニチュア展、来場者が映画の脇役に　自分の人形を追う客から別編が生まれる",
+    "summary": "2031年、箱庭連映館が映画の街を再現したミニチュア展で、来場者そっくりの人形を毎週違う場面に登場させる企画を始めた。主人公より自分の人形の暮らしが気になる客が増え、映画にはなかった商店街の物語が別編として上映された。",
+    "paragraphs": [
+      "映画の街を再現した箱庭連映館のミニチュア展で、来場者の女性がパン屋の前をのぞき込んでいた。先週は店先でパンを買っていた自分そっくりの小さな人形が、今週はエプロンを着て店の中に立っていた。女性は映画の主人公を探すのをやめ、どうして自分がパン屋で働いているのか、展示の短編映像を見に行った。",
+      "館では昨秋から、希望者の全身を立体的に撮影し、映画の街に暮らす住民の人形にしている。撮影した体形や顔を基に、服装と姿勢を変えた人形を共通の製作工程で繰り返し作れるようになった。映画の権利者と館の作家が毎週、新しい脇役の場面を考え、人形を作り直して配置する。展示にはその場面を撮影した短い映像も添える。",
+      "以前も自分の人形を記念品として買うことはできた。だがこの企画では、自分の知らないところで人形の生活が続くため、次の週も見に来る楽しみがある。参加費には最初の人形製作と一か月分の登場が含まれ、以後は希望者だけが更新する。目立つ役を買うことはできず、撮影したデータも本人が許可した展示と映像以外には使わない。館は製作費と毎週の撮影・配置の手間を負う。",
+      "ところが来場者の間では、主人公の冒険より、脇役になった自分がどこで何をしているかが話題になった。女性の人形が働くパン屋には、別の参加者の人形も客として通っていた。店のパンが売り切れた場面を見た二人が続きの話を望むと、館の作家はパン屋の一日を描く短編を試作した。",
+      "1日、館は映画の主人公が一度も登場しない商店街の短編を、展示の通常料金とは別の上映券で公開した。上映を見に来た参加者は自分の人形が何秒映ったかを確かめ、映像が終わると展示室へ向かった。パン屋の裏には、前週までなかった小さな焼き窯が置かれていた。女性は友人に映画の感想を尋ねられ、まず自分の勤務先が改装されたことを報告した。"
+    ],
+    "source": {
+      "kind": "企業の公式発表",
+      "publisher": "グリーエンターテインメント株式会社",
+      "published_at": "2026-12-01T13:00:00+09:00",
+      "url": "https://prtimes.jp/main/html/rd/p/000000207.000090815.html",
+      "topic": "2026年12月1日、映画公開記念のミニチュアミュージアムとのコラボ展示・ラリーなどを発表。施設紹介では3D撮影で自分に似たフィギュアを製作する既存プログラムも紹介している。2031年の箱庭連映館、毎週の住民人形の更新と商店街の別編上映は創作。"
+    },
+    "scene_prompt": "A Japanese adult female visitor leans over a miniature bakery diorama, looking closely at a tiny female shopkeeper figurine in an apron inside the model shop. Museum exhibit with detailed miniature brick storefront and ordinary indoor lighting, documentary news photograph, horizontal framing, no readable text or logos, fictional original miniature characters only.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "映画",
+      "ミニチュア",
+      "推し活"
+    ],
+    "satire_tags": [
+      "自分推し"
+    ],
+    "x_tags": [
+      "映画",
+      "ミニチュア"
+    ],
+    "x_tickers": [],
+    "reader_interest": "fandom_entertainment",
+    "editorial_lane": "social_life",
+    "editorial_form": "satire",
+    "editorial_tone": "comic_exaggeration",
+    "editorial_payoff": "action",
+    "editorial_signature": {
+      "present": "映画のコラボミニチュア展示と自分そっくりの立体人形を作る体験がすでにある",
+      "target": "来場者の人形が映画の街の脇役として継続登場する娯楽展示",
+      "action": "館が来場者の人形を毎週新しい場面に置き短編を撮影すると客が主人公より自分の人形の生活を追う",
+      "outcome": "来場者の要望から映画にない商店街だけの短編上映が実現し客が自分の人形の勤務先の変化を楽しむ"
+    },
+    "reader_clarity": {
+      "who": "来場者",
+      "action": "自分に似た脇役の人形が毎週違う場面に登場する展示へ通い続きの物語を望む",
+      "oddity": "映画の主人公より来場者自身の人形が人気になり脇役だけの別編上映が成立する"
+    },
+    "behavior_basis": {
+      "motive": "自分の人形が知らないところでどんな暮らしをするか見届けたい",
+      "ordinary_alternative": "自分の人形を記念品として持ち帰るか映画の主人公の展示を鑑賞する",
+      "why_not": "人形が毎週新しい場面に登場するため継続して通う楽しみが生まれる",
+      "evidence_quote": "自分の知らないところで人形の生活が続くため、次の週も見に来る楽しみがある。"
+    }
+  },
+  {
     "slug": "school-lunch-harvest-menu-farmers-recipe",
     "category": "社会",
     "flash": "給食の献立を畑の収穫に合わせる",
