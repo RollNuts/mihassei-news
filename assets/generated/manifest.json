@@ -12732,6 +12732,180 @@
     }
   }
 }
+  ,
+    "miniature-serial-fans-follow-own-extras": {
+  "article_sha256": "0fe280cc84aad1153d3d55661b8f0133c925294eb15959fc7ffe4c67f47b652b",
+  "bytes": 222374,
+  "generated_at": "2026-12-01T11:05:03.955Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "53e4b491-c6fe-4812-b55f-1b3b0ace34fd",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:53e4b491-c6fe-4812-b55f-1b3b0ace34fd",
+  "generation_prompt": "A Japanese adult female visitor leans over a miniature bakery diorama, looking closely at a tiny female shopkeeper figurine in an apron inside the model shop. Museum exhibit with detailed miniature brick storefront and ordinary indoor lighting, documentary news photograph, horizontal framing, no readable text or logos, fictional original miniature characters only.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "1bc0c1ff028c939de85481e62b5224a722acad2d99a0f2b1012b48fb1b59db73",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:a0a41792-73b5-4f1f-a41c-24dfec0b57cb",
+    "instanceID": "xmp:iid:53e4b491-c6fe-4812-b55f-1b3b0ace34fd",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          8,
+          176,
+          123,
+          172,
+          105,
+          0,
+          2,
+          243,
+          173,
+          169,
+          13,
+          40,
+          154,
+          204,
+          155,
+          56,
+          252,
+          27,
+          211,
+          80,
+          185,
+          230,
+          245,
+          124,
+          141,
+          246,
+          131,
+          80,
+          157,
+          102,
+          85,
+          144
+        ]
+      },
+      "specVersion": "2.2.0",
+      "org.contentauth.c2pa_rs": "0.79.2"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-12-01T11:05:00.311776354Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-12-01T11:05:00.311782172Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-12-01T11:05:00.310509567Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "7186b07b0cc6944748e617d48128ebd12ce877d5024bd88ca7182d1ace7940cb",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:0fe280cc84aad1153d3d55661b8f0133c925294eb15959fc7ffe4c67f47b652b",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/ed3b3198942f/generated_images as /workspace/scratch/ed3b3198942f/generated_images/exec-086cbe09-cc76-4a69-9be1-06ac1209123d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-12-01T11:05:03.955Z",
+    "bytes": 2737801,
+    "width": 1536,
+    "height": 1024,
+    "caBX_sha256": "51174482adf26b4d8b89519cb4078bb0ff8e2b2bcf6d85ed0d7c4b64a225a868",
+    "candidate_branch": "native-image-candidate/miniature-serial-fans-follow-own-extras/0fe280cc84aad115-0d6b72617b9f",
+    "candidate_commit": "38a2403be4df7a54541c3abce0d571a6940b6317",
+    "receipt_path": "maintenance/native-image-candidates/miniature-serial-fans-follow-own-extras/receipt.json",
+    "receipt_sha256": "ac7c1373f38f9ae08f95ccfa159cf66329d4081d2093049e5a12548ddf627b0b",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/miniature-serial-fans-follow-own-extras/source.png.part000",
+        "bytes": 524288,
+        "sha256": "7d8f49418bc95d7f541a44e8cd9a818f15770503674ac048b20f67472e68bdcb",
+        "blob_sha": "1b8853618290bf16e1189b65d4cc1d4edfba9e82"
+      },
+      {
+        "path": "maintenance/native-image-candidates/miniature-serial-fans-follow-own-extras/source.png.part001",
+        "bytes": 524288,
+        "sha256": "31459a30951fa5f2d6d73ee452046f75d1c91cadc448656485ac767804c01458",
+        "blob_sha": "a6cc4dd1e3a316870d72efb8dc33859b6800c5aa"
+      },
+      {
+        "path": "maintenance/native-image-candidates/miniature-serial-fans-follow-own-extras/source.png.part002",
+        "bytes": 524288,
+        "sha256": "a7bfedf40d07547a958eb24ed4bd09be0828fb81da15ae00814c9d685b4cdb4a",
+        "blob_sha": "387e77febb3debe563b6ac2ebc43f1b473cb04dd"
+      },
+      {
+        "path": "maintenance/native-image-candidates/miniature-serial-fans-follow-own-extras/source.png.part003",
+        "bytes": 524288,
+        "sha256": "c53eab1253781feb612945aba9f20bb30dc50db7bf1a8c7beb790875285e05a1",
+        "blob_sha": "59fff03b57c17fc10101c252aa83d60bcbab7cbe"
+      },
+      {
+        "path": "maintenance/native-image-candidates/miniature-serial-fans-follow-own-extras/source.png.part004",
+        "bytes": 524288,
+        "sha256": "a4e9f8f1c40dfa504314b59f7d345ced20747dcf9144a47123a5f3b1cbfd8240",
+        "blob_sha": "5297a4e91906b294531d951e381cd3432f2161f3"
+      },
+      {
+        "path": "maintenance/native-image-candidates/miniature-serial-fans-follow-own-extras/source.png.part005",
+        "bytes": 116361,
+        "sha256": "876233cd8f212fe00a34cf3a83ccc3c86979dab0ae80c4713b5a4e8f84e7694d",
+        "blob_sha": "4e05ac703f523b7d21cabf7694c11e228e2bbab2"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-preflight/transport",
+      "commit_sha": "3d5e620cab0c271e2135c5a79364fb547ac8321a",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "01adeabdfab20fa6a9970423afe3249a30f7330693009d370e34e530c96748a7",
+      "observed_at": "2026-12-01T11:03:44.093Z",
+      "route": "PNG data URL in this code runtime to GitHub candidate storage",
+      "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+      "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/e40b2fbdca467b3ad4c3eb93f8e1ec6e1a4cae784dff841284d6ddd862869ace",
+      "receipt_path": "maintenance/native-image-generation-claims/e40b2fbdca467b3ad4c3eb93f8e1ec6e1a4cae784dff841284d6ddd862869ace.json",
+      "receipt_sha256": "2f19babb0a19af61a0a1698d415affa449c717a48ccf61aac74a1f9bc21f6acb",
+      "commit_sha": "99f1ac86154eb292c4c8addb5cbf105a80eb78b5"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {

@@ -1149,6 +1149,8 @@
     "wetland-bird-call-low-power-recorders": {"decision":"accepted","article_sha256":"aae4ac20b0ba837808802e33c0421c0efd69aa56c40f1424336ec4ed070fa002","image_sha256":"eb966535a4b8d5c2f9252fb818a14b4fa2d3613910e532bfa0359a51d543bd34","reviewed_at":"2026-11-30T11:14:59.500Z","note":"固定候補9dd54fa429639cd868547143e63985b5e0896325の原PNGと1200×675 JPEGを実表示し、現本文6段落・scene_promptと照合。冬の夜明けのヨシ原で成人調査員が短い木杭に固定した防水録音機の蓋を開け、手にメモリーカードを持つ。後方に水辺と飛ぶ水鳥があり、冒頭の記録回収場面に合う。手・衣服の皺・樹脂箱・霜と湿地の質感、自然な朝の光を確認。目立つ人体破綻・可読ロゴ・文字はない。写真は音声判別性能や群れの移動経路を実証するものではない。"}
   ,
     "school-lunch-harvest-menu-farmers-recipe": {"decision":"accepted","article_sha256":"c1c2fd8c5cce8dd0a5a617ce88ac931a8d407b89c8ab01bd7811a85ebf618ff5","image_sha256":"6e2f0fe4816ada1e13a21e0d07674007936baeaa686a26d13ced9f1469588e79","reviewed_at":"2026-11-30T23:14:15.252Z","note":"固定候補commitの原PNGと1200×675 JPEGを実表示。給食センターのステンレス調理台で白衣・衛生帽の栄養教諭と年長の農家が切ったカブと葉を一緒に見ており、本文冒頭の試作相談に一致。肌の細かな皺、布の織り、カブ断面、金属の反射と窓光の影が自然で普通の現場写真として成立。手指・包丁・野菜に目立つ融合や浮遊なし。カード画角でも二人とカブの葉を識別でき、読めるロゴや文字なし。C2PAの署名・証明書の検証は未実施。"}
+  ,
+    "miniature-serial-fans-follow-own-extras": {"decision":"accepted","article_sha256":"0fe280cc84aad1153d3d55661b8f0133c925294eb15959fc7ffe4c67f47b652b","image_sha256":"1bc0c1ff028c939de85481e62b5224a722acad2d99a0f2b1012b48fb1b59db73","reviewed_at":"2026-12-01T11:06:48.569Z","note":"本文一致：来場者の成人女性が展示台に身を寄せ、パン屋の内部のエプロン姿の小さな女性人形をのぞく。人間と模型の寸法差、パン棚、展示室の背景が冒頭の動作と一致。写真らしさ：来場者の肌・編み目・髪、模型の煉瓦と石畳、室内照明と被写界深度が自然。人形の造形は模型として見え、人物や店名を誤認させる文字なし。固定候補の原PNGと1200×675 JPEGを実表示して確認。"}
   },
   "version": 1
 }
