@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "tsukishiro-rena",
   "name": "月城れな",
-  "created_date": "2026-11-30",
+  "created_date": "2026-12-01",
   "source_chat_url": "https://chatgpt.com/c/6af8675f-49b8-83e8-881e-b31a8ee1f481",
   "photo_reference": {
     "issue_slug": "november-sea-and-city-rena-003",
-    "cut_id": "09",
-    "image_sha256": "3b42aae17c54715b0476966ce6c097274fd502cd387f648fe561e5b9970816dc"
+    "cut_id": "08",
+    "image_sha256": "76452ec0b4796456b65128ae4f58dc4871f18c02f329ff3cf365c284039e7f07"
   },
-  "post_text": "帰りに靴のかかとを直してもらった。店を出て歩くと、いつもより足音が小さい。少しだけ遠回りして帰った。",
+  "post_text": "十二月になったので、部屋のカレンダーをめくった。最後の一枚はやけに薄い。夕食のあと、来年の予定をひとつだけ書いた。",
   "spoken_line": null,
   "future_idea": null
 }
