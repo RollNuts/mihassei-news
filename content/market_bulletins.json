@@ -6871,8 +6871,7 @@
         "checked_on": "2026-11-30"
       }
     ]
-  }
-,
+  },
   {
     "slug": "2026-11-30-open",
     "day": "2026-11-30",
@@ -6991,8 +6990,7 @@
         "checked_on": "2026-11-30"
       }
     ]
-  }
-,
+  },
   {
     "slug": "2026-11-30-noon",
     "day": "2026-11-30",
@@ -7111,8 +7109,7 @@
         "checked_on": "2026-11-30"
       }
     ]
-  }
-,
+  },
   {
     "slug": "2026-11-30-close",
     "day": "2026-11-30",
@@ -7229,6 +7226,137 @@
         "url": "https://veripsa.com/serials/market-lab/briefings/2026-11-30-noon/",
         "published_on": "2026-11-30",
         "checked_on": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-01-am",
+    "day": "2026-12-01",
+    "slot": "am",
+    "coverage": "investor",
+    "published_at": "2026-12-01T08:31:34+09:00",
+    "title": "米ナスダック1.45%高、半導体株も上昇　11月は3.8%安",
+    "summary": "米国30日のナスダック総合は1.45%高、S&P500は0.65%高。半導体株指数は2.7%高の一方、S&P500の11業種中6業種は下落した。",
+    "lead": "米国11月30日の株式市場で、ナスダック総合は27日終値比1.45%高の24,479.21ポイントで取引を終えました。S&P500は0.65%高、ダウ平均は0.10%高。半導体株も上昇しましたが、S&P500では11業種のうち6業種が下落しています。",
+    "sections": [
+      {
+        "heading": "半導体株の上昇が目立つ",
+        "paragraphs": [
+          "ナスダック算出元の30日付指数値はナスダック総合が24,479.21ポイント、フィラデルフィア半導体株指数が9,438.71ポイントでした。ロイターの終値報道では半導体株指数は2.7%高、S&P500は7,344.73ポイント、ダウ平均は50,823.73ポイントでした。ナスダック総合の1.45%高は、FRED掲載の27日終値24,129.50ポイントとの比較でも確認できます。",
+          "ロイターによるとS&P500の生活必需品は1.58%安、不動産は0.97%安でした。S&P500の構成銘柄でも値下がり銘柄が値上がり銘柄を上回りました。主要指数の上昇は全業種に共通する動きではありません。"
+        ]
+      },
+      {
+        "heading": "月間では主要指数が下落",
+        "paragraphs": [
+          "30日は11月最後の取引日でした。ロイター集計によると、11月のナスダック総合は3.8%安、S&P500は3.1%安でした。最終日の上昇後も、10月末と比べた指数の水準は低いままです。",
+          "12月1日は日米とも通常取引日です。ここまでの数値は米国11月30日現地16時（日本時間12月1日6時）の取引終了時点のもので、12月1日の東京市場の値ではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "us-index-dec1-am",
+        "kind": "bars",
+        "title": "米国主要指数の騰落率",
+        "note": "米国11月30日終値、27日終値比。ロイター終値報道。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
+        "observed_at": "2026-12-01T06:00:00+09:00",
+        "values": [
+          {
+            "label": "ナスダック総合",
+            "value": 1.45,
+            "state": "実績"
+          },
+          {
+            "label": "S&P500",
+            "value": 0.65,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "us-chip-staples-dec1-am",
+        "kind": "bars",
+        "title": "半導体株と生活必需品",
+        "note": "米国11月30日終値、27日終値比。ロイター終値報道。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
+        "observed_at": "2026-12-01T06:00:00+09:00",
+        "values": [
+          {
+            "label": "半導体株指数",
+            "value": 2.7,
+            "state": "実績"
+          },
+          {
+            "label": "生活必需品",
+            "value": -1.58,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "us-month-dec1-am",
+        "kind": "bars",
+        "title": "11月の主要指数騰落率",
+        "note": "米国11月30日終値、10月末終値比。ロイター集計。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
+        "observed_at": "2026-12-01T06:00:00+09:00",
+        "values": [
+          {
+            "label": "ナスダック総合",
+            "value": -3.8,
+            "state": "実績"
+          },
+          {
+            "label": "S&P500",
+            "value": -3.1,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "Nasdaq：11月30日付ナスダック総合指数",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/COMP",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "Nasdaq：11月30日付フィラデルフィア半導体株指数",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/SOX",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "FRED：ナスダック算出元提供の11月27日終値",
+        "url": "https://fred.stlouisfed.org/data/NASDAQCOM",
+        "published_on": "2026-11-27",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "ロイター：11月30日米国株終値・業種・月間騰落率",
+        "url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "NYSE：2026年休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：2026年休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
       }
     ]
   }
