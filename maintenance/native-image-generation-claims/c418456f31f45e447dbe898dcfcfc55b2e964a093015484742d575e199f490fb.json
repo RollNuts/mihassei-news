@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "native_image_generation_claim",
+  "status": "reserved_generation_unconfirmed",
+  "repository": "RollNuts/mihassei-news",
+  "identity": "c418456f31f45e447dbe898dcfcfc55b2e964a093015484742d575e199f490fb",
+  "slug": "parcel-misdelivery-cross-carrier-return",
+  "article_sha256": "26107e934d30be192474a84cb9bdbf2ad5d52ba4974685386f2c44c795188f49",
+  "logical_run_id": "news-photo-v1:26107e934d30be192474a84cb9bdbf2ad5d52ba4974685386f2c44c795188f49",
+  "prompt_sha256": "3cc9cb2a4bcb136dfb986b6e4ee09621794113732f399e6bdaea193200cb6ab6",
+  "reserved_at": "2026-12-01T23:08:23.204Z",
+  "baseline": {
+    "commit_sha": "9856783370c774ae30c181fc129e230be5fcf9e1",
+    "tree_sha": "723cb48aabfd73359c7a42d42b788ccb6d24da36",
+    "protected_hashes": {
+      "content/articles.json": "cb059f3f6bfe139edd07a9a9beadfd6191eb79d6326655086a4c9b3fccc29b6a",
+      "assets/generated/manifest.json": "8b31676b0e36ad4ec568cea2457baccb9e1363f9bee0956da20bbd238d0abd89",
+      "content/visual_reviews.json": "ab8021ef9829804675961464e8ebb57409f3a8b18b310397e95e3b842c0876ab"
+    }
+  },
+  "transport_preflight": {
+    "kind": "native_image_transport_preflight",
+    "status": "passed",
+    "branch": "native-image-preflight/transport",
+    "commit_sha": "990bc50f060faaf206b2fd2a7de532bf1852e6d8",
+    "receipt_path": "maintenance/native-image-preflight/receipt.json",
+    "receipt_sha256": "5b85ec4f27f999983cf107f61719e337425be88bd5629ab47e49b647a55320d4",
+    "observed_at": "2026-12-01T23:07:54.036Z",
+    "route": "PNG data URL in this code runtime to GitHub candidate storage",
+    "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+    "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+  }
+}
