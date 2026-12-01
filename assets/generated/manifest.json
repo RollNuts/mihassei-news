@@ -12906,6 +12906,174 @@
     }
   }
 }
+  ,
+    "parcel-misdelivery-cross-carrier-return": {
+  "article_sha256": "26107e934d30be192474a84cb9bdbf2ad5d52ba4974685386f2c44c795188f49",
+  "bytes": 128297,
+  "generated_at": "2026-12-01T23:09:10.467Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "416bbf6f-53d5-465d-b683-af24c23aa2c5",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:416bbf6f-53d5-465d-b683-af24c23aa2c5",
+  "generation_prompt": "Horizontal realistic Japanese newspaper documentary photograph of an adult Japanese woman in her thirties in winter casual clothing placing a sealed medium cardboard parcel into a designated return locker next to a row of shared parcel lockers in a modern apartment lobby, ordinary morning light, natural hands and proportions, no legible names, addresses, text or logos.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "858818ae1dc30938c331fa45f52efb676ad1ff419a8b178ba65d54c8ae054c05",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:9d507c6c-8fcf-4edf-9a47-335b62f78f42",
+    "instanceID": "xmp:iid:416bbf6f-53d5-465d-b683-af24c23aa2c5",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          169,
+          174,
+          194,
+          251,
+          238,
+          188,
+          179,
+          109,
+          99,
+          75,
+          130,
+          15,
+          136,
+          203,
+          232,
+          64,
+          85,
+          230,
+          107,
+          240,
+          5,
+          126,
+          193,
+          178,
+          184,
+          245,
+          64,
+          227,
+          103,
+          118,
+          122,
+          152
+        ]
+      },
+      "org.contentauth.c2pa_rs": "0.79.2",
+      "specVersion": "2.2.0"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-12-01T23:09:07.203145406Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-12-01T23:09:07.203149461Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-12-01T23:09:07.200689364Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "8a25a745c116cffa40d63b93949003d7f89d70ae720c856ff7159a45b4dfc779",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:26107e934d30be192474a84cb9bdbf2ad5d52ba4974685386f2c44c795188f49",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/58eabc05a097/generated_images as /workspace/scratch/58eabc05a097/generated_images/exec-4a45adda-552d-4675-8f17-adde5e5b3b3e.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-12-01T23:09:10.467Z",
+    "bytes": 2233815,
+    "width": 1536,
+    "height": 1024,
+    "caBX_sha256": "eb2a4c8e4d7c111201f01a2ee30ab2137ac9c387c263f32a6b901a24fcaff402",
+    "candidate_branch": "native-image-candidate/parcel-misdelivery-cross-carrier-return/26107e934d30be19-d342cdf9a0c7",
+    "candidate_commit": "a0590d9f7a8608cab7cc399cba09881ecb93ee42",
+    "receipt_path": "maintenance/native-image-candidates/parcel-misdelivery-cross-carrier-return/receipt.json",
+    "receipt_sha256": "745d13322bee10c74781e93bf17d4349ef05b249e10787482577c73d4b7b9589",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/parcel-misdelivery-cross-carrier-return/source.png.part000",
+        "bytes": 524288,
+        "sha256": "89f108717af3e9a4200f865581144886706aba043729d6b185c67088e85676aa",
+        "blob_sha": "80793756a16fd494094f16c04f028b30d9eade02"
+      },
+      {
+        "path": "maintenance/native-image-candidates/parcel-misdelivery-cross-carrier-return/source.png.part001",
+        "bytes": 524288,
+        "sha256": "094450018745b1f38907adda89e72b47809e03b1d2f6c6612602ca556eee353a",
+        "blob_sha": "0cc4ebc705e04926bee243ade752c729290c812b"
+      },
+      {
+        "path": "maintenance/native-image-candidates/parcel-misdelivery-cross-carrier-return/source.png.part002",
+        "bytes": 524288,
+        "sha256": "3b8eba0fc909f29ee4de24bd6cc8750dae59a108bac39857b383b0bf8d54e9b2",
+        "blob_sha": "8748adb173d687100c08b048534db7ab0bd0ad55"
+      },
+      {
+        "path": "maintenance/native-image-candidates/parcel-misdelivery-cross-carrier-return/source.png.part003",
+        "bytes": 524288,
+        "sha256": "6c7178f6c67fea4df02b99e3261fa153c0cec87ff5e12acf29351cda4bb0b342",
+        "blob_sha": "065e0575578091c32e0dd4c6f34ccf2575483d78"
+      },
+      {
+        "path": "maintenance/native-image-candidates/parcel-misdelivery-cross-carrier-return/source.png.part004",
+        "bytes": 136663,
+        "sha256": "9542be3f8e247e193490e55accc5e6d9c44fe9ba5ddc924164dac89a85a8595b",
+        "blob_sha": "2e405a267bcf281ab985d17e6d24adb45f76e65d"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-preflight/transport",
+      "commit_sha": "990bc50f060faaf206b2fd2a7de532bf1852e6d8",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "5b85ec4f27f999983cf107f61719e337425be88bd5629ab47e49b647a55320d4",
+      "observed_at": "2026-12-01T23:07:54.036Z",
+      "route": "PNG data URL in this code runtime to GitHub candidate storage",
+      "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+      "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/c418456f31f45e447dbe898dcfcfc55b2e964a093015484742d575e199f490fb",
+      "receipt_path": "maintenance/native-image-generation-claims/c418456f31f45e447dbe898dcfcfc55b2e964a093015484742d575e199f490fb.json",
+      "receipt_sha256": "d523c0f7bdc584d9ea82c5fd43f3b224ea635c38f6c638c74288d1ad77f6ff5a",
+      "commit_sha": "2509a223a46157b59f3966ad0f709f9d72c4b58e"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {
