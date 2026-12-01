@@ -165,6 +165,21 @@
         "cut_id": "09",
         "image_sha256": "ad9637c80795a3a0d76306ba589bf36d41b60bef57b8bed7e2dbe9997ded3322"
       }
+    },
+    {
+      "id": "hanase-mio-post-20261201114534271000",
+      "model_id": "hanase-mio",
+      "published_at": "2026-12-01T11:45:34.271+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "昼、手袋をしたまま自転車の鍵を開けようとしたら、鍵が指の間からするっと落ちた。拾うときだけ手袋を外すことにした。",
+      "source": {
+        "issue_slug": "november-mio-on-the-move-016",
+        "cut_id": "10",
+        "image_sha256": "b99df3a30074c1f12bebcc95eecd4d41c8bbba399677af72dfcaf819823f3400"
+      }
     }
   ]
 }
