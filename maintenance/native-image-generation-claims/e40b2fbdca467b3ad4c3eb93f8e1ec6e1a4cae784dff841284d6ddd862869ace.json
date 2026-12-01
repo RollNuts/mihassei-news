@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "native_image_generation_claim",
+  "status": "reserved_generation_unconfirmed",
+  "repository": "RollNuts/mihassei-news",
+  "identity": "e40b2fbdca467b3ad4c3eb93f8e1ec6e1a4cae784dff841284d6ddd862869ace",
+  "slug": "miniature-serial-fans-follow-own-extras",
+  "article_sha256": "0fe280cc84aad1153d3d55661b8f0133c925294eb15959fc7ffe4c67f47b652b",
+  "logical_run_id": "news-photo-v1:0fe280cc84aad1153d3d55661b8f0133c925294eb15959fc7ffe4c67f47b652b",
+  "prompt_sha256": "df8a05101faf444359e4000b77116458b132b27dca4e615a1f75d956b49203c5",
+  "reserved_at": "2026-12-01T11:04:08.441Z",
+  "baseline": {
+    "commit_sha": "f76a60b3440c200086fb41e5bef5f90ab015933c",
+    "tree_sha": "689f0af14fdee01b108a856b70efa4986cd3fbcb",
+    "protected_hashes": {
+      "content/articles.json": "1c6b0581e9b9dbb60cdbda728efc5144a06b5f82037409c82aa8d920b37e6a8d",
+      "assets/generated/manifest.json": "7472ada7b5a5eab5b3df2e20ef040463574653e3631422afcfa54799519477ac",
+      "content/visual_reviews.json": "e78acac0100ab63dfa8708527f895ceaa1881667c39fde51b9ac02657c28990b"
+    }
+  },
+  "transport_preflight": {
+    "kind": "native_image_transport_preflight",
+    "status": "passed",
+    "branch": "native-image-preflight/transport",
+    "commit_sha": "3d5e620cab0c271e2135c5a79364fb547ac8321a",
+    "receipt_path": "maintenance/native-image-preflight/receipt.json",
+    "receipt_sha256": "01adeabdfab20fa6a9970423afe3249a30f7330693009d370e34e530c96748a7",
+    "observed_at": "2026-12-01T11:03:44.093Z",
+    "route": "PNG data URL in this code runtime to GitHub candidate storage",
+    "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+    "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+  }
+}
