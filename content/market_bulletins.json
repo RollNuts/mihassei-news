@@ -7359,5 +7359,136 @@
         "checked_on": "2026-12-01"
       }
     ]
+  },
+  {
+    "slug": "2026-12-01-open",
+    "day": "2026-12-01",
+    "slot": "open",
+    "coverage": "investor",
+    "published_at": "2026-12-01T09:44:09+09:00",
+    "title": "日経平均0.59%安、半導体株1.59%安　グロース250は上昇",
+    "summary": "1日9時31分の日経平均は59,715.88円。半導体株指数は1.59%安。JPXの9時17分更新ではTOPIXが0.08%安、グロース250は0.41%高でした。",
+    "lead": "12月1日の東京株式市場で、日経平均は9時31分に前営業日（11月30日）終値比354.87円（0.59%）安の59,715.88円となり、6万円を下回りました。日経半導体株指数は1.59%安。前日に上昇が目立った半導体株が朝方は反落しています。",
+    "sections": [
+      {
+        "heading": "半導体株が反落、機械や情報・通信は上昇",
+        "paragraphs": [
+          "日経半導体株指数は9時31分に17,434.22ポイント（281.12ポイント安）。前日は5.03%高で引けていました。JPXの9時17分更新では電気機器が0.42%安、輸送用機器は0.89%安、小売業は1.39%安でした。",
+          "同じJPX更新では情報・通信業は1.18%高、機械は0.65%高、保険業は0.86%高。半導体株が下落する中でも、上昇する業種があります。業種別の数字は日経平均と観測時刻が異なります。"
+        ]
+      },
+      {
+        "heading": "TOPIXは小幅安、新興株の一角は反発",
+        "paragraphs": [
+          "TOPIXは9時17分の更新で3,875.66ポイント（3.00ポイント安、0.08%安）。東証グロース市場250指数は676.22ポイント（0.41%高）となり、前日の1.02%安から反発しました。一方、JPXスタートアップ急成長100指数は0.62%安で、新興株関連の指数でも方向が分かれています。",
+          "東証REIT指数は1,625.15ポイント（0.07%安）でした。ここまでの数字はいずれも取引途中の値であり、1日の終値ではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec1-open",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "1日09時31分の取引途中値、11月30日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave",
+        "observed_at": "2026-12-01T09:31:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": -0.59,
+            "state": "実績"
+          },
+          {
+            "label": "日経半導体株",
+            "value": -1.59,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "info-retail-dec1-open",
+        "kind": "bars",
+        "title": "情報・通信業と小売業",
+        "note": "1日09時17分の取引途中値、11月30日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-01T09:17:00+09:00",
+        "values": [
+          {
+            "label": "情報・通信業",
+            "value": 1.18,
+            "state": "実績"
+          },
+          {
+            "label": "小売業",
+            "value": -1.39,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "topix-growth-dec1-open",
+        "kind": "bars",
+        "title": "TOPIXとグロース250",
+        "note": "1日09時17分の取引途中値、11月30日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-01T09:17:00+09:00",
+        "values": [
+          {
+            "label": "TOPIX",
+            "value": -0.08,
+            "state": "実績"
+          },
+          {
+            "label": "グロース250",
+            "value": 0.41,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：1日9時31分の指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：1日9時17分の現物指数更新値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：現物指数ファイル更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：2026年休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "NYSE：2026年休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "本紙11月30日引け後：日経平均・半導体株と新興株",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-11-30-close/",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      }
+    ]
   }
 ]
