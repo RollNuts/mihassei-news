@@ -1,5 +1,135 @@
 [
   {
+    "slug": "miniature-serial-fans-follow-own-extras",
+    "category": "エンタメ",
+    "flash": "来場者の人形が毎週違う場面に",
+    "art": "generic",
+    "fiction_company": "箱庭連映館",
+    "fiction_at": "2031-12-01T20:07:14+09:00",
+    "published_at": "2026-12-01T20:07:14+09:00",
+    "publication_slot": "2026-12-01T19:30:00+09:00",
+    "title": "ミニチュア展、来場者が映画の脇役に　自分の人形を追う客から別編が生まれる",
+    "summary": "2031年、箱庭連映館が映画の街を再現したミニチュア展で、来場者そっくりの人形を毎週違う場面に登場させる企画を始めた。主人公より自分の人形の暮らしが気になる客が増え、映画にはなかった商店街の物語が別編として上映された。",
+    "paragraphs": [
+      "映画の街を再現した箱庭連映館のミニチュア展で、来場者の女性がパン屋の前をのぞき込んでいた。先週は店先でパンを買っていた自分そっくりの小さな人形が、今週はエプロンを着て店の中に立っていた。女性は映画の主人公を探すのをやめ、どうして自分がパン屋で働いているのか、展示の短編映像を見に行った。",
+      "館では昨秋から、希望者の全身を立体的に撮影し、映画の街に暮らす住民の人形にしている。撮影した体形や顔を基に、服装と姿勢を変えた人形を共通の製作工程で繰り返し作れるようになった。映画の権利者と館の作家が毎週、新しい脇役の場面を考え、人形を作り直して配置する。展示にはその場面を撮影した短い映像も添える。",
+      "以前も自分の人形を記念品として買うことはできた。だがこの企画では、自分の知らないところで人形の生活が続くため、次の週も見に来る楽しみがある。参加費には最初の人形製作と一か月分の登場が含まれ、以後は希望者だけが更新する。目立つ役を買うことはできず、撮影したデータも本人が許可した展示と映像以外には使わない。館は製作費と毎週の撮影・配置の手間を負う。",
+      "ところが来場者の間では、主人公の冒険より、脇役になった自分がどこで何をしているかが話題になった。女性の人形が働くパン屋には、別の参加者の人形も客として通っていた。店のパンが売り切れた場面を見た二人が続きの話を望むと、館の作家はパン屋の一日を描く短編を試作した。",
+      "1日、館は映画の主人公が一度も登場しない商店街の短編を、展示の通常料金とは別の上映券で公開した。上映を見に来た参加者は自分の人形が何秒映ったかを確かめ、映像が終わると展示室へ向かった。パン屋の裏には、前週までなかった小さな焼き窯が置かれていた。女性は友人に映画の感想を尋ねられ、まず自分の勤務先が改装されたことを報告した。"
+    ],
+    "source": {
+      "kind": "企業の公式発表",
+      "publisher": "グリーエンターテインメント株式会社",
+      "published_at": "2026-12-01T13:00:00+09:00",
+      "url": "https://prtimes.jp/main/html/rd/p/000000207.000090815.html",
+      "topic": "2026年12月1日、映画公開記念のミニチュアミュージアムとのコラボ展示・ラリーなどを発表。施設紹介では3D撮影で自分に似たフィギュアを製作する既存プログラムも紹介している。2031年の箱庭連映館、毎週の住民人形の更新と商店街の別編上映は創作。"
+    },
+    "scene_prompt": "A Japanese adult female visitor leans over a miniature bakery diorama, looking closely at a tiny female shopkeeper figurine in an apron inside the model shop. Museum exhibit with detailed miniature brick storefront and ordinary indoor lighting, documentary news photograph, horizontal framing, no readable text or logos, fictional original miniature characters only.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "映画",
+      "ミニチュア",
+      "推し活"
+    ],
+    "satire_tags": [
+      "自分推し"
+    ],
+    "x_tags": [
+      "映画",
+      "ミニチュア"
+    ],
+    "x_tickers": [],
+    "reader_interest": "fandom_entertainment",
+    "editorial_lane": "social_life",
+    "editorial_form": "satire",
+    "editorial_tone": "comic_exaggeration",
+    "editorial_payoff": "action",
+    "editorial_signature": {
+      "present": "映画のコラボミニチュア展示と自分そっくりの立体人形を作る体験がすでにある",
+      "target": "来場者の人形が映画の街の脇役として継続登場する娯楽展示",
+      "action": "館が来場者の人形を毎週新しい場面に置き短編を撮影すると客が主人公より自分の人形の生活を追う",
+      "outcome": "来場者の要望から映画にない商店街だけの短編上映が実現し客が自分の人形の勤務先の変化を楽しむ"
+    },
+    "reader_clarity": {
+      "who": "来場者",
+      "action": "自分に似た脇役の人形が毎週違う場面に登場する展示へ通い続きの物語を望む",
+      "oddity": "映画の主人公より来場者自身の人形が人気になり脇役だけの別編上映が成立する"
+    },
+    "behavior_basis": {
+      "motive": "自分の人形が知らないところでどんな暮らしをするか見届けたい",
+      "ordinary_alternative": "自分の人形を記念品として持ち帰るか映画の主人公の展示を鑑賞する",
+      "why_not": "人形が毎週新しい場面に登場するため継続して通う楽しみが生まれる",
+      "evidence_quote": "自分の知らないところで人形の生活が続くため、次の週も見に来る楽しみがある。"
+    }
+  },
+  {
+    "slug": "school-lunch-harvest-menu-farmers-recipe",
+    "category": "社会",
+    "flash": "給食の献立を畑の収穫に合わせる",
+    "art": "generic",
+    "fiction_company": "穂舟市（架空）",
+    "fiction_at": "2031-12-01T08:10:03+09:00",
+    "published_at": "2026-12-01T08:10:03+09:00",
+    "publication_slot": "2026-12-01T07:30:00+09:00",
+    "title": "栄養教諭、給食の献立を畑に合わせる　市内18校で農家の冬料理が定番に",
+    "summary": "2031年、穂舟市の栄養教諭が、農家の収穫見込みを基に給食の副菜を決める仕組みを市内18校で導入した。農家が家庭で作ってきたカブの料理を給食用に改良し、冬の献立に加えたところ、家庭でも同じ料理を作る人が現れた。",
+    "paragraphs": [
+      "穂舟市の給食センターで、栄養教諭が白いカブを半分に切った。隣に立つ地元農家の女性は、葉も刻んで煮物に入れるよう勧めた。先月、収穫が予定より早まったカブを使うために考案した給食の試作で、農家が自宅で作ってきた味を、市内の小学校18校へ届けることになった。",
+      "市では今年度から、農家が収穫の見込み量と時期を共同の注文表に毎週入力している。給食センターはその表を見て、毎月の献立を決める際に、通常の副菜に加えて地元の野菜を使う日を設ける。使用する野菜は提供日の2週間前までに確定し、栄養量やアレルギー情報を確認した上で保護者へ知らせる。献立を当日の収穫で急に変えるわけではない。",
+      "以前は献立に合わせて、決められた量の野菜を農家に注文していた。天候で収穫が早まれば、給食には間に合わず別の販路を探す必要がある。市は5年間かけて農家の出荷時期と給食の使用量を記録し、地域内の複数の農家が同じ注文を分担できる契約を整えた。給食センターが副菜を決める前に収穫見込みを知ることで、農家も無理に出荷時期を合わせずに済む。",
+      "今回のカブは農家5軒で必要量を確保した。栄養教諭と調理員は、農家の煮物を大きな釜でも均一に火が通るように作り直し、塩分も給食の基準に合わせた。農家には食材代のほかに試作への協力費が支払われる。市は献立を調整する職員の時間と試作費を負担するが、収穫が足りない場合は従来どおり市場から仕入れ、あらかじめ用意した別の献立を使う。",
+      "11月の試験提供では、カブの煮物を食べた児童から作り方を知りたいという声が寄せられた。給食センターは農家の了承を得て、家庭で4人分を作る手順を献立表に添えた。市内の直売所では同じカブと葉を並べ、栄養教諭が作った家庭用のレシピを持ち帰れるようにした。給食で初めてその料理を知った保護者も、週末の食卓に出すようになった。",
+      "1日、市はこの煮物を冬の定番献立として採用した。直売所に来た母親がカブを選んでいると、隣の子どもが葉を指して言った。「そこも買って。学校では、そこがおいしかったんだよ」"
+    ],
+    "source": {
+      "kind": "官公庁の公式発表",
+      "publisher": "農林水産省",
+      "published_at": "2026-11-30T00:00:00+09:00",
+      "url": "https://www.maff.go.jp/j/press/nousin/kouryu/261130.html",
+      "topic": "2026年11月30日、農林水産省と文部科学省は学校給食の地場産物活用について全国16市町村の事例集を作成したと発表。関係者の連携体制や献立を紹介している。2031年の穂舟市、18校の共同注文、カブ料理と家庭への普及は創作。"
+    },
+    "scene_prompt": "Realistic Japanese newspaper documentary photograph, horizontal 16:9, winter school lunch center test kitchen, a Japanese adult female nutrition teacher in her thirties wearing a clean white work coat and hair covering, standing with an adult female local farmer in her fifties in a clean apron, looking at a freshly cut white turnip and its green leaves on a stainless preparation counter, warm but realistic morning light, hygienic food preparation area, no children, no legible text or logos.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "学校給食",
+      "農業",
+      "食文化"
+    ],
+    "satire_tags": [],
+    "x_tags": [
+      "学校給食",
+      "地産地消"
+    ],
+    "x_tickers": [],
+    "reader_interest": "general_society",
+    "editorial_lane": "social_life",
+    "editorial_form": "feature",
+    "editorial_tone": "plausible_future",
+    "editorial_payoff": "dialogue",
+    "editorial_signature": {
+      "present": "農水省と文科省が地場産物を活用する学校給食の事例を集め、生産者と学校の連携を推進している",
+      "target": "収穫見込みを共同で把握し地元の食文化を給食に取り入れる市の献立づくり",
+      "action": "栄養教諭が農家の収穫時期と量を基に副菜を選び、農家のカブ料理を給食用に試作して家庭用のレシピも配る",
+      "outcome": "市内18校の冬の定番献立となり、給食で料理を知った児童が直売所で親にカブの葉も買うよう頼む"
+    },
+    "reader_clarity": {
+      "who": "栄養教諭",
+      "action": "農家の収穫見込みを基に給食の副菜を決め、農家のカブ料理を給食に取り入れる",
+      "oddity": "給食の献立に農家が収穫を合わせるだけでなく、給食側が畑の収穫に合わせて献立を決め、家庭にも料理が広がる"
+    },
+    "behavior_basis": {
+      "motive": "収穫時期がずれた地元野菜も給食に使い地域の食文化を伝えたい",
+      "ordinary_alternative": "献立を先に固定し必要な野菜を市場や農家から仕入れる",
+      "why_not": "収穫見込みを事前に共有し複数農家で注文を分担すれば出荷時期を無理に合わせず献立に地元野菜を使える",
+      "evidence_quote": "給食センターが副菜を決める前に収穫見込みを知ることで、農家も無理に出荷時期を合わせずに済む。"
+    },
+    "plausibility_basis": {
+      "present_signal": "2026年に地場産物活用の事例集が公表され、生産者や栄養教諭などの連携が推進されている",
+      "continuation_force": "収穫時期の変動に対応しながら地場産物を継続して使うため、出荷見込みと献立の共有および複数農家の契約整備が進む",
+      "future_result": "共同注文表を使った献立づくりで農家の家庭料理が市内の学校給食に定着し、家庭にも広がる"
+    }
+  },
+  {
     "slug": "wetland-bird-call-low-power-recorders",
     "category": "技術",
     "flash": "渡り鳥の夜の通り道を発見",

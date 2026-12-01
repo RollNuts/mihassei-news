@@ -6871,8 +6871,7 @@
         "checked_on": "2026-11-30"
       }
     ]
-  }
-,
+  },
   {
     "slug": "2026-11-30-open",
     "day": "2026-11-30",
@@ -6991,8 +6990,7 @@
         "checked_on": "2026-11-30"
       }
     ]
-  }
-,
+  },
   {
     "slug": "2026-11-30-noon",
     "day": "2026-11-30",
@@ -7111,8 +7109,7 @@
         "checked_on": "2026-11-30"
       }
     ]
-  }
-,
+  },
   {
     "slug": "2026-11-30-close",
     "day": "2026-11-30",
@@ -7229,6 +7226,629 @@
         "url": "https://veripsa.com/serials/market-lab/briefings/2026-11-30-noon/",
         "published_on": "2026-11-30",
         "checked_on": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-01-am",
+    "day": "2026-12-01",
+    "slot": "am",
+    "coverage": "investor",
+    "published_at": "2026-12-01T08:31:34+09:00",
+    "title": "米ナスダック1.45%高、半導体株も上昇　11月は3.8%安",
+    "summary": "米国30日のナスダック総合は1.45%高、S&P500は0.65%高。半導体株指数は2.7%高の一方、S&P500の11業種中6業種は下落した。",
+    "lead": "米国11月30日の株式市場で、ナスダック総合は27日終値比1.45%高の24,479.21ポイントで取引を終えました。S&P500は0.65%高、ダウ平均は0.10%高。半導体株も上昇しましたが、S&P500では11業種のうち6業種が下落しています。",
+    "sections": [
+      {
+        "heading": "半導体株の上昇が目立つ",
+        "paragraphs": [
+          "ナスダック算出元の30日付指数値はナスダック総合が24,479.21ポイント、フィラデルフィア半導体株指数が9,438.71ポイントでした。ロイターの終値報道では半導体株指数は2.7%高、S&P500は7,344.73ポイント、ダウ平均は50,823.73ポイントでした。ナスダック総合の1.45%高は、FRED掲載の27日終値24,129.50ポイントとの比較でも確認できます。",
+          "ロイターによるとS&P500の生活必需品は1.58%安、不動産は0.97%安でした。S&P500の構成銘柄でも値下がり銘柄が値上がり銘柄を上回りました。主要指数の上昇は全業種に共通する動きではありません。"
+        ]
+      },
+      {
+        "heading": "月間では主要指数が下落",
+        "paragraphs": [
+          "30日は11月最後の取引日でした。ロイター集計によると、11月のナスダック総合は3.8%安、S&P500は3.1%安でした。最終日の上昇後も、10月末と比べた指数の水準は低いままです。",
+          "12月1日は日米とも通常取引日です。ここまでの数値は米国11月30日現地16時（日本時間12月1日6時）の取引終了時点のもので、12月1日の東京市場の値ではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "us-index-dec1-am",
+        "kind": "bars",
+        "title": "米国主要指数の騰落率",
+        "note": "米国11月30日終値、27日終値比。ロイター終値報道。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
+        "observed_at": "2026-12-01T06:00:00+09:00",
+        "values": [
+          {
+            "label": "ナスダック総合",
+            "value": 1.45,
+            "state": "実績"
+          },
+          {
+            "label": "S&P500",
+            "value": 0.65,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "us-chip-staples-dec1-am",
+        "kind": "bars",
+        "title": "半導体株と生活必需品",
+        "note": "米国11月30日終値、27日終値比。ロイター終値報道。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
+        "observed_at": "2026-12-01T06:00:00+09:00",
+        "values": [
+          {
+            "label": "半導体株指数",
+            "value": 2.7,
+            "state": "実績"
+          },
+          {
+            "label": "生活必需品",
+            "value": -1.58,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "us-month-dec1-am",
+        "kind": "bars",
+        "title": "11月の主要指数騰落率",
+        "note": "米国11月30日終値、10月末終値比。ロイター集計。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
+        "observed_at": "2026-12-01T06:00:00+09:00",
+        "values": [
+          {
+            "label": "ナスダック総合",
+            "value": -3.8,
+            "state": "実績"
+          },
+          {
+            "label": "S&P500",
+            "value": -3.1,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "Nasdaq：11月30日付ナスダック総合指数",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/COMP",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "Nasdaq：11月30日付フィラデルフィア半導体株指数",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/SOX",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "FRED：ナスダック算出元提供の11月27日終値",
+        "url": "https://fred.stlouisfed.org/data/NASDAQCOM",
+        "published_on": "2026-11-27",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "ロイター：11月30日米国株終値・業種・月間騰落率",
+        "url": "https://www.reuters.com/legal/government/wall-st-futures-rise-ai-trade-steadies-after-volatile-run-2026-11-30/",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "NYSE：2026年休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：2026年休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-01-open",
+    "day": "2026-12-01",
+    "slot": "open",
+    "coverage": "investor",
+    "published_at": "2026-12-01T09:44:09+09:00",
+    "title": "日経平均0.59%安、半導体株1.59%安　グロース250は上昇",
+    "summary": "1日9時31分の日経平均は59,715.88円。半導体株指数は1.59%安。JPXの9時17分更新ではTOPIXが0.08%安、グロース250は0.41%高でした。",
+    "lead": "12月1日の東京株式市場で、日経平均は9時31分に前営業日（11月30日）終値比354.87円（0.59%）安の59,715.88円となり、6万円を下回りました。日経半導体株指数は1.59%安。前日に上昇が目立った半導体株が朝方は反落しています。",
+    "sections": [
+      {
+        "heading": "半導体株が反落、機械や情報・通信は上昇",
+        "paragraphs": [
+          "日経半導体株指数は9時31分に17,434.22ポイント（281.12ポイント安）。前日は5.03%高で引けていました。JPXの9時17分更新では電気機器が0.42%安、輸送用機器は0.89%安、小売業は1.39%安でした。",
+          "同じJPX更新では情報・通信業は1.18%高、機械は0.65%高、保険業は0.86%高。半導体株が下落する中でも、上昇する業種があります。業種別の数字は日経平均と観測時刻が異なります。"
+        ]
+      },
+      {
+        "heading": "TOPIXは小幅安、新興株の一角は反発",
+        "paragraphs": [
+          "TOPIXは9時17分の更新で3,875.66ポイント（3.00ポイント安、0.08%安）。東証グロース市場250指数は676.22ポイント（0.41%高）となり、前日の1.02%安から反発しました。一方、JPXスタートアップ急成長100指数は0.62%安で、新興株関連の指数でも方向が分かれています。",
+          "東証REIT指数は1,625.15ポイント（0.07%安）でした。ここまでの数字はいずれも取引途中の値であり、1日の終値ではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec1-open",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "1日09時31分の取引途中値、11月30日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave",
+        "observed_at": "2026-12-01T09:31:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": -0.59,
+            "state": "実績"
+          },
+          {
+            "label": "日経半導体株",
+            "value": -1.59,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "info-retail-dec1-open",
+        "kind": "bars",
+        "title": "情報・通信業と小売業",
+        "note": "1日09時17分の取引途中値、11月30日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-01T09:17:00+09:00",
+        "values": [
+          {
+            "label": "情報・通信業",
+            "value": 1.18,
+            "state": "実績"
+          },
+          {
+            "label": "小売業",
+            "value": -1.39,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "topix-growth-dec1-open",
+        "kind": "bars",
+        "title": "TOPIXとグロース250",
+        "note": "1日09時17分の取引途中値、11月30日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-01T09:17:00+09:00",
+        "values": [
+          {
+            "label": "TOPIX",
+            "value": -0.08,
+            "state": "実績"
+          },
+          {
+            "label": "グロース250",
+            "value": 0.41,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：1日9時31分の指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：1日9時17分の現物指数更新値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：現物指数ファイル更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：2026年休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "NYSE：2026年休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "本紙11月30日引け後：日経平均・半導体株と新興株",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-11-30-close/",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      }
+    ]
+  }
+,
+  {
+    "slug": "2026-12-01-noon",
+    "day": "2026-12-01",
+    "slot": "noon",
+    "coverage": "investor",
+    "published_at": "2026-12-01T12:47:13+09:00",
+    "title": "日経平均0.60%高に反転、グロース250は1.68%高　非鉄金属も上昇",
+    "summary": "1日12時33分の日経平均は60,430.12円、日経半導体株指数は1.21%高。JPXの12時18分更新でグロース250は1.68%高。一方、決算翌日のトリケミカル研究所は前引けで5.34%安でした。",
+    "lead": "12月1日の東京株式市場で、日経平均は後場の12時33分に前営業日（11月30日）終値比359.37円（0.60%）高の60,430.12円となりました。朝の9時31分には0.59%安だった日経平均が上昇に転じ、日経半導体株指数も同時刻の1.59%安から後場には1.21%高へ反転しました。",
+    "sections": [
+      {
+        "heading": "素材・機械株にも上昇が広がる",
+        "paragraphs": [
+          "日経半導体株指数は12時33分に17,929.74ポイント（214.40ポイント高）。JPXの12時18分更新では非鉄金属が2.44%高、機械が1.47%高、電気機器が0.42%高でした。半導体関連の指数だけでなく、素材や機械の業種指数も前営業日終値を上回っています。",
+          "一方、その他製品は2.64%安。電気・ガス業は1.83%高で、製造業の中でも、また非製造業との間でも値動きには差がありました。指数の騰落だけで個々の企業の受注や利益の変化までは分かりません。"
+        ]
+      },
+      {
+        "heading": "グロース250は上げ幅拡大、REITも上昇",
+        "paragraphs": [
+          "JPXの12時18分更新ではTOPIXが3,902.89ポイント（0.62%高）、東証グロース市場250指数が684.80ポイント（1.68%高）。同日の9時17分更新ではそれぞれ0.08%安、0.41%高でした。朝に比べて新興株の指数も上げ幅を広げています。",
+          "ただしJPXスタートアップ急成長100指数は0.44%安で、新興株関連の指数すべてが上昇しているわけではありません。東証REIT指数は1,637.50ポイント（0.69%高）でした。JPXの数字は昼休み中の更新値であり、後場12時33分の日経指数とは時点が異なります。いずれも1日の終値ではありません。"
+        ]
+      },
+      {
+        "heading": "トリケミカル研究所、増収増益でも前引けは5.34%安",
+        "paragraphs": [
+          "半導体製造用の化学材料を手掛けるトリケミカル研究所（4369）は1日11時30分に2,696円。11月30日の終値2,848円から152円（5.34%）下落しました。前日15時30分に第3四半期決算を発表しており、半導体株指数がその後上昇に転じる中でも、同社株は前場に下落しています。",
+          "11月30日公表の決算短信によると、2026年2～10月の連結売上高は222億6,800万円（前年同期比23.6%増）、営業利益は54億9,200万円（同20.4%増）。同社はデータセンター投資や先端半導体への投資に伴い材料需要が増えたと説明する一方、2027年1月期通期の営業利益74億5,000万円という会社予想は8月31日公表値から据え置きました。増収増益と株価の下落が同時に見られますが、下落理由を決算だけに特定することはできません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec1-noon",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "1日12:33時点の途中値、11月30日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave",
+        "observed_at": "2026-12-01T12:33:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": 0.6,
+            "state": "実績"
+          },
+          {
+            "label": "日経半導体株",
+            "value": 1.21,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "nonferrous-other-dec1-noon",
+        "kind": "bars",
+        "title": "非鉄金属とその他製品",
+        "note": "1日12:18更新の途中値、11月30日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-01T12:18:00+09:00",
+        "values": [
+          {
+            "label": "非鉄金属",
+            "value": 2.44,
+            "state": "実績"
+          },
+          {
+            "label": "その他製品",
+            "value": -2.64,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "growth-startup-dec1-noon",
+        "kind": "bars",
+        "title": "新興株関連の指数で明暗",
+        "note": "1日12:18更新の途中値、11月30日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-01T12:18:00+09:00",
+        "values": [
+          {
+            "label": "グロース250",
+            "value": 1.68,
+            "state": "実績"
+          },
+          {
+            "label": "急成長100",
+            "value": -0.44,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [
+      {
+        "exchange": "東証",
+        "code": "4369",
+        "name": "トリケミカル研究所",
+        "currency": "JPY",
+        "market_date": "2026-12-01",
+        "previous_market_date": "2026-11-30",
+        "price_kind": "intraday",
+        "previous_close": 2848,
+        "close": 2696,
+        "direction": "下落",
+        "source_url": "https://finance.yahoo.co.jp/quote/4369.T",
+        "observed_at": "2026-12-01T11:30:00+09:00",
+        "corporate_action_checked": true,
+        "adjustment_note": "会社IRニュースの2026年開示一覧に分割・併合なし。11月30日短信の発行済株式数32,498,640株は前期末と同じで、12月1日株価情報も同数。表示前日終値と前日比が一致し、調整不要と判断。",
+        "context": "11月30日15時30分発表の2027年1月期第3四半期決算は増収増益。通期会社予想は据え置き。化学材料需要の増加を会社が説明する一方、決算翌日の前引けでは株価が下落した。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：1日12時33分の指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：1日12時18分の現物指数更新値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：現物指数ファイル更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：2026年休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "NYSE：2026年休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "本紙1日寄り後：日経平均と半導体株の反落",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-01-open/",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "トリケミカル研究所：2027年1月期第3四半期決算短信（11月30日）",
+        "url": "https://www.release.tdnet.info/inbs/140120261126586801.pdf",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "Yahoo!ファイナンス：4369の12月1日11時30分の東証株価と11月30日終値",
+        "url": "https://finance.yahoo.co.jp/quote/4369.T",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "トリケミカル研究所：IRニュース、2026年開示一覧",
+        "url": "https://www.trichemical.com/ir/",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-01-close",
+    "day": "2026-12-01",
+    "slot": "close",
+    "coverage": "investor",
+    "published_at": "2026-12-01T15:49:46+09:00",
+    "title": "日経平均0.47%高で終了、半導体株は再びマイナス　電気・ガス業2.58%高",
+    "summary": "1日の日経平均は60,355.85円で取引終了。日経半導体株指数は0.05%安に転じた一方、TOPIXは0.68%高。東証33業種のうち29業種が上昇し、電気・ガスや保険にも買いが広がった。 トレジャー・ファクトリーは鉄道模型専門店の買収発表翌日に0.60%高。",
+    "lead": "12月1日の東京株式市場で、日経平均は前営業日（11月30日）終値比285.10円（0.47%）高の60,355.85円で取引を終えました。12時33分の0.60%高から上げ幅を縮め、同時点で1.21%高だった日経半導体株指数は大引けで0.05%安となりました。",
+    "sections": [
+      {
+        "heading": "半導体株は上げ幅を失う",
+        "paragraphs": [
+          "日経半導体株指数は17,706.94ポイント（8.40ポイント安）で終了。電気機器の業種指数も0.24%安となり、昼の上昇を維持できませんでした。一方で非鉄金属は1.66%高、機械は1.10%高で、製造業の中でも方向が分かれました。"
+        ]
+      },
+      {
+        "heading": "電気・ガス、保険、銀行が上昇",
+        "paragraphs": [
+          "JPXの15時30分更新ではTOPIXが3,905.01ポイント（26.35ポイント、0.68%高）。33業種のうち29業種が上昇し、電気・ガス業は2.58%高、鉱業は2.02%高、保険業は1.91%高、銀行業は1.53%高でした。",
+          "下落したのはその他製品（1.74%安）、小売業（0.42%安）、電気機器（0.24%安）、空運業（0.05%安）の4業種。半導体株が伸び悩んでも、それ以外の多くの業種が上昇した一日でした。"
+        ]
+      },
+      {
+        "heading": "新興株は昼より上げ幅を縮める",
+        "paragraphs": [
+          "東証グロース市場250指数は677.22ポイント（0.56%高）で終了し、12時18分更新の1.68%高から上げ幅を縮小しました。JPXスタートアップ急成長100指数は0.90%安、東証REIT指数は0.52%高で、新興企業を対象とする指数でも一様な動きではありませんでした。"
+        ]
+      },
+      {
+        "heading": "トレジャー・ファクトリー、鉄道模型専門店を買収へ",
+        "paragraphs": [
+          "小売業の指数が0.42%安となる中、トレジャー・ファクトリー（3093）は1日の終値が1,831円と前営業日比11円（0.60%）高でした。11月30日15時30分に、鉄道模型専門店ポポンデッタの全株式を取得する契約を公表しています。",
+          "11月30日付の同社開示によれば、ポポンデッタは全国47店を展開。株式取得額は15億2,900万円、関連費用を含む総額は概算17億円です。リユースの買取網を鉄道模型や周辺のホビー分野へ広げる狙いがあり、株式譲渡は条件の充足を前提に12月14日を予定しています。",
+          "トレジャー・ファクトリーは同開示で、2027年2月期は貸借対照表のみを連結し、損益の連結は2028年2月期からになる見込みと説明しました。今期業績予想の修正は不要とする会社見解であり、買収発表翌日の株価上昇だけで将来の利益や買収効果が確定したわけではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec1-close",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "12月1日大引けの値。11月30日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave",
+        "observed_at": "2026-12-01T15:30:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": 0.47,
+            "state": "実績"
+          },
+          {
+            "label": "日経半導体株",
+            "value": -0.05,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "utility-other-dec1-close",
+        "kind": "bars",
+        "title": "電気・ガス業とその他製品",
+        "note": "12月1日大引けの値。11月30日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-01T15:30:00+09:00",
+        "values": [
+          {
+            "label": "電気・ガス業",
+            "value": 2.58,
+            "state": "実績"
+          },
+          {
+            "label": "その他製品",
+            "value": -1.74,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "growth-startup-dec1-close",
+        "kind": "bars",
+        "title": "新興株関連の指数",
+        "note": "12月1日大引けの値。11月30日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-01T15:30:00+09:00",
+        "values": [
+          {
+            "label": "グロース250",
+            "value": 0.56,
+            "state": "実績"
+          },
+          {
+            "label": "急成長100",
+            "value": -0.9,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [
+      {
+        "exchange": "東証",
+        "code": "3093",
+        "name": "トレジャー・ファクトリー",
+        "currency": "JPY",
+        "market_date": "2026-12-01",
+        "previous_market_date": "2026-11-30",
+        "price_kind": "close",
+        "previous_close": 1820,
+        "close": 1831,
+        "direction": "上昇",
+        "source_url": "https://finance.yahoo.co.jp/quote/3093.T",
+        "observed_at": "2026-12-01T15:30:00+09:00",
+        "corporate_action_checked": true,
+        "adjustment_note": "11月30日通常終値・調整後終値はともに1,820円。12月1日表示の前日終値と騰落額も一致。公開分割・併合履歴に当該2日間の実施なし。12月1日の調整後終値は時系列未更新のため未確認。",
+        "context": "11月30日付開示でポポンデッタ全株取得を発表。関連費用込み概算17億円。鉄道模型・ホビー分野を拡大する計画で、損益の連結は2028年2月期からの見込み。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：12月1日大引け・15時30分指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：12月1日15時30分現物指数更新値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：現物指数ファイル更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "JPX：2026年休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "NYSE：2026年休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "本紙12月1日後場：日経平均0.60%高に反転",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-01-noon/",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "トレジャー・ファクトリー：ポポンデッタの株式取得（11月30日）",
+        "url": "https://www.release.tdnet.info/inbs/140120261130588559.pdf",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "Yahoo!ファイナンス：3093の12月1日15:30株価と前日終値",
+        "url": "https://finance.yahoo.co.jp/quote/3093.T",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "Yahoo!ファイナンス：3093の11月30日通常・調整後終値",
+        "url": "https://finance.yahoo.co.jp/quote/3093.T/history",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-01"
+      },
+      {
+        "title": "invest-jp.net：3093の株式分割・併合履歴（12月1日確認）",
+        "url": "https://www.invest-jp.net/stock/detail/3093",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-01"
       }
     ]
   }

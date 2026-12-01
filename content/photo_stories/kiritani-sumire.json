@@ -180,6 +180,21 @@
         "cut_id": "10",
         "image_sha256": "b70936a9d0656955b54e0382b24e4c762be7275529131522480ed133d6be0911"
       }
+    },
+    {
+      "id": "kiritani-sumire-post-20261201140609417000",
+      "model_id": "kiritani-sumire",
+      "published_at": "2026-12-01T14:06:09.417+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "昼食の帰り、金色の糸が織り込まれたリボンを見つけた。冬の贈り物に使うつもりが、先に自分の手帳に結んでしまった。",
+      "source": {
+        "issue_slug": "november-favorite-colors-sumire-007",
+        "cut_id": "05",
+        "image_sha256": "6787dd2b612e0c8a6e531a5c7e02af31e2c9bfacda297cb4f239abea20765051"
+      }
     }
   ]
 }
