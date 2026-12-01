@@ -180,6 +180,21 @@
         "cut_id": "09",
         "image_sha256": "f49c5219b06bb08d774b26fc09b42d18f851c4cfa5d8448d9e0b58c9bccd9e52"
       }
+    },
+    {
+      "id": "shiramine-yuki-post-20261201182122042000",
+      "model_id": "shiramine-yuki",
+      "published_at": "2026-12-01T18:21:22.042+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "旅先の売店で、柚子の香りがする石けんを選びました。包みを開けるのは明日の朝にして、枕元にそっと置いています。",
+      "source": {
+        "issue_slug": "november-a-longer-breath-yuki-005",
+        "cut_id": "10",
+        "image_sha256": "32efeea7b7d966795332014a55709d69fce54d04b2a280bed7cee74338c7ec98"
+      }
     }
   ]
 }
