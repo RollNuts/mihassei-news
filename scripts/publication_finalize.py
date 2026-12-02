@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import date, datetime, timezone
+import http.client
 import json
 import os
 from pathlib import Path
@@ -16,6 +17,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 
 try:
@@ -139,10 +142,7 @@ class GitHub(ReadGitHub):
             data=json.dumps({"query": query, "variables": {"number": pr["number"]}}).encode(),
             headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Content-Type": "application/json",
                      "User-Agent": "Veripsa-exact-head-finalizer"})
-        with self.opener.open(request, timeout=20) as response:
-            raw = response.read(512 * 1024 + 1)
-        require(len(raw) <= 512 * 1024, "PR attribution response exceeded bound")
-        result = json.loads(raw)
+        result = self.read_json(request, 512 * 1024)
         require(not result.get("errors"), "GitHub could not establish the PR-body editor")
         snapshot = result["data"]["repository"]["pullRequest"]
         actor = snapshot["editor"] if snapshot["lastEditedAt"] is not None else snapshot["author"]
@@ -159,10 +159,7 @@ class GitHub(ReadGitHub):
         if os.environ.get("GH_TOKEN"):
             headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
         request = urllib.request.Request("https://api.github.com/repos/" + REPO, headers=headers)
-        with self.opener.open(request, timeout=20) as response:
-            raw = response.read(64 * 1024 + 1)
-        require(len(raw) <= 64 * 1024, "Repository response exceeded bound")
-        return json.loads(raw)
+        return self.read_json(request, 64 * 1024)
 
     def request(self, method, path, body):
         require(method in {"PUT", "POST"} and
@@ -177,8 +174,13 @@ class GitHub(ReadGitHub):
                 "Authorization": "Bearer " + token, "User-Agent": "Veripsa-exact-head-finalizer",
                 "X-GitHub-Api-Version": "2022-11-28"})
         # The inherited opener refuses redirects, including credential-bearing ones.
-        with self.opener.open(request, timeout=20) as response:
-            raw = response.read(64 * 1024 + 1)
+        try:
+            with self.opener.open(request, timeout=20) as response:
+                raw = response.read(64 * 1024 + 1)
+        except urllib.error.HTTPError as exc:
+            exc.github_method = method
+            exc.close()
+            raise
         require(len(raw) <= 64 * 1024, "Mutation response exceeded bound")
         return json.loads(raw) if raw else None
 
@@ -472,6 +474,55 @@ def same_approved_open_pr(pr, expected_head, attestation):
             and pr["base"]["repo"]["full_name"] == REPO and pr["base"]["ref"] == "main")
 
 
+def merge_approved_head(api, pr, head, base):
+    path = f'/pulls/{pr["number"]}'
+    try:
+        result = api.request("PUT", path + "/merge", {"sha": head, "merge_method": "merge"})
+    except urllib.error.HTTPError as exc:
+        exc.close()
+        if exc.code != 408 and not 500 <= exc.code < 600:
+            raise
+        cause = f"HTTP {exc.code}"
+    except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead,
+            json.JSONDecodeError, UnicodeDecodeError) as exc:
+        cause = type(exc).__name__
+    else:
+        if isinstance(result, dict) and result.get("merged") is False:
+            raise ValueError("GitHub declined the merge")
+        if (isinstance(result, dict) and result.get("merged") is True
+                and isinstance(result.get("sha"), str) and re.fullmatch(r"[0-9a-f]{40}", result["sha"])):
+            return result["sha"]
+        cause = "incomplete merge response"
+
+    # GitHub may already have applied the PUT. Only reads may follow until the
+    # same PR and the immutable merge parents confirm the validated operation.
+    snapshot = pr
+    stage = "read the PR"
+    try:
+        observed = api.get(path)
+        require(observed["number"] == pr["number"] and observed["head"]["repo"]["full_name"] == REPO
+                and observed["base"]["repo"]["full_name"] == REPO, "Unexpected PR")
+        sha(observed["head"]["sha"])
+        snapshot = observed
+        stage = "confirm the approved PR is merged to main"
+        require(observed.get("merged") is True and observed.get("state") == "closed"
+                and observed["head"]["sha"] == head and observed["base"]["ref"] == "main"
+                and observed.get("body") == pr["body"], "Changed or unmerged PR")
+        revision = sha(observed.get("merge_commit_sha"))
+        stage = "confirm the merge commit and both parents"
+        commit = api.get("/git/commits/" + revision)
+        require(commit["sha"] == revision and [parent["sha"] for parent in commit["parents"]] == [base, head],
+                "Unexpected merge commit")
+        return revision
+    except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError) as exc:
+        detail = f"HTTP {exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
+        raise PublicationBlocked(snapshot, head, "merge_readback",
+            f"Merge response: {cause}. Could not {stage} ({detail}).",
+            next_operation="Read this PR, its approved head and merge commit in GitHub. If merged, verify "
+                           "that revision in production. If still open, recheck the current head, approval, "
+                           "main and CI before continuing the same PR.") from None
+
+
 def await_mergeability(api, number, pr, expected_head, attestation):
     # GitHub briefly reports null/unknown while recalculating after a main push.
     # Only reread this same approved open PR; errors and changed gates still stop.
@@ -493,6 +544,50 @@ def latest_validation_id(api, head):
                   and r.get("event") == "pull_request" and r.get("path") == WORKFLOW]
     require(all(type(r.get("id")) is int and r["id"] > 0 for r in candidates), "Invalid CI run inventory")
     return max((r["id"] for r in candidates), default=None)
+
+
+def editorial_finalizer_is_only_blocker(api, number, head, test_job):
+    """Explain an unstable head from GitHub's check runs and legacy statuses."""
+    checks = api.get(f"/commits/{head}/check-runs?filter=latest&per_page=100")
+    runs = checks.get("check_runs")
+    if not isinstance(runs, list) or checks.get("total_count") != len(runs) or not 0 < len(runs) <= 100:
+        return False
+    test_id = test_job.get("id")
+    if type(test_id) is not int or not any(check.get("id") == test_id
+               and check.get("name") == "test" and check.get("status") == "completed"
+               and check.get("conclusion") == "success" for check in runs):
+        return False
+    found_finalizer = False
+    for check in runs:
+        if check.get("head_sha") != head:
+            return False
+        if check.get("status") == "completed" and check.get("conclusion") in {"success", "skipped", "neutral"}:
+            continue
+        # A job name alone does not establish which workflow produced it.
+        if check.get("name") != "finalize" or (check.get("app") or {}).get("slug") != "github-actions":
+            return False
+        job = re.fullmatch(rf"https://github\.com/{REPO}/actions/runs/([1-9][0-9]*)/job/([1-9][0-9]*)",
+                           check.get("details_url") or "")
+        suite_id = (check.get("check_suite") or {}).get("id")
+        if not job or int(job[2]) != check.get("id") or type(suite_id) is not int:
+            return False
+        run = api.get(f"/actions/runs/{job[1]}")
+        if not (run.get("id") == int(job[1]) and run.get("check_suite_id") == suite_id
+                and run.get("path") == ".github/workflows/verify-public-photos.yml"
+                and run.get("event") == "pull_request_target" and run.get("head_sha") == head
+                and (run.get("repository") or {}).get("full_name") == REPO
+                and (run.get("head_repository") or {}).get("full_name") == REPO
+                and any(p.get("number") == number and (p.get("head") or {}).get("sha") == head
+                        and (p.get("base") or {}).get("ref") == "main" for p in run.get("pull_requests", []))):
+            return False
+        found_finalizer = True
+    if not found_finalizer:
+        return False
+    combined = api.get(f"/commits/{head}/status?per_page=100")
+    statuses = combined.get("statuses")
+    return (combined.get("sha") == head and isinstance(statuses, list)
+            and combined.get("total_count") == len(statuses) <= 100
+            and all(status.get("state") == "success" for status in statuses))
 
 
 def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, validate=None, root=ROOT):
@@ -521,7 +616,6 @@ def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, vali
         if editorial:
             return {"status": "already_merged", "pr": number, "merge_sha": sha(pr["merge_commit_sha"])}
         return dispatch(api, pr["merge_commit_sha"], source=pr)
-    merge_states = {"clean"} if editorial else {"clean", "unstable"}
     pr = await_mergeability(api, number, pr, expected_head, attestation)
     # An optional failed finalizer can itself leave a conflict-free PR unstable.
     # Exact primary CI and the fresh source/merge guards still precede every PUT.
@@ -537,10 +631,6 @@ def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, vali
     run = api.get(f"/actions/runs/{run_id}")
     if run.get("status") in {"queued", "in_progress", "waiting", "pending", "requested"}:
         return {"status": "ci_pending", "pr": number, "head": expected_head}
-    # GitHub can report unstable simply because the approved head's CI is running.
-    # A body edit must not leave a failed finalizer check for that future CI run.
-    if pr.get("mergeable_state") not in merge_states:
-        raise PublicationBlocked(pr, expected_head, "preflight", "PR is not safely mergeable")
     require(run.get("path") == WORKFLOW and run.get("event") == "pull_request"
             and run.get("id") == run_id and type(run.get("run_attempt")) is int
             and run["run_attempt"] > 0
@@ -560,6 +650,15 @@ def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, vali
             and tests[0].get("head_sha") == expected_head
             and type(tests[0].get("run_attempt")) is int
             and tests[0]["run_attempt"] == run["run_attempt"], "Validation job is unverified for the exact CI attempt")
+
+    def allowed_merge_state(snapshot):
+        state = snapshot.get("mergeable_state")
+        if state == "unstable" and editorial:
+            return editorial_finalizer_is_only_blocker(api, number, expected_head, tests[0])
+        return state in {"clean", "unstable"}
+
+    if not allowed_merge_state(pr):
+        raise PublicationBlocked(pr, expected_head, "preflight", "PR is not safely mergeable")
     files = api.pages(f"/pulls/{number}/files")
     if editorial:
         paths = EDITORIAL_DOCS | BROADCAST_DATA if broadcast_slug else EDITORIAL_DOCS
@@ -583,7 +682,7 @@ def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, vali
         require(owner(api, number, expected_head).get("status") == "clear", "Another PR owns this publication")
         fresh = await_mergeability(api, number, api.get(f"/pulls/{number}"), expected_head, attestation)
         if not (same_approved_open_pr(fresh, expected_head, attestation)
-                and fresh.get("mergeable") is True and fresh.get("mergeable_state") in merge_states):
+                and fresh.get("mergeable") is True and allowed_merge_state(fresh)):
             raise PublicationBlocked(fresh, expected_head, "premerge", "PR or main changed during finalization")
         if api.get("/git/ref/heads/main")["object"]["sha"] == current:
             break
@@ -600,12 +699,10 @@ def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, vali
         require(api.get("/git/ref/heads/main")["object"]["sha"] == current, "Main advanced before editorial merge")
     if images:
         live_image_guard(api)
-    result = api.request("PUT", f"/pulls/{number}/merge", {"sha": expected_head, "merge_method": "merge"})
-    require(isinstance(result, dict) and result.get("merged") is True, "Merge was not confirmed")
+    revision = merge_approved_head(api, fresh, expected_head, current)
     # workflow_run uses trusted-main metadata, not the reviewed PR head. Bind
     # the completed operation to exactly the PR and CI attempt checked above.
     if broadcast_slug:
-        revision = sha(result["sha"])
         check_editorial_parents(root, revision, current, expected_head)
         require(git(root, "rev-parse", revision + "^{tree}") == git(root, "rev-parse", expected_head + "^{tree}"),
                 "Merged broadcast tree differs from the approved head")
@@ -614,11 +711,35 @@ def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, vali
         api.request("POST", MOTION, {"ref": "main"})
         verification["motion_dispatch"] = "requested"
     elif editorial:
-        verification = verify_editorial_revision(root, result["sha"], current, expected_head)
+        verification = verify_editorial_revision(root, revision, current, expected_head)
     else:
-        verification = dispatch(api, result["sha"], previous_main=current, source=fresh)
+        verification = dispatch(api, revision, previous_main=current, source=fresh)
     return {**verification, "pr": number, "head": expected_head,
             "ci_run_id": run_id, "ci_run_attempt": run["run_attempt"]}
+
+
+def http_error_report(exc):
+    report = {"status": "unverified", "error": f"HTTP {exc.code}"}
+    try:
+        url = urllib.parse.urlsplit(exc.geturl())
+    except (TypeError, ValueError):
+        return report
+    if url.scheme != "https" or url.netloc != "api.github.com":
+        return report
+    prefix = "/repos/" + REPO
+    if url.path == "/graphql":
+        path = url.path
+    elif url.path == prefix or url.path.startswith(prefix + "/"):
+        path = url.path[len(prefix):] or "/"
+    else:
+        return report
+    if (re.fullmatch(r"/[A-Za-z0-9._/-]{0,255}", path) and "//" not in path
+            and not {".", ".."}.intersection(path.split("/"))):
+        report["api_path"] = path
+        method = getattr(exc, "github_method", None)
+        if method in {"GET", "PUT", "POST"}:
+            report["api_method"] = method
+    return report
 
 
 def main(argv=None):
@@ -669,6 +790,9 @@ def main(argv=None):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
                 summary.write("### Publication blocked\n\n```json\n"
                               + json.dumps(exc.result, indent=2) + "\n```\n")
+        return 1
+    except urllib.error.HTTPError as exc:
+        print(json.dumps(http_error_report(exc)))
         return 1
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         print(json.dumps({"status": "unverified", "error": str(exc)[:400]}))

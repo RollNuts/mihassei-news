@@ -44,7 +44,7 @@ class API:
                     "conclusion": "success", "head_sha": H, "head_repository": {"full_name": f.REPO},
                     "pull_requests": [{"number": 819, "head": {"sha": H}, "base": {"sha": B, "ref": "main"}}]}
         self.files = [{"filename": "content/articles.json", "status": "modified"}]
-        self.jobs = [{"name": "test", "status": "completed", "conclusion": "success",
+        self.jobs = [{"id": 456, "name": "test", "status": "completed", "conclusion": "success",
                       "run_id": 123, "run_attempt": 1, "head_sha": H}]
         self.permission = "write"
         self.main = B
@@ -55,6 +55,8 @@ class API:
         self.fail = None
         self.run_inventory = None
         self.extra_runs = {}
+        self.head_checks = {"total_count": 0, "check_runs": []}
+        self.head_status = {"sha": H, "total_count": 0, "statuses": []}
         self.workflow_state = "active"
         self.transitions = {}
 
@@ -77,6 +79,10 @@ class API:
             return {"path": ".github/workflows/free-cpu-scenes.yml", "state": self.workflow_state}
         if path == "/actions/runs/123":
             return copy.deepcopy(self.run)
+        if path == f"/commits/{H}/check-runs?filter=latest&per_page=100":
+            return copy.deepcopy(self.head_checks)
+        if path == f"/commits/{H}/status?per_page=100":
+            return copy.deepcopy(self.head_status)
         if path.startswith("/actions/workflows/check.yml/runs?"):
             return {"workflow_runs": copy.deepcopy(self.run_inventory if self.run_inventory is not None
                                                    else [{**self.run, "id": 123}])}
@@ -216,6 +222,56 @@ class FinalizationTests(unittest.TestCase):
         with patch.object(f, "verify_editorial_revision", return_value={"status": "verified"}):
             self.assertEqual(self.go(api)["status"], "verified")
         self.assertEqual(api.writes, [("PUT", "/pulls/819/merge", {"sha": H, "merge_method": "merge"})])
+
+    def unstable_editorial_api(self):
+        api = self.editorial_api()
+        api.verify_body_editor = lambda pr, login: self.assertEqual(login, "RollNuts")
+        api.pr["mergeable_state"] = "unstable"
+        finalizer = {"head_sha": H, "id": 678, "name": "finalize", "app": {"slug": "github-actions"},
+                     "status": "completed", "conclusion": "failure", "check_suite": {"id": 70},
+                     "details_url": f"https://github.com/{f.REPO}/actions/runs/789/job/678"}
+        api.head_checks = {"total_count": 2, "check_runs": [finalizer, api.jobs[0].copy()]}
+        api.extra_runs[789] = {**api.run, "id": 789, "path": ".github/workflows/verify-public-photos.yml",
+                               "event": "pull_request_target", "check_suite_id": 70,
+                               "repository": {"full_name": f.REPO}}
+        return api
+
+    def test_editorial_verifies_own_failed_or_running_finalizer_and_rechecks_before_merge(self):
+        for state, result in (("completed", "failure"), ("in_progress", None)):
+            with self.subTest(state=state):
+                api = self.unstable_editorial_api()
+                api.head_checks["check_runs"][0].update(status=state, conclusion=result)
+                with patch.object(f, "verify_editorial_revision", return_value={"status": "verified"}):
+                    self.assertEqual(self.go(api)["status"], "verified")
+                self.assertEqual(api.calls.count(("GET", "/actions/runs/789")), 2)
+                self.assertEqual(len(api.writes), 1)
+
+    def test_editorial_stops_for_unexplained_checks_status_or_changed_evidence(self):
+        changes = [
+            lambda a: a.head_checks.update(total_count=101),
+            lambda a: a.head_checks["check_runs"][0].update(name="lint"),
+            lambda a: a.head_checks["check_runs"][0].update(id=2),
+            lambda a: a.head_checks["check_runs"][0].update(app={"slug": "other"}),
+            lambda a: a.head_checks["check_runs"][1].update(id=1),
+            lambda a: a.extra_runs[789].update(path=".github/workflows/check.yml"),
+            lambda a: a.extra_runs[789].update(check_suite_id=7),
+            lambda a: a.extra_runs[789].update(head_sha=B),
+            lambda a: a.extra_runs[789].update(pull_requests=[]),
+            lambda a: a.head_status.update(statuses=[{"state": "pending"}], total_count=1),
+            lambda a: a.head_status.update(total_count=1),
+        ]
+        for change in changes:
+            for phase in ("preflight", "premerge"):
+                with self.subTest(change=change, phase=phase):
+                    api = self.unstable_editorial_api()
+                    if phase == "premerge":
+                        api.race = change
+                    else:
+                        change(api)
+                    with self.assertRaises(f.PublicationBlocked) as caught:
+                        self.go(api)
+                    self.assertEqual(caught.exception.result["stage"], phase)
+                    self.assertEqual(api.writes, [])
 
     def test_merged_editorial_receipt_checks_real_parents_and_tree(self):
         for parents, delta, message in (

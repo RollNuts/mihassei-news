@@ -80,17 +80,22 @@ class GitHub:
         if os.environ.get("GH_TOKEN"):
             headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
         request = urllib.request.Request("https://api.github.com/repos/" + REPO + path, headers=headers)
+        return self.read_json(request, 6 * 1024 * 1024)
+
+    def read_json(self, request, limit):
+        """Only for read-only API calls, including the fixed attribution query."""
         for attempt in range(2):
             try:
                 with self.opener.open(request, timeout=20) as response:
-                    raw = response.read(6 * 1024 * 1024 + 1)
+                    raw = response.read(limit + 1)
                 break
             except urllib.error.HTTPError as exc:
-                if attempt or exc.code not in (502, 503, 504):
-                    raise
+                exc.github_method = request.get_method()
                 exc.close()
+                if attempt or exc.code not in (500, 502, 503, 504):
+                    raise
                 time.sleep(1)
-        require(len(raw) <= 6 * 1024 * 1024, "API response exceeded bound")
+        require(len(raw) <= limit, "API response exceeded bound")
         return json.loads(raw)
 
     def pages(self, path: str) -> list:
