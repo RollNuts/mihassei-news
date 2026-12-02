@@ -195,6 +195,21 @@
         "cut_id": "09",
         "image_sha256": "014f20a7461672cf486252576c0f68be789964f8e9a8485772b49a761c0dba69"
       }
+    },
+    {
+      "id": "shioba-rio-post-20261202091341335000",
+      "model_id": "shioba-rio",
+      "published_at": "2026-12-02T09:13:41.335+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "昨夜、立ち寄った店で冬限定の飲み物を勧められました。名前を控えたつもりが、今朝見た手帳には「おいしい」とだけ。",
+      "source": {
+        "issue_slug": "november-off-clock-rio-002",
+        "cut_id": "10",
+        "image_sha256": "76775ea7ba45066c0aea1cd5071fa464645dcbc88306039581fbcd8a0ba04ff3"
+      }
     }
   ]
 }

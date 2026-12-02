@@ -286,6 +286,19 @@
       "fps": 24,
       "duration_ms": 12000,
       "created_at": "2026-11-30T00:44:36.479690+00:00"
+    },
+    "factory-improvement-design-license": {
+      "origin": "verified-still-motion",
+      "motion_style_version": 3,
+      "article_sha256": "95c00d6af605c4af45f947c1664b5e29e51e7e638cc8b30316db84328c56afd4",
+      "image_sha256": "d917ff8d080980f7810e48be92f6e260fa702f1ffb7efced519a0cb683cd95f4",
+      "sha256": "14266c9d55c250095ad1b0bc530c008aa0900dbac481b84f75abf5d4507ce631",
+      "bytes": 169530,
+      "width": 640,
+      "height": 360,
+      "fps": 24,
+      "duration_ms": 12000,
+      "created_at": "2026-12-02T05:38:09.071932+00:00"
     }
   }
 }

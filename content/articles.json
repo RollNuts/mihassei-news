@@ -1,5 +1,137 @@
 [
   {
+    "slug": "closed-restaurant-scent-small-batch-orders",
+    "category": "経済",
+    "flash": "閉店後も売れる店の香り",
+    "art": "generic",
+    "fiction_company": "灯綴香房・麦梢亭（架空）",
+    "fiction_at": "2031-12-03T08:09:57+09:00",
+    "published_at": "2026-12-03T08:09:57+09:00",
+    "publication_slot": "2026-12-03T07:30:00+09:00",
+    "title": "料理人、閉店した自分の店の香りを注文　土産用のお香に元従業員も集まる",
+    "summary": "2031年、香料メーカーの灯綴香房が、飲食店の空気から採った香りを参考に少量のお香を作る事業を始めた。閉店を控えた麦梢亭の料理人は客向けの記念品を企画したが、閉店後の追加注文には本人や元従業員が集まった。",
+    "paragraphs": [
+      "洋食店「麦梢亭」の厨房で32年間働いた料理人は、店を閉めてから初めて、かつて自分が売っていた土産のお香を注文した。自宅で試しにたいたところ、食事時ではなく、開店前にパンを焼き、木の棚を拭いていた頃の厨房を思い出したという。",
+      "香料メーカーの灯綴香房は今年、店の空気から採取した成分を手がかりに、お香を少量から作れる事業を始めた。持ち運べる採取器で営業前と営業中の空気を別々に採り、工房で成分の違いを調べる。近年は調合した香料を少量ずつ正確に量り、同じ配合を後から作れる設備が小規模な工房にも広がった。",
+      "麦梢亭は店を閉める際、常連客向けに料理を思わせる記念品を残したいと考えた。当初は人気の煮込み料理の香りを希望したが、料理人と従業員が工房で試作品を嗅ぎ比べ、開店前のパンと木の香りを選んだ。工房は採取した空気をそのまま詰めるのではなく、燃やした際の安全性を確かめた香料で近い印象を作る。換気や使用場所の注意も添えた。",
+      "飲食店が独自のお香を売るには、これまではまとまった数を発注して売れ残りを抱える必要があった。灯綴香房は配合を保存し、予約が製造に必要な数に達した時だけ追加で作る。最初の試作費は店側が負担し、追加分の売上から製造費などを引いた一部を店側に支払う契約だ。閉店した店に新たな在庫を置く必要はない。",
+      "閉店から一カ月後、料理人は追加製造の予約数を見て驚いた。名前を知っている購入者の多くは、以前の従業員だった。遠方に移った元見習いは、料理のレシピも店の写真も持っていたが、仕事を始める前の厨房の香りをもう一度嗅ぎたいと話した。料理人もその予約に加わり、必要数に達したため、工房は二度目の製造に入った。",
+      "灯綴香房は、この注文をきっかけに、営業中の店で売る土産だけでなく、閉店後も香りを注文できる売り場を設けた。店主が許可した配合だけを預かり、過去に製造した香りをまとめて扱う。麦梢亭の料理人の家に届いた箱には、自分が以前レジで客に渡していたものと同じお香が入っていた。料理人は箱を開けながら、「店をやめてから、うちの店の客になった」と笑った。"
+    ],
+    "source": {
+      "kind": "企業の公式発表",
+      "publisher": "株式会社SEVEN DAYS",
+      "published_at": "2026-12-02T16:00:00+09:00",
+      "url": "https://prtimes.jp/main/html/rd/p/000000028.000069999.html",
+      "topic": "2026年12月2日、日本の職人・作家との協業によるギャラリーイベントを12月3〜9日に開催し、老舗薫香メーカー玉初堂による初のコーン型インセンスなどを発表すると公表。2031年の店舗の香りの採取、少量製造と予約販売、閉店した洋食店の出来事は創作。"
+    },
+    "scene_prompt": "Horizontal realistic Japanese newspaper documentary photograph, a retired Japanese male restaurant cook in his early sixties at a simple wooden table in his modest home opening a small plain paper box of incense cones, one unlit cone on a ceramic tray, soft winter morning window light, quiet natural expression, realistic hands and ordinary interior, no readable text, no logos, no collage.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "飲食店",
+      "ものづくり"
+    ],
+    "satire_tags": [],
+    "x_tags": [
+      "飲食店",
+      "お香"
+    ],
+    "x_tickers": [],
+    "reader_interest": "work_money_tech",
+    "editorial_lane": "social_life",
+    "editorial_form": "feature",
+    "editorial_tone": "plausible_future",
+    "editorial_payoff": "dialogue",
+    "editorial_signature": {
+      "present": "香りの製品を職人と異業種のブランドが協業して作り展示販売する動き",
+      "target": "飲食店の香りを少量製造して閉店後も予約で再注文できる香料事業",
+      "action": "洋食店の料理人が営業前の厨房を思わせるお香を土産用に作り閉店後に元従業員と自ら再注文する",
+      "outcome": "元従業員らの予約で閉店後にも追加製造が実現し工房は閉店した店舗の香りも扱う売り場を設ける"
+    },
+    "reader_clarity": {
+      "who": "料理人",
+      "action": "閉店前に客向けに作ったお香を元従業員とともに閉店後に注文する",
+      "oddity": "小規模な店の香りを記録して少量製造できるようになり閉店した店の香りが元従業員にも売れる"
+    },
+    "behavior_basis": {
+      "motive": "閉店前に客へ記念品を残したい料理人と、厨房で働いていた頃の香りをもう一度嗅ぎたい元従業員",
+      "ordinary_alternative": "写真や料理のレシピを残す、土産のお香をまとめて発注し閉店時に販売する",
+      "why_not": "配合を保存して必要な数の予約が集まってから作れるため、閉店後も在庫を抱えず注文できる",
+      "evidence_quote": "遠方に移った元見習いは、料理のレシピも店の写真も持っていたが、仕事を始める前の厨房の香りをもう一度嗅ぎたいと話した。"
+    },
+    "plausibility_basis": {
+      "present_signal": "異業種のブランドと薫香メーカーが協業し新しい香りの製品を展示販売する",
+      "continuation_force": "持ち運びできる成分採取と小規模の調合設備、予約販売による在庫リスクの低減が小さな店舗の独自製品を支える",
+      "future_result": "閉店後も元従業員や元店主の注文を集めて追加製造でき、香料工房に閉店した店の香りを扱う売り場ができる"
+    }
+  },
+  {
+    "slug": "gymnast-away-meet-coaching-travel-fund",
+    "category": "スポーツ",
+    "flash": "遠征先の指導料で次の大会へ",
+    "art": "generic",
+    "fiction_company": "環架体操連盟・帆継体操クラブ（架空）",
+    "fiction_at": "2031-12-02T20:12:00+09:00",
+    "published_at": "2026-12-02T20:12:00+09:00",
+    "publication_slot": "2026-12-02T19:30:00+09:00",
+    "title": "体操選手、遠征先の教室で子どもを指導　次の大会の旅費を稼ぐ",
+    "summary": "2031年、環架体操連盟が各地の体操教室と大会の日程を結び、遠征してきた現役選手が試合後に指導料を得られる仕組みを始めた。地方の大会に出場した選手が地元の教室で子どもを教え、次の大会への交通費を確保した。",
+    "paragraphs": [
+      "地方大会を終えた25歳の体操選手は、翌朝、帰りの列車に乗る前に帆継体操クラブの体育館を訪れた。今度は競技用の番号札ではなく指導者用の名札を着け、子どもたちの練習を見て、次の大会の交通費に充てる指導料を受け取った。",
+      "環架体操連盟は今年、試合の開催地と日程を、加盟する体操教室の予約システムにつなぐ取り組みを始めた。指導資格を持つ選手が、遠征先で指導できる日時と得意な種目を登録すると、地元の教室が講師として招くことができる。選手の所属先と教室が別々でも、資格、指導に関する保険、報酬の条件を共通の仕組みで確認できる。",
+      "選手はこれまで所属先で子どもを教えてきたが、遠征中はその収入が途切れ、交通費と宿泊費がかさんだ。試合が終わった翌朝に現地で教えられれば、指導のためだけに別の町へ行かずに済む。教室にも、普段は教わる機会の少ない種目の現役選手を招ける利点がある。",
+      "教室は通常のコーチを同席させ、参加する子どもの人数と技の難しさに応じて指導料を負担する。連盟は試合前日と当日の指導を予約の対象外にしており、試合後も疲労やけががある場合は選手が辞退できる。指導料を得ることは大会への参加条件ではなく、従来通り所属先の支援や協賛金で遠征する選手もいる。",
+      "この日の教室で、子どもたちは床運動の着地を練習した。選手は一人ずつ着地を見て、地元のコーチと教え方を相談した。練習の後半には、昨日の大会を観戦した子どもから、選手が試合で失敗した着地について質問が出た。選手は同じ失敗をした時の練習方法を話し、地元のコーチがそれを次の練習に取り入れた。",
+      "帰りの列車に乗った選手の携帯電話には、参加した教室から指導料の支払い通知が届いていた。これまで旅費を理由に見送ってきた別の地方大会へ、その場で出場を申し込んだ。一方、体育館では朝の教室が終わっても、子どもたちが地元のコーチと着地の練習を続けていた。"
+    ],
+    "source": {
+      "kind": "企業の公式発表",
+      "publisher": "株式会社アドレ（ジュンスポーツクラブ）",
+      "published_at": "2026-12-01T10:00:00+09:00",
+      "url": "https://prtimes.jp/main/html/rd/p/000000043.000080946.html",
+      "topic": "2026年12月1日、施設予約・個別指導予約・商品販売を集約したJUN SPORTS ONLINEの開設を発表。現役体操選手らの個別指導を予約でき、競技経験を地域に還元する取り組み。2031年の連盟による共通資格・保険確認、遠征先での指導予約、選手と大会の出来事は創作。"
+    },
+    "scene_prompt": "Horizontal realistic Japanese newspaper documentary photograph in a modest indoor gymnastics club, a 25-year-old adult Japanese male gymnast in plain navy coaching sportswear and a blank lanyard standing beside the club's adult coach near a blue floor exercise mat, watching a child in ordinary training clothes complete a simple two-foot landing, other children seated safely at the edge, winter morning daylight, realistic anatomy, no legible text or logos.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "体操",
+      "働き方"
+    ],
+    "satire_tags": [],
+    "x_tags": [
+      "体操",
+      "スポーツ"
+    ],
+    "x_tickers": [],
+    "reader_interest": "work_money_tech",
+    "editorial_lane": "social_life",
+    "editorial_form": "feature",
+    "editorial_tone": "plausible_future",
+    "editorial_payoff": "visible_result",
+    "editorial_signature": {
+      "present": "現役体操選手の個別指導と施設の予約をオンラインに集約し競技経験を地域へ還元するサービスが登場",
+      "target": "大会日程と加盟体操教室の講師予約を結ぶ遠征先の指導制度",
+      "action": "地方大会を終えた現役体操選手が現地の教室で地元コーチと子どもの着地を指導する",
+      "outcome": "指導料を受け取った選手が従来見送ってきた地方大会へ出場を申し込み、教室には現役選手の練習方法が残る"
+    },
+    "reader_clarity": {
+      "who": "体操選手",
+      "action": "遠征先の教室で子どもを指導し報酬を得て次の地方大会に申し込む",
+      "oddity": "試合と教室の予約が結び付いて所属先以外でも指導料を得られ遠征の機会が増える"
+    },
+    "behavior_basis": {
+      "motive": "遠征中にも指導料を得て旅費のために出場を諦めず、地元教室は現役選手の得意種目を教わりたい",
+      "ordinary_alternative": "所属先での指導や協賛金で旅費を賄い、教室は通常のコーチだけで指導する",
+      "why_not": "試合後の空き時間を使い資格と保険を確認した教室に招かれることで遠征と指導のための移動を重ねずに済む",
+      "evidence_quote": "試合が終わった翌朝に現地で教えられれば、指導のためだけに別の町へ行かずに済む。"
+    },
+    "plausibility_basis": {
+      "present_signal": "現役体操選手の個別指導をオンラインで予約でき、施設と選手の競技経験を地域に提供する取り組みがある",
+      "continuation_force": "競技継続に必要な収入と地域の指導需要を結ぶため、クラブをまたぐ資格・保険確認と大会日程との連携が進む",
+      "future_result": "遠征先での指導料を次の大会の交通費に充て、地元教室にも現役選手の練習方法が残る"
+    }
+  },
+  {
     "slug": "parcel-misdelivery-cross-carrier-return",
     "category": "事件",
     "flash": "誤配された荷物を別の配送会社が回収",
@@ -265,6 +397,7 @@
   },
   {
     "slug": "factory-improvement-design-license",
+    "broadcast_feature": true,
     "category": "経済",
     "flash": "町工場の工夫に設計使用料",
     "art": "generic",

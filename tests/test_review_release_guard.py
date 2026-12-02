@@ -72,7 +72,7 @@ class GitHubReadTests(unittest.TestCase):
 
     def test_one_transient_failure_retries_the_same_get_and_closes_the_error(self):
         api = g.GitHub()
-        for status in (502, 503, 504):
+        for status in (500, 502, 503, 504):
             error_body = io.BytesIO(b"Bad Gateway")
             error = HTTPError("https://api.github.com/", status, "temporary", {}, error_body)
             with (self.subTest(status=status), patch.object(g.time, "sleep") as sleep,
@@ -88,7 +88,7 @@ class GitHubReadTests(unittest.TestCase):
 
     def test_permanent_and_unknown_failures_stop_and_repeated_outage_fails_closed(self):
         api = g.GitHub()
-        for codes in ((301,), (401,), (403,), (404,), (429,), (500,), (None,), (503, 504), (502, 403)):
+        for codes in ((301,), (401,), (403,), (404,), (429,), (None,), (500, 500), (503, 504), (502, 403)):
             errors = [HTTPError("https://api.github.com/", code, "failure", {}, io.BytesIO()) if code
                       else URLError("unavailable") for code in codes]
             with (self.subTest(codes=codes), patch.object(g.time, "sleep") as sleep,
