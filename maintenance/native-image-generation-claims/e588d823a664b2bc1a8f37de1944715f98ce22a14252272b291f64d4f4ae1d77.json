@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "protocol": "ready_then_claim",
+  "kind": "native_image_generation_claim",
+  "status": "reserved_generation_unconfirmed",
+  "branch": "native-image-generation-claim/e588d823a664b2bc1a8f37de1944715f98ce22a14252272b291f64d4f4ae1d77",
+  "receipt_path": "maintenance/native-image-generation-claims/e588d823a664b2bc1a8f37de1944715f98ce22a14252272b291f64d4f4ae1d77.json",
+  "repository": "RollNuts/mihassei-news",
+  "identity": "e588d823a664b2bc1a8f37de1944715f98ce22a14252272b291f64d4f4ae1d77",
+  "slug": "gymnast-away-meet-coaching-travel-fund",
+  "article_sha256": "efbd8f9280696915a9597cfd236926ccb641e7c3c06e5a60dea1cafd3e1c85c6",
+  "logical_run_id": "news-photo-v1:efbd8f9280696915a9597cfd236926ccb641e7c3c06e5a60dea1cafd3e1c85c6",
+  "prompt_sha256": "b051d5bbcd423467fc17d1ea98f6182cb2f19e86182855d478617eb6f230a89d",
+  "reserved_at": "2026-12-02T11:14:28.375Z",
+  "baseline": {
+    "commit_sha": "11bccde4eb03d115b427faf52573ccd2683cdc9b",
+    "tree_sha": "e1d87fdd6cf6619afe91ea6de045998fde937ca0",
+    "protected_hashes": {
+      "content/articles.json": "e17c9739746df026d7bf888390ba711a9f6c1620b6f0598d93b3486a30acd816",
+      "assets/generated/manifest.json": "50547972b05330b282bbf3b8d9cb557c131c5227c5203da74d05c4a8f4984bb6",
+      "content/visual_reviews.json": "178775b79926a13f95013a80e039d628596930944d90a3db06653b2b5cb21067"
+    }
+  },
+  "transport_preflight": {
+    "kind": "native_image_transport_preflight",
+    "status": "passed",
+    "branch": "native-image-generation-claim/e588d823a664b2bc1a8f37de1944715f98ce22a14252272b291f64d4f4ae1d77",
+    "receipt_path": "maintenance/native-image-preflight/receipt.json",
+    "receipt_sha256": "3c61a4df840740006f5d045efa540db449bd75a70fecf4d7002a9428d18e60b6",
+    "observed_at": "2026-12-02T11:13:35.756Z",
+    "route": "read_candidate_png through the original file adapter",
+    "source_sha256": "e7d768652abcb3292c99905f5544c3eeb91933aef573ee912e7babb3450d1744",
+    "jpeg_sha256": "974a39a8a8e509df3b2324fab77f42a85738a897e1ee5644244ba5c1ca545b33",
+    "commit_sha": "a0ef59aa99c57c517e05bb01e4b11839aedbd104"
+  }
+}
