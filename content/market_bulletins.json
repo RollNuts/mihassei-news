@@ -8106,5 +8106,140 @@
         "checked_on": "2026-12-02"
       }
     ]
+  },
+  {
+    "slug": "2026-12-02-noon",
+    "day": "2026-12-02",
+    "slot": "noon",
+    "coverage": "investor",
+    "published_at": "2026-12-02T12:39:58+09:00",
+    "title": "日経平均1.66%高で前引け、非鉄金属は上げ幅縮小",
+    "summary": "2日前引けの日経平均は61,357.52円、半導体株指数は4.63%高。JPXの12時21分更新では非鉄金属が0.51%高と朝方の5.52%高から上げ幅を縮めた。新興株は上昇を維持した。",
+    "lead": "12月2日の東京株式市場で、日経平均は前営業日比1,001.67円（1.66%）高の61,357.52円で午前の取引を終えました。日経半導体株指数は4.63%高で、朝方より上げ幅を縮めましたが、日経平均を上回る上昇率を維持しました。",
+    "sections": [
+      {
+        "heading": "半導体株の上昇続く",
+        "paragraphs": [
+          "日経半導体株指数は11時30分時点で18,526.81ポイント（819.87ポイント高）。9時20分の5.24%高から上げ幅は0.61ポイント縮小しました。"
+        ]
+      },
+      {
+        "heading": "非鉄金属の上げ幅が大きく縮小",
+        "paragraphs": [
+          "JPXの12時21分更新では非鉄金属は0.51%高。9時19分の5.52%高から上昇率が5.01ポイント縮まりました。電気機器は2.19%高、機械は1.90%高を維持する一方、輸送用機器は1.16%安でした。"
+        ]
+      },
+      {
+        "heading": "新興株は堅調、REITは下落",
+        "paragraphs": [
+          "TOPIXは3,936.70ポイント（0.81%高）、東証グロース市場250指数は693.75ポイント（2.44%高）、東証REIT指数は1,617.22ポイント（1.07%安）でした。JPXの12時21分更新は後場開始前の値で、日経の11時30分の値とともに大引けの終値ではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec2-noon",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "2日11:30前引け、12月1日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-02T11:30:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": 1.66,
+            "state": "実績"
+          },
+          {
+            "label": "日経半導体株",
+            "value": 4.63,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "metal-electronic-dec2-noon",
+        "kind": "bars",
+        "title": "非鉄金属と電気機器",
+        "note": "2日12:21更新の前場取引値、12月1日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-02T12:21:00+09:00",
+        "values": [
+          {
+            "label": "非鉄金属",
+            "value": 0.51,
+            "state": "実績"
+          },
+          {
+            "label": "電気機器",
+            "value": 2.19,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "growth-reit-dec2-noon",
+        "kind": "bars",
+        "title": "グロース250と東証REIT",
+        "note": "2日12:21更新の前場取引値、12月1日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-02T12:21:00+09:00",
+        "values": [
+          {
+            "label": "グロース250",
+            "value": 2.44,
+            "state": "実績"
+          },
+          {
+            "label": "東証REIT",
+            "value": -1.07,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：2日前引け",
+        "url": "https://indexes.nikkei.co.jp/nkave/index",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：2日12時21分更新の現物指数値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：現物指数更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "NYSE：休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "本紙：2日寄り後の指数値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-02-open/",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      }
+    ]
   }
 ]
