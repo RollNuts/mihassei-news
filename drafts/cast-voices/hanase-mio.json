@@ -2,15 +2,15 @@
   "schema_version": 1,
   "model_id": "hanase-mio",
   "name": "花瀬みお",
-  "created_date": "2026-12-01",
+  "created_date": "2026-12-02",
   "source_chat_url": "https://chatgpt.com/c/6af8677a-48b8-83ee-9bda-5703c13629aa",
   "photo_reference": {
-    "issue_slug": "november-mio-on-the-move-016",
-    "cut_id": "10",
-    "image_sha256": "b99df3a30074c1f12bebcc95eecd4d41c8bbba399677af72dfcaf819823f3400",
-    "description": "2031年11月、既刊016 cut10。夕焼けの浜辺に立つ、柄のワンピース姿の花瀬みお。"
+    "issue_slug": "november-city-evening-mio-012",
+    "cut_id": "02",
+    "image_sha256": "9f1c9a37177dd542b69d000d453d03124bbc456bf4487087fdbd923da90fa543",
+    "description": "2031年11月、既刊012 cut02。白いシャツを羽織り、波打ち際で振り返る花瀬みお。"
   },
-  "post_text": "昼、手袋をしたまま自転車の鍵を開けようとしたら、鍵が指の間からするっと落ちた。拾うときだけ手袋を外すことにした。",
+  "post_text": "昼、冬の砂浜を長靴で歩いた。波を避けて大きく跳んだら、片足が砂に埋まった。帰り道は両足の重さが違う気がする。",
   "spoken_line": null,
   "future_idea": null
 }
