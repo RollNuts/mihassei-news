@@ -195,6 +195,21 @@
         "cut_id": "08",
         "image_sha256": "76452ec0b4796456b65128ae4f58dc4871f18c02f329ff3cf365c284039e7f07"
       }
+    },
+    {
+      "id": "tsukishiro-rena-post-20261202204950266000",
+      "model_id": "tsukishiro-rena",
+      "published_at": "2026-12-02T20:49:50.266+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "帰りに手袋を買った。試着ではぴったりだったのに、家の鍵を出すときだけ不器用になる。明日は片方だけ外そう。",
+      "source": {
+        "issue_slug": "november-sea-and-city-rena-003",
+        "cut_id": "01",
+        "image_sha256": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313"
+      }
     }
   ]
 }
