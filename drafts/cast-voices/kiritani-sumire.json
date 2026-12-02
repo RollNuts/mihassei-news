@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "kiritani-sumire",
   "name": "桐谷すみれ",
-  "created_date": "2026-12-01",
+  "created_date": "2026-12-02",
   "source_chat_url": "https://chatgpt.com/c/6af867a7-8a9c-83ee-b05d-abb1eadd9f5d",
   "photo_reference": {
     "issue_slug": "november-favorite-colors-sumire-007",
-    "cut_id": "05",
-    "image_sha256": "6787dd2b612e0c8a6e531a5c7e02af31e2c9bfacda297cb4f239abea20765051"
+    "cut_id": "08",
+    "image_sha256": "79a3cf4b2b8dc464511f6918c80f23c4efb3deaa356daefade8f02542f6011fc"
   },
-  "post_text": "昼食の帰り、金色の糸が織り込まれたリボンを見つけた。冬の贈り物に使うつもりが、先に自分の手帳に結んでしまった。",
-  "spoken_line": "先に自分の手帳に結んでしまった。",
-  "future_idea": "冬の贈り物のリボンと小物の配色。"
+  "post_text": "午後、古い額縁に冬の絵を入れてみた。金の縁が少し派手で、壁に掛ける場所を三度も変えてしまった。",
+  "spoken_line": "壁に掛ける場所を三度も変えてしまった。",
+  "future_idea": "古い額縁と冬の絵の組合せ。"
 }
