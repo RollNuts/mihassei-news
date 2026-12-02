@@ -1151,6 +1151,14 @@
     "school-lunch-harvest-menu-farmers-recipe": {"decision":"accepted","article_sha256":"c1c2fd8c5cce8dd0a5a617ce88ac931a8d407b89c8ab01bd7811a85ebf618ff5","image_sha256":"6e2f0fe4816ada1e13a21e0d07674007936baeaa686a26d13ced9f1469588e79","reviewed_at":"2026-11-30T23:14:15.252Z","note":"固定候補commitの原PNGと1200×675 JPEGを実表示。給食センターのステンレス調理台で白衣・衛生帽の栄養教諭と年長の農家が切ったカブと葉を一緒に見ており、本文冒頭の試作相談に一致。肌の細かな皺、布の織り、カブ断面、金属の反射と窓光の影が自然で普通の現場写真として成立。手指・包丁・野菜に目立つ融合や浮遊なし。カード画角でも二人とカブの葉を識別でき、読めるロゴや文字なし。C2PAの署名・証明書の検証は未実施。"}
   ,
     "miniature-serial-fans-follow-own-extras": {"decision":"accepted","article_sha256":"0fe280cc84aad1153d3d55661b8f0133c925294eb15959fc7ffe4c67f47b652b","image_sha256":"1bc0c1ff028c939de85481e62b5224a722acad2d99a0f2b1012b48fb1b59db73","reviewed_at":"2026-12-01T11:06:48.569Z","note":"本文一致：来場者の成人女性が展示台に身を寄せ、パン屋の内部のエプロン姿の小さな女性人形をのぞく。人間と模型の寸法差、パン棚、展示室の背景が冒頭の動作と一致。写真らしさ：来場者の肌・編み目・髪、模型の煉瓦と石畳、室内照明と被写界深度が自然。人形の造形は模型として見え、人物や店名を誤認させる文字なし。固定候補の原PNGと1200×675 JPEGを実表示して確認。"}
+  ,
+    "parcel-misdelivery-cross-carrier-return": {
+  "article_sha256": "26107e934d30be192474a84cb9bdbf2ad5d52ba4974685386f2c44c795188f49",
+  "image_sha256": "858818ae1dc30938c331fa45f52efb676ad1ff419a8b178ba65d54c8ae054c05",
+  "decision": "accepted",
+  "reviewed_at": "2026-12-01T23:11:00.271Z",
+  "note": "固定候補a0590d9fの原PNGと1200×675 JPEGを実表示。冬服の成人女性が未開封の中箱を集合住宅の宅配ロッカー隣の開いた返却区画へ入れる動作で、本文第1段落・scene_promptに一致。返却専用であることや会社間契約は写真だけで示さず本文が担う。窓からの自然光、肌・髪・コート布・段ボール・金属扉の質感と影が自然で、手と箱・扉の接触に目立つ破綻なし。読める個人情報・ロゴなし。横長の大小表示で女性の両手・箱・開口が残る。元PNG/JPEG SHAと生成claim・C2PA抽出を保持し、署名検証は主張しない。"
+}
   },
   "version": 1
 }

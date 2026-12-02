@@ -7852,4 +7852,394 @@
       }
     ]
   }
+,
+  {
+    "slug": "2026-12-02-am",
+    "day": "2026-12-02",
+    "slot": "am",
+    "coverage": "investor",
+    "published_at": "2026-12-02T09:13:32+09:00",
+    "title": "米半導体株指数4.7%高、ナスダック総合は1.31%高",
+    "summary": "米国12月1日の通常取引では主要3指数が上昇。半導体株指数は4.7%高と、ナスダック総合やS&P500を上回った。日本株は前日に半導体株指数が小幅安で終了しており、2日の寄り付き後は業種間の動きの違いが焦点となる。",
+    "lead": "12月1日の米国株式市場（日本時間2日朝）で、フィラデルフィア半導体株指数は前営業日比4.7%高、ナスダック総合は1.31%高となりました。S&P500は0.81%高、ダウ工業株30種平均は0.22%高と、主要3指数もそろって上昇しました（ロイター報道）。",
+    "sections": [
+      {
+        "heading": "半導体株の上昇が目立つ",
+        "paragraphs": [
+          "ナスダックの指数公式ページでは、12月1日のナスダック総合は24,800.05ポイント、フィラデルフィア半導体株指数は9,883.19ポイントでした。ナスダック総合の11月30日終値24,479.21ポイントとの比較では1.31%高となります。",
+          "半導体株指数の上昇率はナスダック総合を大きく上回りました。S&P500も7,404.20ポイントへ上昇しましたが、ダウ平均の上昇率は0.22%にとどまり、主要指数間にも差がありました。指数はいずれも価格指数で、個別企業の利益の伸びを示すものではありません。"
+        ]
+      },
+      {
+        "heading": "日本株は半導体と他業種の差に注目",
+        "paragraphs": [
+          "1日の東京市場では日経平均が60,355.85円（0.47%高）、TOPIXが3,905.01ポイント（0.68%高）で終了した一方、日経半導体株指数は0.05%安でした。米国の半導体株指数が大きく上昇した後、2日の東京市場で半導体関連と他業種がどのように動くかは、寄り付き後の実際の指数で確認します。",
+          "取引所の公表日程では12月2日は日米とも通常取引日です。本稿の米国株の値は1日現地終値であり、2日の日本株の値動きではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "us-chip-nasdaq-dec1",
+        "kind": "bars",
+        "title": "米半導体株指数とナスダック総合",
+        "note": "米国12月1日通常取引終値（日本時間2日6時）。11月30日終値比。ロイター報道の騰落率。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/business/wall-st-futures-gain-ai-stocks-extend-recovery-2026-12-01/",
+        "observed_at": "2026-12-02T06:00:00+09:00",
+        "values": [
+          {
+            "label": "半導体株指数",
+            "value": 4.7,
+            "state": "実績"
+          },
+          {
+            "label": "ナスダック総合",
+            "value": 1.31,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "us-sp-dow-dec1",
+        "kind": "bars",
+        "title": "S&P500とダウ平均",
+        "note": "米国12月1日通常取引終値（日本時間2日6時）。11月30日終値比。ロイター報道の騰落率。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/business/wall-st-futures-gain-ai-stocks-extend-recovery-2026-12-01/",
+        "observed_at": "2026-12-02T06:00:00+09:00",
+        "values": [
+          {
+            "label": "S&P500",
+            "value": 0.81,
+            "state": "実績"
+          },
+          {
+            "label": "ダウ平均",
+            "value": 0.22,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "Nasdaq：NASDAQ Composite 12月1日指数値",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/COMP",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "Nasdaq：PHLX Semiconductor 12月1日指数値",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/SOX",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "FRED（Nasdaq）：11月30日NASDAQ Composite終値",
+        "url": "https://fred.stlouisfed.org/series/NASDAQCOM",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "FRED（S&P DJI）：11月30日S&P500終値",
+        "url": "https://fred.stlouisfed.org/series/SP500",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "Reuters：米国12月1日の取引終了時の市況",
+        "url": "https://www.reuters.com/business/wall-st-futures-gain-ai-stocks-extend-recovery-2026-12-01/",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "本紙：12月1日日本市場の大引け",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-01-close/",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "NYSE：2026年の取引日程",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：2026年の休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      }
+    ]
+  }
+ ,
+  {
+    "slug": "2026-12-02-open",
+    "day": "2026-12-02",
+    "slot": "open",
+    "coverage": "investor",
+    "published_at": "2026-12-02T10:08:43+09:00",
+    "title": "日経平均1.76%高、半導体株5.24%高　REITは逆行安",
+    "summary": "2日9時20分の日経平均は61,418.19円。日経半導体株指数は5.24%高。JPXの9時19分更新では非鉄金属が5.52%高、グロース250が2.63%高、東証REIT指数は1.41%安でした。",
+    "lead": "12月2日の東京株式市場で、日経平均は9時20分に前営業日（12月1日）終値比1,062.34円（1.76%）高の61,418.19円となりました。日経半導体株指数は5.24%高と、日経平均を3.48ポイント上回る上昇率です。",
+    "sections": [
+      {
+        "heading": "非鉄金属と電気機器も上昇",
+        "paragraphs": [
+          "日経半導体株指数は9時20分に18,635.49ポイント（928.55ポイント高）。前日の米国市場でもフィラデルフィア半導体株指数が4.7%上昇しており、日米で半導体株の上昇が目立ちます。",
+          "JPXの9時19分更新では非鉄金属が5.52%高、電気機器が3.42%高、機械が2.52%高でした。一方、輸送用機器は0.86%安で、製造業全体が同じ方向に動いているわけではありません。"
+        ]
+      },
+      {
+        "heading": "新興株も上昇、REITは下落",
+        "paragraphs": [
+          "TOPIXは9時19分更新で3,936.54ポイント（31.53ポイント高、0.81%高）。東証グロース市場250指数は695.02ポイント（2.63%高）と、TOPIXより大きく上昇しました。",
+          "東証REIT指数は1,611.73ポイント（1.41%安）。半導体株や新興株が上昇する一方で、不動産投資信託の指数は下落しています。日経とJPXの観測時刻は1分異なり、いずれも2日の取引途中値です。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec2-open",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "2日09時20分の取引途中値、12月1日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-02T09:20:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": 1.76,
+            "state": "実績"
+          },
+          {
+            "label": "日経半導体株",
+            "value": 5.24,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "metal-electronic-dec2-open",
+        "kind": "bars",
+        "title": "非鉄金属と電気機器",
+        "note": "2日09時19分の取引途中値、12月1日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-02T09:19:00+09:00",
+        "values": [
+          {
+            "label": "非鉄金属",
+            "value": 5.52,
+            "state": "実績"
+          },
+          {
+            "label": "電気機器",
+            "value": 3.42,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "growth-reit-dec2-open",
+        "kind": "bars",
+        "title": "グロース250と東証REIT",
+        "note": "2日09時19分の取引途中値、12月1日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-02T09:19:00+09:00",
+        "values": [
+          {
+            "label": "グロース250",
+            "value": 2.63,
+            "state": "実績"
+          },
+          {
+            "label": "東証REIT",
+            "value": -1.41,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：2日9時20分の指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave/index",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：2日9時19分の現物指数値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：現物指数更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "NYSE：休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "本紙2日寄り前：米国1日終値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-02-am/",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-02-noon",
+    "day": "2026-12-02",
+    "slot": "noon",
+    "coverage": "investor",
+    "published_at": "2026-12-02T13:11:57+09:00",
+    "title": "日経平均1.66%高で前引け、非鉄金属は上げ幅縮小",
+    "summary": "2日前引けの日経平均は61,357.52円、半導体株指数は4.63%高。JPXの12時21分更新では非鉄金属が0.51%高と朝方の5.52%高から上げ幅を縮めた。新興株は上昇を維持した。",
+    "lead": "12月2日の東京株式市場で、日経平均は前営業日比1,001.67円（1.66%）高の61,357.52円で午前の取引を終えました。日経半導体株指数は4.63%高で、朝方より上げ幅を縮めましたが、日経平均を上回る上昇率を維持しました。",
+    "sections": [
+      {
+        "heading": "半導体株の上昇続く",
+        "paragraphs": [
+          "日経半導体株指数は11時30分時点で18,526.81ポイント（819.87ポイント高）。9時20分の5.24%高から上げ幅は0.61ポイント縮小しました。"
+        ]
+      },
+      {
+        "heading": "非鉄金属の上げ幅が大きく縮小",
+        "paragraphs": [
+          "JPXの12時21分更新では非鉄金属は0.51%高。9時19分の5.52%高から上昇率が5.01ポイント縮まりました。電気機器は2.19%高、機械は1.90%高を維持する一方、輸送用機器は1.16%安でした。"
+        ]
+      },
+      {
+        "heading": "新興株は堅調、REITは下落",
+        "paragraphs": [
+          "TOPIXは3,936.70ポイント（0.81%高）、東証グロース市場250指数は693.75ポイント（2.44%高）、東証REIT指数は1,617.22ポイント（1.07%安）でした。JPXの12時21分更新は後場開始前の値で、日経の11時30分の値とともに大引けの終値ではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec2-noon",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "2日11:30前引け、12月1日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-02T11:30:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": 1.66,
+            "state": "実績"
+          },
+          {
+            "label": "日経半導体株",
+            "value": 4.63,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "metal-electronic-dec2-noon",
+        "kind": "bars",
+        "title": "非鉄金属と電気機器",
+        "note": "2日12:21更新の前場取引値、12月1日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-02T12:21:00+09:00",
+        "values": [
+          {
+            "label": "非鉄金属",
+            "value": 0.51,
+            "state": "実績"
+          },
+          {
+            "label": "電気機器",
+            "value": 2.19,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "growth-reit-dec2-noon",
+        "kind": "bars",
+        "title": "グロース250と東証REIT",
+        "note": "2日12:21更新の前場取引値、12月1日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-02T12:21:00+09:00",
+        "values": [
+          {
+            "label": "グロース250",
+            "value": 2.44,
+            "state": "実績"
+          },
+          {
+            "label": "東証REIT",
+            "value": -1.07,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：2日前引け",
+        "url": "https://indexes.nikkei.co.jp/nkave/index",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：2日12時21分更新の現物指数値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：現物指数更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "NYSE：休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "本紙：2日寄り後の指数値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-02-open/",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      }
+    ]
+  }
 ]
