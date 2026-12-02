@@ -13074,6 +13074,174 @@
     }
   }
 }
+  ,
+    "gymnast-away-meet-coaching-travel-fund": {
+  "article_sha256": "efbd8f9280696915a9597cfd236926ccb641e7c3c06e5a60dea1cafd3e1c85c6",
+  "bytes": 165395,
+  "generated_at": "2026-12-02T11:15:59.883Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "3d3b4d81-3b89-480c-b267-b5271202aa13",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:3d3b4d81-3b89-480c-b267-b5271202aa13",
+  "generation_prompt": "Horizontal realistic Japanese newspaper documentary photograph in a modest indoor gymnastics club, a 25-year-old adult Japanese male gymnast in plain navy coaching sportswear and a blank lanyard standing beside the club's adult coach near a blue floor exercise mat, watching a child in ordinary training clothes complete a simple two-foot landing, other children seated safely at the edge, winter morning daylight, realistic anatomy, no legible text or logos.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "cd09b4aba5b927e82198ab9445cb9f184e6b01b98c2852b2dd27aca544a87488",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:dcb00916-d5bc-466c-aba5-a1005437043e",
+    "instanceID": "xmp:iid:3d3b4d81-3b89-480c-b267-b5271202aa13",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          107,
+          22,
+          29,
+          12,
+          142,
+          117,
+          88,
+          58,
+          59,
+          239,
+          221,
+          24,
+          126,
+          21,
+          59,
+          100,
+          72,
+          53,
+          20,
+          149,
+          134,
+          3,
+          56,
+          129,
+          71,
+          55,
+          229,
+          100,
+          134,
+          14,
+          231,
+          172
+        ]
+      },
+      "org.contentauth.c2pa_rs": "0.79.2",
+      "specVersion": "2.2.0"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-12-02T11:15:56.415453560Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-12-02T11:15:56.415458207Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-12-02T11:15:56.412401795Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "aca605760c602463101386e535f3e8c8c523052b5f339924ac3eef668424f951",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:efbd8f9280696915a9597cfd236926ccb641e7c3c06e5a60dea1cafd3e1c85c6",
+    "actual_output_hint": "/workspace/scratch/fd6eab1d8186/generated_images/exec-ce1c8dde-ba49-4dd0-980e-fdc699141f2b.png",
+    "observed_at": "2026-12-02T11:15:59.883Z",
+    "bytes": 2238069,
+    "width": 1672,
+    "height": 941,
+    "caBX_sha256": "6ba154bfa89a9fe5f69cab2d59c4bf98e0f34240fa0eb33d12bfe5488e13720e",
+    "candidate_branch": "native-image-candidate/gymnast-away-meet-coaching-travel-fund/efbd8f9280696915-6b71cd4a975e",
+    "candidate_commit": "cf7fadd78590ac805fc7e70afa6887846fad3b77",
+    "receipt_path": "maintenance/native-image-candidates/gymnast-away-meet-coaching-travel-fund/receipt.json",
+    "receipt_sha256": "3b53a51cc63c65b214e6f8958ff86561814c7c87610eb8397063474c6e24ee75",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/gymnast-away-meet-coaching-travel-fund/source.png.part000",
+        "bytes": 524288,
+        "sha256": "33838c0f01e06d9c3cd134ae81337d13310895dbbeda3fff768288e0f613e65f",
+        "blob_sha": "08bc8b38debaa4c789352d13a232ab9ce124598d"
+      },
+      {
+        "path": "maintenance/native-image-candidates/gymnast-away-meet-coaching-travel-fund/source.png.part001",
+        "bytes": 524288,
+        "sha256": "8a71ff95051a9579fbd669c977635689b45c2bfe17aa3ab62a28e4c5f57b5a5a",
+        "blob_sha": "f34c64c69d8480aa3d08ccc096398c6e8c05b0bc"
+      },
+      {
+        "path": "maintenance/native-image-candidates/gymnast-away-meet-coaching-travel-fund/source.png.part002",
+        "bytes": 524288,
+        "sha256": "2561fa6bfec5f7a46436f55122261f95779bb5395d53e1a94a92f6c6f66855c9",
+        "blob_sha": "6d59d754686a1c929aff95b8858fd0f581b58e93"
+      },
+      {
+        "path": "maintenance/native-image-candidates/gymnast-away-meet-coaching-travel-fund/source.png.part003",
+        "bytes": 524288,
+        "sha256": "a949dd2bd13f1b36fa2cf97af353c6edb8c8b926f9946574ce3fdfc5d7939499",
+        "blob_sha": "ed287f2ea1cf99d89f4c72f9e134c4c86deef96d"
+      },
+      {
+        "path": "maintenance/native-image-candidates/gymnast-away-meet-coaching-travel-fund/source.png.part004",
+        "bytes": 140917,
+        "sha256": "ac7d640172bd497c5b139ad0d46146b8bb74b27043871b951a4b1ff711bf2efd",
+        "blob_sha": "201f1a1029d9ae32239d08382afaeee9379986a2"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-generation-claim/e588d823a664b2bc1a8f37de1944715f98ce22a14252272b291f64d4f4ae1d77",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "3c61a4df840740006f5d045efa540db449bd75a70fecf4d7002a9428d18e60b6",
+      "observed_at": "2026-12-02T11:13:35.756Z",
+      "route": "read_candidate_png through the original file adapter",
+      "source_sha256": "e7d768652abcb3292c99905f5544c3eeb91933aef573ee912e7babb3450d1744",
+      "jpeg_sha256": "974a39a8a8e509df3b2324fab77f42a85738a897e1ee5644244ba5c1ca545b33",
+      "commit_sha": "a0ef59aa99c57c517e05bb01e4b11839aedbd104"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/e588d823a664b2bc1a8f37de1944715f98ce22a14252272b291f64d4f4ae1d77",
+      "receipt_path": "maintenance/native-image-generation-claims/e588d823a664b2bc1a8f37de1944715f98ce22a14252272b291f64d4f4ae1d77.json",
+      "receipt_sha256": "bbecebe5986f2f99886762ae40442aadf21c489dbf75f22a9cfee7d2d10328ec",
+      "commit_sha": "c392184e05f01c1dbe5c9554a6c5447a1bba1560"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {
