@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "shiramine-yuki",
   "name": "白峰ゆき",
-  "created_date": "2026-12-01",
+  "created_date": "2026-12-02",
   "source_chat_url": "https://chatgpt.com/c/6af86786-cc10-83ee-bf77-00e22698de42",
   "photo_reference": {
     "issue_slug": "november-a-longer-breath-yuki-005",
-    "cut_id": "10",
-    "image_sha256": "32efeea7b7d966795332014a55709d69fce54d04b2a280bed7cee74338c7ec98"
+    "cut_id": "01",
+    "image_sha256": "b5705a94502fa6456be88adf9313c6f5200ea1974fcc664ec932257a07af8705"
   },
-  "post_text": "旅先の売店で、柚子の香りがする石けんを選びました。包みを開けるのは明日の朝にして、枕元にそっと置いています。",
-  "spoken_line": "明日の朝が少し楽しみです。",
-  "future_idea": "2031年12月、冬の旅先で選んだ石けん。"
+  "post_text": "夕食の前に、宿の食堂で温かいりんごの飲み物をいただきました。両手で包んだカップから、甘い香りがふわっと上がってきました。",
+  "spoken_line": "もう少し温まってから戻ります。",
+  "future_idea": "2031年12月、冬の宿の食堂で温かい飲み物を楽しむ。"
 }
