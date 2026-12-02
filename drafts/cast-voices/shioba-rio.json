@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "shioba-rio",
   "name": "汐羽りお",
-  "created_date": "2026-12-01",
+  "created_date": "2026-12-02",
   "source_chat_url": "https://chatgpt.com/c/6af86744-fb88-83e8-991f-4e2e9d3d8a7f",
   "photo_reference": {
     "issue_slug": "november-off-clock-rio-002",
-    "cut_id": "09",
-    "image_sha256": "014f20a7461672cf486252576c0f68be789964f8e9a8485772b49a761c0dba69"
+    "cut_id": "10",
+    "image_sha256": "76775ea7ba45066c0aea1cd5071fa464645dcbc88306039581fbcd8a0ba04ff3"
   },
-  "post_text": "十二月最初の朝、手帳に忘年会の予定を書き込みました。帰りの時間まで決めたのに、お店の料理を見ているうちに少し延ばしたくなりました。",
+  "post_text": "昨夜、立ち寄った店で冬限定の飲み物を勧められました。名前を控えたつもりが、今朝見た手帳には「おいしい」とだけ。",
   "spoken_line": null,
   "future_idea": null
 }
