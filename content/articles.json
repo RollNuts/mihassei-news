@@ -265,6 +265,7 @@
   },
   {
     "slug": "factory-improvement-design-license",
+    "broadcast_feature": true,
     "category": "経済",
     "flash": "町工場の工夫に設計使用料",
     "art": "generic",
