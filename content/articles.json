@@ -1,5 +1,72 @@
 [
   {
+    "slug": "gymnast-away-meet-coaching-travel-fund",
+    "category": "スポーツ",
+    "flash": "遠征先の指導料で次の大会へ",
+    "art": "generic",
+    "fiction_company": "環架体操連盟・帆継体操クラブ（架空）",
+    "fiction_at": "2031-12-02T19:30:00+09:00",
+    "published_at": "2026-12-02T19:30:00+09:00",
+    "publication_slot": "2026-12-02T19:30:00+09:00",
+    "title": "体操選手、遠征先の教室で子どもを指導　次の大会の旅費を稼ぐ",
+    "summary": "2031年、環架体操連盟が各地の体操教室と大会の日程を結び、遠征してきた現役選手が試合後に指導料を得られる仕組みを始めた。地方の大会に出場した選手が地元の教室で子どもを教え、次の大会への交通費を確保した。",
+    "paragraphs": [
+      "地方大会を終えた25歳の体操選手は、翌朝、帰りの列車に乗る前に帆継体操クラブの体育館を訪れた。今度は競技用の番号札ではなく指導者用の名札を着け、子どもたちの練習を見て、次の大会の交通費に充てる指導料を受け取った。",
+      "環架体操連盟は今年、試合の開催地と日程を、加盟する体操教室の予約システムにつなぐ取り組みを始めた。指導資格を持つ選手が、遠征先で指導できる日時と得意な種目を登録すると、地元の教室が講師として招くことができる。選手の所属先と教室が別々でも、資格、指導に関する保険、報酬の条件を共通の仕組みで確認できる。",
+      "選手はこれまで所属先で子どもを教えてきたが、遠征中はその収入が途切れ、交通費と宿泊費がかさんだ。試合が終わった翌朝に現地で教えられれば、指導のためだけに別の町へ行かずに済む。教室にも、普段は教わる機会の少ない種目の現役選手を招ける利点がある。",
+      "教室は通常のコーチを同席させ、参加する子どもの人数と技の難しさに応じて指導料を負担する。連盟は試合前日と当日の指導を予約の対象外にしており、試合後も疲労やけががある場合は選手が辞退できる。指導料を得ることは大会への参加条件ではなく、従来通り所属先の支援や協賛金で遠征する選手もいる。",
+      "この日の教室で、子どもたちは床運動の着地を練習した。選手は一人ずつ着地を見て、地元のコーチと教え方を相談した。練習の後半には、昨日の大会を観戦した子どもから、選手が試合で失敗した着地について質問が出た。選手は同じ失敗をした時の練習方法を話し、地元のコーチがそれを次の練習に取り入れた。",
+      "帰りの列車に乗った選手の携帯電話には、参加した教室から指導料の支払い通知が届いていた。これまで旅費を理由に見送ってきた別の地方大会へ、その場で出場を申し込んだ。一方、体育館では朝の教室が終わっても、子どもたちが地元のコーチと着地の練習を続けていた。"
+    ],
+    "source": {
+      "kind": "企業の公式発表",
+      "publisher": "株式会社アドレ（ジュンスポーツクラブ）",
+      "published_at": "2026-12-01T10:00:00+09:00",
+      "url": "https://prtimes.jp/main/html/rd/p/000000043.000080946.html",
+      "topic": "2026年12月1日、施設予約・個別指導予約・商品販売を集約したJUN SPORTS ONLINEの開設を発表。現役体操選手らの個別指導を予約でき、競技経験を地域に還元する取り組み。2031年の連盟による共通資格・保険確認、遠征先での指導予約、選手と大会の出来事は創作。"
+    },
+    "scene_prompt": "Horizontal realistic Japanese newspaper documentary photograph in a modest indoor gymnastics club, a 25-year-old adult Japanese male gymnast in plain navy coaching sportswear and a blank lanyard standing beside the club's adult coach near a blue floor exercise mat, watching a child in ordinary training clothes complete a simple two-foot landing, other children seated safely at the edge, winter morning daylight, realistic anatomy, no legible text or logos.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "体操",
+      "スポーツ",
+      "働き方"
+    ],
+    "satire_tags": [],
+    "x_tags": [
+      "体操",
+      "スポーツ"
+    ],
+    "x_tickers": [],
+    "reader_interest": "work_money_tech",
+    "editorial_lane": "social_life",
+    "editorial_form": "feature",
+    "editorial_tone": "plausible_future",
+    "editorial_payoff": "visible_result",
+    "editorial_signature": {
+      "present": "現役体操選手の個別指導と施設の予約をオンラインに集約し競技経験を地域へ還元するサービスが登場",
+      "target": "大会日程と加盟体操教室の講師予約を結ぶ遠征先の指導制度",
+      "action": "地方大会を終えた現役体操選手が現地の教室で地元コーチと子どもの着地を指導する",
+      "outcome": "指導料を受け取った選手が従来見送ってきた地方大会へ出場を申し込み、教室には現役選手の練習方法が残る"
+    },
+    "reader_clarity": {
+      "who": "体操選手",
+      "action": "遠征先の教室で子どもを指導し報酬を得て次の地方大会に申し込む",
+      "oddity": "試合と教室の予約が結び付いて所属先以外でも指導料を得られ遠征の機会が増える"
+    },
+    "behavior_basis": {
+      "motive": "遠征中にも指導料を得て旅費のために出場を諦めず、地元教室は現役選手の得意種目を教わりたい",
+      "ordinary_alternative": "所属先での指導や協賛金で旅費を賄い、教室は通常のコーチだけで指導する",
+      "why_not": "試合後の空き時間を使い資格と保険を確認した教室に招かれることで遠征と指導のための移動を重ねずに済む",
+      "evidence_quote": "試合が終わった翌朝に現地で教えられれば、指導のためだけに別の町へ行かずに済む。"
+    },
+    "plausibility_basis": {
+      "present_signal": "現役体操選手の個別指導をオンラインで予約でき、施設と選手の競技経験を地域に提供する取り組みがある",
+      "continuation_force": "競技継続に必要な収入と地域の指導需要を結ぶため、クラブをまたぐ資格・保険確認と大会日程との連携が進む",
+      "future_result": "遠征先での指導料を次の大会の交通費に充て、地元教室にも現役選手の練習方法が残る"
+    }
+  },
+  {
     "slug": "parcel-misdelivery-cross-carrier-return",
     "category": "事件",
     "flash": "誤配された荷物を別の配送会社が回収",
