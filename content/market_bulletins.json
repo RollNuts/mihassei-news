@@ -7852,4 +7852,127 @@
       }
     ]
   }
+,
+  {
+    "slug": "2026-12-02-am",
+    "day": "2026-12-02",
+    "slot": "am",
+    "coverage": "investor",
+    "published_at": "2026-12-02T09:13:32+09:00",
+    "title": "米半導体株指数4.7%高、ナスダック総合は1.31%高",
+    "summary": "米国12月1日の通常取引では主要3指数が上昇。半導体株指数は4.7%高と、ナスダック総合やS&P500を上回った。日本株は前日に半導体株指数が小幅安で終了しており、2日の寄り付き後は業種間の動きの違いが焦点となる。",
+    "lead": "12月1日の米国株式市場（日本時間2日朝）で、フィラデルフィア半導体株指数は前営業日比4.7%高、ナスダック総合は1.31%高となりました。S&P500は0.81%高、ダウ工業株30種平均は0.22%高と、主要3指数もそろって上昇しました（ロイター報道）。",
+    "sections": [
+      {
+        "heading": "半導体株の上昇が目立つ",
+        "paragraphs": [
+          "ナスダックの指数公式ページでは、12月1日のナスダック総合は24,800.05ポイント、フィラデルフィア半導体株指数は9,883.19ポイントでした。ナスダック総合の11月30日終値24,479.21ポイントとの比較では1.31%高となります。",
+          "半導体株指数の上昇率はナスダック総合を大きく上回りました。S&P500も7,404.20ポイントへ上昇しましたが、ダウ平均の上昇率は0.22%にとどまり、主要指数間にも差がありました。指数はいずれも価格指数で、個別企業の利益の伸びを示すものではありません。"
+        ]
+      },
+      {
+        "heading": "日本株は半導体と他業種の差に注目",
+        "paragraphs": [
+          "1日の東京市場では日経平均が60,355.85円（0.47%高）、TOPIXが3,905.01ポイント（0.68%高）で終了した一方、日経半導体株指数は0.05%安でした。米国の半導体株指数が大きく上昇した後、2日の東京市場で半導体関連と他業種がどのように動くかは、寄り付き後の実際の指数で確認します。",
+          "取引所の公表日程では12月2日は日米とも通常取引日です。本稿の米国株の値は1日現地終値であり、2日の日本株の値動きではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "us-chip-nasdaq-dec1",
+        "kind": "bars",
+        "title": "米半導体株指数とナスダック総合",
+        "note": "米国12月1日通常取引終値（日本時間2日6時）。11月30日終値比。ロイター報道の騰落率。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/business/wall-st-futures-gain-ai-stocks-extend-recovery-2026-12-01/",
+        "observed_at": "2026-12-02T06:00:00+09:00",
+        "values": [
+          {
+            "label": "半導体株指数",
+            "value": 4.7,
+            "state": "実績"
+          },
+          {
+            "label": "ナスダック総合",
+            "value": 1.31,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "us-sp-dow-dec1",
+        "kind": "bars",
+        "title": "S&P500とダウ平均",
+        "note": "米国12月1日通常取引終値（日本時間2日6時）。11月30日終値比。ロイター報道の騰落率。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/business/wall-st-futures-gain-ai-stocks-extend-recovery-2026-12-01/",
+        "observed_at": "2026-12-02T06:00:00+09:00",
+        "values": [
+          {
+            "label": "S&P500",
+            "value": 0.81,
+            "state": "実績"
+          },
+          {
+            "label": "ダウ平均",
+            "value": 0.22,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "Nasdaq：NASDAQ Composite 12月1日指数値",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/COMP",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "Nasdaq：PHLX Semiconductor 12月1日指数値",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/SOX",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "FRED（Nasdaq）：11月30日NASDAQ Composite終値",
+        "url": "https://fred.stlouisfed.org/series/NASDAQCOM",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "FRED（S&P DJI）：11月30日S&P500終値",
+        "url": "https://fred.stlouisfed.org/series/SP500",
+        "published_on": "2026-11-30",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "Reuters：米国12月1日の取引終了時の市況",
+        "url": "https://www.reuters.com/business/wall-st-futures-gain-ai-stocks-extend-recovery-2026-12-01/",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "本紙：12月1日日本市場の大引け",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-01-close/",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "NYSE：2026年の取引日程",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：2026年の休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      }
+    ]
+  }
 ]
