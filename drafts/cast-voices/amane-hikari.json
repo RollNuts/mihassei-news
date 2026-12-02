@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "amane-hikari",
   "name": "天音ひかり",
-  "created_date": "2026-12-01",
+  "created_date": "2026-12-02",
   "source_chat_url": "https://chatgpt.com/c/6af86796-53b4-83ee-98e4-6e5509d8ced6",
   "photo_reference": {
-    "issue_slug": "november-hikari-city-and-pool-013",
-    "cut_id": "10",
-    "image_sha256": "a324465467eed07e29aa9ae057eb2aa963486c2e67958b8589bfefd1da1e57f3"
+    "issue_slug": "november-city-lights-hikari-006",
+    "cut_id": "04",
+    "image_sha256": "6cff85d6482860355defcb90af5cb85d7974f5d4a46437d3b91dfc9c8802c149"
   },
-  "post_text": "12月のライブに向けて、衣装のリボンを結ぶ練習をしたよ。きれいに結べたから外すのが惜しくて、しばらく鏡の前にいた。",
-  "spoken_line": "きれいに結べた！",
+  "post_text": "午後の休憩に温かいミルクを飲んだら、口の上に白いひげができてた。教えてくれるまで普通に話してたの、恥ずかしい！",
+  "spoken_line": "白いひげができてた！",
   "future_idea": null
 }
