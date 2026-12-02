@@ -8382,5 +8382,131 @@
         "checked_on": "2026-12-02"
       }
     ]
+  },
+  {
+    "slug": "2026-12-03-am",
+    "day": "2026-12-03",
+    "slot": "am",
+    "coverage": "investor",
+    "published_at": "2026-12-03T08:29:26+09:00",
+    "title": "米半導体株指数2.59%安、ダウ平均は0.63%高",
+    "summary": "米国2日の取引で半導体株が反落し、ナスダック総合は0.45%安。ダウ平均は上昇し、S&P500は小幅安にとどまった。",
+    "lead": "12月2日の米国株式市場（日本時間3日朝）で、フィラデルフィア半導体株指数は9,626.80ポイントとなり、1日終値比2.59%安でした。ナスダック総合は0.45%安、ダウ平均は0.63%高と、主要指数の方向は分かれました。",
+    "sections": [
+      {
+        "heading": "半導体株は前日の上昇から反落",
+        "paragraphs": [
+          "ナスダック算出の半導体株指数は1日の9,883.19ポイントから256.39ポイント下落しました。ナスダック総合も24,800.05ポイントから24,689.01ポイントへ下落。前日終値を基準に本紙が計算した騰落率では、半導体株指数の下落率がナスダック総合を2.14ポイント上回りました。"
+        ]
+      },
+      {
+        "heading": "ダウ平均は上昇、S&P500は小幅安",
+        "paragraphs": [
+          "ロイターによると、ダウ平均は51,257.32ポイント、S&P500は7,401.26ポイントで終了しました。S&P500のヘルスケア業種指数は1.7%上昇し、同指数の構成銘柄では上昇銘柄数が下落銘柄数の約1.9倍でした。主要指数の下落だけでは市場全体の値動きを捉えきれない取引でした。"
+        ]
+      },
+      {
+        "heading": "東京市場の半導体関連株",
+        "paragraphs": [
+          "2日の東京市場では日経平均が60,632.73円（0.46%高）、日経半導体株指数が1.21%高で引けました。半導体株指数は前引けの4.63%高から上げ幅を縮小しており、3日の寄り付き後は米国の反落を経た半導体関連と他業種の値動きの差が注目点です。米国の2日終値と日本の3日の取引は別の市場日です。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "us-chip-nasdaq-dec2",
+        "kind": "bars",
+        "title": "米半導体株指数とナスダック総合",
+        "note": "米国12月2日通常取引終値（日本時間3日6時）、1日終値比。本紙計算。",
+        "unit": "%",
+        "source_url": "https://indexes.nasdaqomx.com/Index/Overview/SOX",
+        "observed_at": "2026-12-03T06:00:00+09:00",
+        "values": [
+          {
+            "label": "半導体株指数",
+            "value": -2.59,
+            "state": "公開資料から計算"
+          },
+          {
+            "label": "ナスダック総合",
+            "value": -0.45,
+            "state": "公開資料から計算"
+          }
+        ]
+      },
+      {
+        "id": "us-sp-dow-dec2",
+        "kind": "bars",
+        "title": "S&P500とダウ平均",
+        "note": "米国12月2日通常取引終値（日本時間3日6時）、1日終値比。ロイター報道。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/business/nasdaq-futures-slip-ai-rebound-loses-momentum-2026-12-02/",
+        "observed_at": "2026-12-03T06:00:00+09:00",
+        "values": [
+          {
+            "label": "S&P500",
+            "value": -0.04,
+            "state": "実績"
+          },
+          {
+            "label": "ダウ平均",
+            "value": 0.63,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "Nasdaq：12月2日NASDAQ Composite指数値",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/COMP",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "Nasdaq：12月2日PHLX Semiconductor指数値",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/SOX",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "FRED（Nasdaq）：12月1日NASDAQ Composite終値",
+        "url": "https://fred.stlouisfed.org/graph/?graph_id=851514",
+        "published_on": "2026-12-01",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "Reuters：12月2日の米国株式市場終値",
+        "url": "https://www.reuters.com/business/nasdaq-futures-slip-ai-rebound-loses-momentum-2026-12-02/",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "本紙：12月1日の米国指数終値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-02-am/",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "本紙：12月2日東京市場大引け",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-02-close/",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "NYSE：休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      }
+    ]
   }
 ]
