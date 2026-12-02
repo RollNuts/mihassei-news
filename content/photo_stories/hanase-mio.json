@@ -180,6 +180,21 @@
         "cut_id": "10",
         "image_sha256": "b99df3a30074c1f12bebcc95eecd4d41c8bbba399677af72dfcaf819823f3400"
       }
+    },
+    {
+      "id": "hanase-mio-post-20261202121653471000",
+      "model_id": "hanase-mio",
+      "published_at": "2026-12-02T12:16:53.471+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "昼、冬の砂浜を長靴で歩いた。波を避けて大きく跳んだら、片足が砂に埋まった。帰り道は両足の重さが違う気がする。",
+      "source": {
+        "issue_slug": "november-city-evening-mio-012",
+        "cut_id": "02",
+        "image_sha256": "9f1c9a37177dd542b69d000d453d03124bbc456bf4487087fdbd923da90fa543"
+      }
     }
   ]
 }
