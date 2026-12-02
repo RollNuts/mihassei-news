@@ -7975,4 +7975,136 @@
       }
     ]
   }
+ ,
+  {
+    "slug": "2026-12-02-open",
+    "day": "2026-12-02",
+    "slot": "open",
+    "coverage": "investor",
+    "published_at": "2026-12-02T10:08:43+09:00",
+    "title": "日経平均1.76%高、半導体株5.24%高　REITは逆行安",
+    "summary": "2日9時20分の日経平均は61,418.19円。日経半導体株指数は5.24%高。JPXの9時19分更新では非鉄金属が5.52%高、グロース250が2.63%高、東証REIT指数は1.41%安でした。",
+    "lead": "12月2日の東京株式市場で、日経平均は9時20分に前営業日（12月1日）終値比1,062.34円（1.76%）高の61,418.19円となりました。日経半導体株指数は5.24%高と、日経平均を3.48ポイント上回る上昇率です。",
+    "sections": [
+      {
+        "heading": "非鉄金属と電気機器も上昇",
+        "paragraphs": [
+          "日経半導体株指数は9時20分に18,635.49ポイント（928.55ポイント高）。前日の米国市場でもフィラデルフィア半導体株指数が4.7%上昇しており、日米で半導体株の上昇が目立ちます。",
+          "JPXの9時19分更新では非鉄金属が5.52%高、電気機器が3.42%高、機械が2.52%高でした。一方、輸送用機器は0.86%安で、製造業全体が同じ方向に動いているわけではありません。"
+        ]
+      },
+      {
+        "heading": "新興株も上昇、REITは下落",
+        "paragraphs": [
+          "TOPIXは9時19分更新で3,936.54ポイント（31.53ポイント高、0.81%高）。東証グロース市場250指数は695.02ポイント（2.63%高）と、TOPIXより大きく上昇しました。",
+          "東証REIT指数は1,611.73ポイント（1.41%安）。半導体株や新興株が上昇する一方で、不動産投資信託の指数は下落しています。日経とJPXの観測時刻は1分異なり、いずれも2日の取引途中値です。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec2-open",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "2日09時20分の取引途中値、12月1日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-02T09:20:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": 1.76,
+            "state": "実績"
+          },
+          {
+            "label": "日経半導体株",
+            "value": 5.24,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "metal-electronic-dec2-open",
+        "kind": "bars",
+        "title": "非鉄金属と電気機器",
+        "note": "2日09時19分の取引途中値、12月1日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-02T09:19:00+09:00",
+        "values": [
+          {
+            "label": "非鉄金属",
+            "value": 5.52,
+            "state": "実績"
+          },
+          {
+            "label": "電気機器",
+            "value": 3.42,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "growth-reit-dec2-open",
+        "kind": "bars",
+        "title": "グロース250と東証REIT",
+        "note": "2日09時19分の取引途中値、12月1日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-02T09:19:00+09:00",
+        "values": [
+          {
+            "label": "グロース250",
+            "value": 2.63,
+            "state": "実績"
+          },
+          {
+            "label": "東証REIT",
+            "value": -1.41,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：2日9時20分の指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave/index",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：2日9時19分の現物指数値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：現物指数更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "NYSE：休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      },
+      {
+        "title": "本紙2日寄り前：米国1日終値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-02-am/",
+        "published_on": "2026-12-02",
+        "checked_on": "2026-12-02"
+      }
+    ]
+  }
 ]
