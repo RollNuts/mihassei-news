@@ -8604,5 +8604,134 @@
         "checked_on": "2026-12-03"
       }
     ]
+  },
+  {
+    "slug": "2026-12-03-noon",
+    "day": "2026-12-03",
+    "slot": "noon",
+    "coverage": "investor",
+    "published_at": "2026-12-03T13:07:30+09:00",
+    "title": "日経平均1.55%高、半導体株4.62%高に上げ幅拡大",
+    "summary": "3日の後場序盤、日経平均は61,569.66円。半導体株指数の上昇率は朝の2.11%から4.62%へ拡大し、グロース250も2.22%高となった。",
+    "lead": "12月3日の東京株式市場で、日経平均は12時37分時点で61,569.66円となり、2日終値比936.93円（1.55%）高でした。日経半導体株指数は12時36分に4.62%高となり、朝9時33分の2.11%高から上げ幅を拡大しています。",
+    "sections": [
+      {
+        "heading": "半導体株の上昇率が朝の2倍超に",
+        "paragraphs": [
+          "日経半導体株指数は12時36分に18,748.76ポイント（827.78ポイント高）でした。9時33分の18,299.38ポイントから449.38ポイント上昇し、前日終値に対する上昇率は2.51ポイント拡大しました。日経平均も朝の61,048.65円から520円余り上昇しています。"
+        ]
+      },
+      {
+        "heading": "新興株も上昇、REITは小幅安",
+        "paragraphs": [
+          "JPXの12時40分更新の途中値では、TOPIXは3,972.06ポイント（1.40%高）、東証グロース市場250指数は704.60ポイント（2.22%高）でした。東証REIT指数は1,617.69ポイント（0.08%安）と逆方向です。半導体株以外にも上昇は広がっていますが、すべての資産区分が同じ動きをしているわけではありません。いずれも2日終値比で、大引けの値ではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "chip-morning-noon-dec3",
+        "kind": "bars",
+        "title": "半導体株指数の上げ幅拡大",
+        "note": "3日9時33分と12時36分の途中値。いずれも12月2日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-03T12:36:00+09:00",
+        "values": [
+          {
+            "label": "9時33分",
+            "value": 2.11,
+            "state": "実績"
+          },
+          {
+            "label": "12時36分",
+            "value": 4.62,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "nikkei-morning-noon-dec3",
+        "kind": "bars",
+        "title": "日経平均の上げ幅拡大",
+        "note": "3日9時33分と12時37分の途中値。いずれも12月2日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-03T12:37:00+09:00",
+        "values": [
+          {
+            "label": "9時33分",
+            "value": 0.69,
+            "state": "実績"
+          },
+          {
+            "label": "12時37分",
+            "value": 1.55,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "growth-reit-dec3-noon",
+        "kind": "bars",
+        "title": "グロース250と東証REIT",
+        "note": "JPXの3日12時40分更新値。12月2日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-03T12:40:00+09:00",
+        "values": [
+          {
+            "label": "グロース250",
+            "value": 2.22,
+            "state": "実績"
+          },
+          {
+            "label": "東証REIT",
+            "value": -0.08,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：3日12時36〜37分の指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave/index",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "JPX：3日12時40分更新の現物指数値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "JPX：現物指数更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "本紙：3日9時33分の指数値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-03-open/",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "NYSE：取引日程",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      }
+    ]
   }
 ]
