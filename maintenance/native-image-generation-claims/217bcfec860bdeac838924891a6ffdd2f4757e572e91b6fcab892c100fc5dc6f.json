@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "native_image_generation_claim",
+  "status": "reserved_generation_unconfirmed",
+  "repository": "RollNuts/mihassei-news",
+  "identity": "217bcfec860bdeac838924891a6ffdd2f4757e572e91b6fcab892c100fc5dc6f",
+  "slug": "stage-crew-motion-reconstruction-touring-sets",
+  "article_sha256": "a86399c5bd6e12678d28eebab793247de81d17a40ac30632fb9483f6cbe06375",
+  "logical_run_id": "news-photo-v1:a86399c5bd6e12678d28eebab793247de81d17a40ac30632fb9483f6cbe06375",
+  "prompt_sha256": "547eb108af01bef9689971143475f685467f6db4737237c5f677ea744690bdb7",
+  "reserved_at": "2026-12-03T11:07:21.405Z",
+  "baseline": {
+    "commit_sha": "180ffccb87f6d7e7c5d8889f019158f88f988ec7",
+    "tree_sha": "f7722244cfd556c96d3c482f13a96b2841f95d2d",
+    "protected_hashes": {
+      "content/articles.json": "bc5cf846cd2654fbc5284643f68c6e6e4e6db524b745813098202a78753cabb1",
+      "assets/generated/manifest.json": "c6b8be98e011dc0e31804b2efb7427430f6e53ccbf175b2b053f21309194770d",
+      "content/visual_reviews.json": "74c622d8af2ed383a0a89df96e5c442dcc96be51471d5569bec54bdf3a3b199e"
+    }
+  },
+  "transport_preflight": {
+    "kind": "native_image_transport_preflight",
+    "status": "passed",
+    "branch": "native-image-preflight/transport",
+    "commit_sha": "26cf34de89262b2ee8f18c83f3fa5df9a1b8293a",
+    "receipt_path": "maintenance/native-image-preflight/receipt.json",
+    "receipt_sha256": "62d56e08340588ca8e8b02b1d84fde047ab3bfaaf7016039f95dc48ae8eea81f",
+    "observed_at": "2026-12-03T11:06:48.743Z",
+    "route": "PNG data URL in this code runtime to GitHub candidate storage",
+    "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+    "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+  }
+}
