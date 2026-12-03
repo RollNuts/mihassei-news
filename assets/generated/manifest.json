@@ -13242,6 +13242,174 @@
     }
   }
 }
+  ,
+    "closed-restaurant-scent-small-batch-orders": {
+  "article_sha256": "2351f463407986b73aed4356cc8366c98d56b5e78a48eb32b908f44ee87ac540",
+  "bytes": 167715,
+  "generated_at": "2026-12-02T23:12:01.886Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "3e7a246d-a001-4765-bb20-23aa600a7137",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:3e7a246d-a001-4765-bb20-23aa600a7137",
+  "generation_prompt": "Horizontal realistic Japanese newspaper documentary photograph, a retired Japanese male restaurant cook in his early sixties at a simple wooden table in his modest home opening a small plain paper box of incense cones, one unlit cone on a ceramic tray, soft winter morning window light, quiet natural expression, realistic hands and ordinary interior, no readable text, no logos, no collage.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "c597c776e806a06457563537262dd161edccc7c0035cdaa278ffbc5341a47b85",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:ee987a29-c58f-497d-b6b8-6d0071341b31",
+    "instanceID": "xmp:iid:3e7a246d-a001-4765-bb20-23aa600a7137",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          218,
+          92,
+          241,
+          192,
+          2,
+          170,
+          13,
+          38,
+          110,
+          42,
+          43,
+          196,
+          9,
+          241,
+          31,
+          69,
+          42,
+          134,
+          22,
+          178,
+          198,
+          221,
+          107,
+          99,
+          213,
+          20,
+          160,
+          47,
+          228,
+          80,
+          98,
+          227
+        ]
+      },
+      "specVersion": "2.2.0",
+      "org.contentauth.c2pa_rs": "0.79.2"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-12-02T23:11:58.588391283Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-12-02T23:11:58.588392908Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-12-02T23:11:58.585839887Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "88cb773618b7ff4fca93510da3d30661ebb3a3322f55cc66296b2363a31f23aa",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:2351f463407986b73aed4356cc8366c98d56b5e78a48eb32b908f44ee87ac540",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/17afeb4400b2/generated_images as /workspace/scratch/17afeb4400b2/generated_images/exec-e5d0e216-80da-468b-82f1-6dc118e3c4a3.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-12-02T23:12:01.886Z",
+    "bytes": 2594961,
+    "width": 1536,
+    "height": 1024,
+    "caBX_sha256": "205094274c844a6eb65f261f6d5bfbc0be82e612970ee774534c06b75d8172f9",
+    "candidate_branch": "native-image-candidate/closed-restaurant-scent-small-batch-orders/2351f463407986b7-8d7f3f5f81b5",
+    "candidate_commit": "3a0132e17271ec58e94f465773f4fde2ca0f12b4",
+    "receipt_path": "maintenance/native-image-candidates/closed-restaurant-scent-small-batch-orders/receipt.json",
+    "receipt_sha256": "36488d73e83228e7f7174f8582be6711f8ee314c999d77b86d2736aa0a43904e",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/closed-restaurant-scent-small-batch-orders/source.png.part000",
+        "bytes": 524288,
+        "sha256": "21750c8bd7644664e6705b2aa565d4ac929b2b44e7a21babd5b7f3fc0b1611f5",
+        "blob_sha": "caa75bee64a3f05142e0d295003e39eaf673af3e"
+      },
+      {
+        "path": "maintenance/native-image-candidates/closed-restaurant-scent-small-batch-orders/source.png.part001",
+        "bytes": 524288,
+        "sha256": "32566c352850fdd427aadb0f339ee0e1e5864518eefefc8b20c33c6bed38ed3d",
+        "blob_sha": "811bd90cedb82929b875d71c5c6a0e823012c1c7"
+      },
+      {
+        "path": "maintenance/native-image-candidates/closed-restaurant-scent-small-batch-orders/source.png.part002",
+        "bytes": 524288,
+        "sha256": "a455d8f1ae3c98bcdabd5d6de18d6d1c7414e8ef9f685403a385e9e69fde61a4",
+        "blob_sha": "38c5dfc88933669be7b6b63f06d7611f7d2c5554"
+      },
+      {
+        "path": "maintenance/native-image-candidates/closed-restaurant-scent-small-batch-orders/source.png.part003",
+        "bytes": 524288,
+        "sha256": "c399f2706ac924dc2030513618239d170cbfe295c168621685492f1ed13cc2df",
+        "blob_sha": "f0dce01fcde3732367cced1e7125c2bbdc7215a1"
+      },
+      {
+        "path": "maintenance/native-image-candidates/closed-restaurant-scent-small-batch-orders/source.png.part004",
+        "bytes": 497809,
+        "sha256": "ac927902497c67acaea649704e0ccdb1a03ca201602d6a3701143f2a8d9fa184",
+        "blob_sha": "7b7eec84a4d57ea310fea44beff03668ce994d06"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-preflight/transport",
+      "commit_sha": "86d14e2171c5f7027318ab98d3c6d96e23de5139",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "36b13826e428b432bd306da15ce6b30cf171edd77d6fb2b26fa248f83050259c",
+      "observed_at": "2026-12-02T23:10:33.499Z",
+      "route": "PNG data URL in this code runtime to GitHub candidate storage",
+      "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+      "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/fd5a042dac932f2d3b9dc480f7e7e58aad44edbf49bad0d96c4464bdcb9d9a7e",
+      "receipt_path": "maintenance/native-image-generation-claims/fd5a042dac932f2d3b9dc480f7e7e58aad44edbf49bad0d96c4464bdcb9d9a7e.json",
+      "receipt_sha256": "c1c2ec2dd40f9dd379fffd4111759dbd0065d04a822dba526c0a6724144c9a5e",
+      "commit_sha": "8dfb2d3746fb1e1754ac5275174542b8afba4f28"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {
