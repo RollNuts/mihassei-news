@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "tsukishiro-rena",
   "name": "月城れな",
-  "created_date": "2026-12-02",
+  "created_date": "2026-12-03",
   "source_chat_url": "https://chatgpt.com/c/6af8675f-49b8-83e8-881e-b31a8ee1f481",
   "photo_reference": {
-    "issue_slug": "november-sea-and-city-rena-003",
-    "cut_id": "01",
-    "image_sha256": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313"
+    "issue_slug": "november-city-pause-rena-008",
+    "cut_id": "04",
+    "image_sha256": "277d9413c29aa3618e45c7c049168bc30e905f97599a9350187aab9570c01ef3"
   },
-  "post_text": "帰りに手袋を買った。試着ではぴったりだったのに、家の鍵を出すときだけ不器用になる。明日は片方だけ外そう。",
+  "post_text": "帰宅してレコードをかけた。暖房の音が気になって一度止めたら、今度は部屋が静かすぎる。結局、両方つけた。",
   "spoken_line": null,
   "future_idea": null
 }
