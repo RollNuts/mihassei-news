@@ -8733,5 +8733,146 @@
         "checked_on": "2026-12-03"
       }
     ]
+  },
+  {
+    "slug": "2026-12-03-close",
+    "day": "2026-12-03",
+    "slot": "close",
+    "coverage": "investor",
+    "published_at": "2026-12-03T16:16:59+09:00",
+    "title": "日経平均1.61%高で終了、半導体株指数は5.11%高",
+    "summary": "3日の東京株式市場で日経平均は61,609.90円で取引を終えた。半導体株指数は5.11%高。JPXの15時32分更新値では非鉄金属が7.24%高、グロース250も3.88%高となった。",
+    "lead": "12月3日の日経平均は61,609.90円で取引を終え、2日終値比977.17円（1.61%）上昇しました。日経半導体株指数は15時30分に5.11%高となり、後場序盤の4.62%高からさらに上げ幅を広げました。",
+    "sections": [
+      {
+        "heading": "日経平均は一時61,773円、半導体株は5%超上昇",
+        "paragraphs": [
+          "日経平均は60,832.90円で始まり、14時02分に61,773.01円まで上昇しました。大引けはこの高値を163.11円下回ったものの、前日終値の60,632.73円を大きく上回りました。日経半導体株指数は18,837.40ポイント（916.42ポイント高）で、日経平均との上昇率の差は3.50ポイントでした。"
+        ]
+      },
+      {
+        "heading": "非鉄金属と電気機器が大幅高",
+        "paragraphs": [
+          "JPXの15時32分更新の公表値では、非鉄金属が7.24%高、電気機器が4.09%高、機械が2.91%高でした。一方、その他製品は1.06%安。半導体株だけでなく素材や機械の業種指数も上昇しましたが、すべての業種が買われたわけではありません。"
+        ]
+      },
+      {
+        "heading": "新興株の上昇も拡大、REITは小幅高へ",
+        "paragraphs": [
+          "同じJPX更新値でTOPIXは3,983.92ポイント（1.71%高）、東証グロース市場250指数は716.06ポイント（3.88%高）、東証REIT指数は1,621.20ポイント（0.14%高）でした。グロース250は12時40分更新時の2.22%高から上げ幅を拡大し、REITも同時点の0.08%安から小幅高に転じました。JPXの数値は15時32分更新時に表示された値で、確定終値とは区別しています。いずれも2日終値比です。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec3-close",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数の騰落率",
+        "note": "3日大引けの日経平均と15時30分の半導体株指数。2日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-03T15:30:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": 1.61,
+            "state": "実績"
+          },
+          {
+            "label": "半導体株指数",
+            "value": 5.11,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "nonferrous-other-dec3-close",
+        "kind": "bars",
+        "title": "非鉄金属とその他製品の明暗",
+        "note": "JPXの3日15時32分更新表示値。2日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-03T15:32:00+09:00",
+        "values": [
+          {
+            "label": "非鉄金属",
+            "value": 7.24,
+            "state": "実績"
+          },
+          {
+            "label": "その他製品",
+            "value": -1.06,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "topix-growth-dec3-close",
+        "kind": "bars",
+        "title": "TOPIXとグロース250の上昇率",
+        "note": "JPXの3日15時32分更新表示値。2日終値比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-03T15:32:00+09:00",
+        "values": [
+          {
+            "label": "TOPIX",
+            "value": 1.71,
+            "state": "実績"
+          },
+          {
+            "label": "グロース250",
+            "value": 3.88,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：3日大引けと15時30分の指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave/index",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "日経平均プロフィル：3日の始値・高値・安値と大引け",
+        "url": "https://indexes.nikkei.co.jp/nkave/index/profile?idx=nk225",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "JPX：3日15時32分更新の現物指数値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "JPX：現物指数更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "本紙：3日後場序盤の観測値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-03-noon/",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "NYSE：取引日程",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      }
+    ]
   }
 ]
