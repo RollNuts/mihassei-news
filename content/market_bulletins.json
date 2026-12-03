@@ -8508,5 +8508,101 @@
         "checked_on": "2026-12-03"
       }
     ]
+  },
+  {
+    "slug": "2026-12-03-open",
+    "day": "2026-12-03",
+    "slot": "open",
+    "coverage": "investor",
+    "published_at": "2026-12-03T10:19:41+09:00",
+    "title": "日経平均0.69%高、半導体株指数は2.11%高",
+    "summary": "3日9時33分の日経平均は61,048.65円。米半導体株が前夜に反落した一方、東京の半導体株指数は上昇し、JPX日経400や中小型株指数もプラスだった。",
+    "lead": "12月3日の東京株式市場で、日経平均は9時33分時点で61,048.65円となり、2日終値比415.92円（0.69%）上昇しました。日経半導体株指数は同時点で2.11%高と、日経平均を上回っています。",
+    "sections": [
+      {
+        "heading": "米国の半導体株安に対し東京では上昇",
+        "paragraphs": [
+          "日経半導体株指数は18,299.38ポイント（378.40ポイント高）でした。米国2日のフィラデルフィア半導体株指数は2.59%安で引けており、東京市場の3日朝の値動きは逆方向です。市場日も構成銘柄も異なるため、両指数の差だけで売買の原因は特定できません。"
+        ]
+      },
+      {
+        "heading": "中小型株にも上昇",
+        "paragraphs": [
+          "同じ9時33分のJPX日経インデックス400は36,033.08ポイント（0.88%高）、JPX日経中小型株指数は25,581.91ポイント（0.69%高）でした。半導体株の上昇率が目立つものの、これらの指数もプラスで、半導体だけが上昇しているわけではありません。各指数は2日終値比の途中値です。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec3-open",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "3日9時33分の途中値、12月2日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-03T09:33:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": 0.69,
+            "state": "実績"
+          },
+          {
+            "label": "日経半導体株",
+            "value": 2.11,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "jpx400-mid-small-dec3-open",
+        "kind": "bars",
+        "title": "JPX日経400と中小型株",
+        "note": "3日9時33分の途中値、12月2日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-03T09:33:00+09:00",
+        "values": [
+          {
+            "label": "JPX日経400",
+            "value": 0.88,
+            "state": "実績"
+          },
+          {
+            "label": "JPX日経中小型株",
+            "value": 0.69,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：3日9時33分の指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave/index",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "本紙：米国2日終値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-03-am/",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      },
+      {
+        "title": "NYSE：取引日程",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-03"
+      }
+    ]
   }
 ]
