@@ -8875,4 +8875,131 @@
       }
     ]
   }
+,
+  {
+    "slug": "2026-12-04-am",
+    "day": "2026-12-04",
+    "slot": "am",
+    "coverage": "investor",
+    "published_at": "2026-12-04T08:29:45+09:00",
+    "title": "米半導体株指数3.90%高、ダウ平均は0.20%安",
+    "summary": "米国3日の取引で半導体株指数が1万ポイントを回復。ナスダック総合は0.34%高、ダウ平均は0.20%安となり、主要指数の方向は分かれた。",
+    "lead": "12月3日の米国株式市場（日本時間4日朝）で、フィラデルフィア半導体株指数は10,002.29ポイントで取引を終え、2日終値比3.90%上昇しました。ナスダック総合は0.34%高、S&P500は0.06%高、ダウ平均は0.20%安でした。",
+    "sections": [
+      {
+        "heading": "半導体株指数が1万ポイントを回復",
+        "paragraphs": [
+          "ナスダック算出の半導体株指数は2日の9,626.80ポイントから10,002.29ポイントへ375.49ポイント上昇しました。ナスダック総合は24,689.01ポイントから24,773.02ポイントへ上昇。前日終値から本紙が計算した騰落率の差は3.56ポイントで、半導体株指数の上昇が際立ちました。"
+        ]
+      },
+      {
+        "heading": "大型株全体の上昇は小幅",
+        "paragraphs": [
+          "S&P500は7,405.98ポイント、ダウ平均は51,156.87ポイントで終了しました。AP通信によれば、小型株のラッセル2000も2,778.70ポイント（約0.1%安）でした。半導体株の反発に対し、大型株全体や小型株の指数は小動きで、米国株全体が一様に上昇したわけではありません。"
+        ]
+      },
+      {
+        "heading": "東京市場では半導体株が前日に大幅高",
+        "paragraphs": [
+          "3日の東京市場では日経平均が61,609.90円（1.61%高）、日経半導体株指数が5.11%高で終了しました。4日の東京市場では、すでに大幅に上昇した半導体関連と、それ以外の業種の値動きに注目したいところです。米国3日終値は日本時間4日6時の値であり、日本の4日の株価ではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "us-chip-nasdaq-dec3",
+        "kind": "bars",
+        "title": "米半導体株指数とナスダック総合",
+        "note": "米国12月3日通常取引終値（日本時間4日6時）、2日終値比。本紙計算。",
+        "unit": "%",
+        "source_url": "https://indexes.nasdaqomx.com/Index/Overview/SOX",
+        "observed_at": "2026-12-04T06:00:00+09:00",
+        "values": [
+          {
+            "label": "半導体株指数",
+            "value": 3.9,
+            "state": "公開資料から計算"
+          },
+          {
+            "label": "ナスダック総合",
+            "value": 0.34,
+            "state": "公開資料から計算"
+          }
+        ]
+      },
+      {
+        "id": "us-sp-dow-dec3",
+        "kind": "bars",
+        "title": "S&P500とダウ平均",
+        "note": "米国12月3日通常取引終値（日本時間4日6時）、2日終値比。ロイター報道。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/business/wall-st-futures-fall-investors-await-huangs-senate-hearing-2026-12-03/",
+        "observed_at": "2026-12-04T06:00:00+09:00",
+        "values": [
+          {
+            "label": "S&P500",
+            "value": 0.06,
+            "state": "実績"
+          },
+          {
+            "label": "ダウ平均",
+            "value": -0.2,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "Nasdaq：12月3日PHLX Semiconductor指数値",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/SOX",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "Nasdaq：12月3日NASDAQ Composite指数値",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/COMP",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "Reuters：12月3日の米国株式市場終値",
+        "url": "https://www.reuters.com/business/wall-st-futures-fall-investors-await-huangs-senate-hearing-2026-12-03/",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "AP通信：12月3日の米国主要指数終値",
+        "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "本紙：12月2日の米国指数終値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-03-am/",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "本紙：12月3日東京市場大引け",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-03-close/",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "NYSE：休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      }
+    ]
+  }
 ]
