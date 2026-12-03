@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "native_image_generation_claim",
+  "status": "reserved_generation_unconfirmed",
+  "repository": "RollNuts/mihassei-news",
+  "identity": "a1c6ae0151b51cc2a87da6f0f2eb6e16278de78b0402442236736f8f5212145a",
+  "slug": "port-shared-flood-defense-small-warehouse-gate",
+  "article_sha256": "c0069a86351b3c7e2d84a3b60e6ca178614abccc09e3aca42587db0feec01df3",
+  "logical_run_id": "news-photo-v1:c0069a86351b3c7e2d84a3b60e6ca178614abccc09e3aca42587db0feec01df3",
+  "prompt_sha256": "7e9e150645355c0d317368bf8c837b712d4def09e616c9ccdb559576b926640b",
+  "reserved_at": "2026-12-03T23:10:12.816Z",
+  "baseline": {
+    "commit_sha": "93ecdff4efb863e9a45f955270e5e46bc02861fd",
+    "tree_sha": "2612365310c774b55912e87ab8ad9b72c29d53fa",
+    "protected_hashes": {
+      "content/articles.json": "8725877e789f458d73d2e9ce5482b0401c7ff54c7032bb6eb517a516937246ed",
+      "assets/generated/manifest.json": "a60f41838c67dd1e1fb6056266345c7a3f65699a71980c4b977b84f3df6c746c",
+      "content/visual_reviews.json": "c15fdc713d7183559ce6fa3270590a52dad07caaafd6cfcc2d7cf0342b253408"
+    }
+  },
+  "transport_preflight": {
+    "kind": "native_image_transport_preflight",
+    "status": "passed",
+    "branch": "native-image-preflight/transport",
+    "commit_sha": "62a5a150cb1a7b62918fab045bcae140b0033957",
+    "receipt_path": "maintenance/native-image-preflight/receipt.json",
+    "receipt_sha256": "dbc22ae78bae5fdc4bafd19a51cd229260b1e956f255e6cab530477e33ad76f3",
+    "observed_at": "2026-12-03T23:09:45.766Z",
+    "route": "PNG data URL in this code runtime to GitHub candidate storage",
+    "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+    "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+  }
+}
