@@ -210,6 +210,21 @@
         "cut_id": "01",
         "image_sha256": "b5705a94502fa6456be88adf9313c6f5200ea1974fcc664ec932257a07af8705"
       }
+    },
+    {
+      "id": "shiramine-yuki-post-20261203181550348000",
+      "model_id": "shiramine-yuki",
+      "published_at": "2026-12-03T18:15:50.348+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "川沿いを歩いた帰りに、手袋の片方に小さな葉がついていました。宿の机に置いて、冷えた手をお湯で温めています。",
+      "source": {
+        "issue_slug": "november-warm-water-and-riverside-yuki-009",
+        "cut_id": "06",
+        "image_sha256": "e5d466ee018a36990b432f126bc538d386939988a3961a663714233e57490219"
+      }
     }
   ]
 }
