@@ -210,6 +210,21 @@
         "cut_id": "08",
         "image_sha256": "79a3cf4b2b8dc464511f6918c80f23c4efb3deaa356daefade8f02542f6011fc"
       }
+    },
+    {
+      "id": "kiritani-sumire-post-20261203142829713000",
+      "model_id": "kiritani-sumire",
+      "published_at": "2026-12-03T14:28:29.713+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "午後の休憩にコーヒーを淹れた。白いカップに深い赤の小皿を合わせたら、いつもの机が少しだけクリスマスらしくなった。",
+      "source": {
+        "issue_slug": "november-favorite-colors-sumire-007",
+        "cut_id": "01",
+        "image_sha256": "b666b4105c64ce01b80cae435ad98fb35f076e6b5d3f0619a33ab735995b68cc"
+      }
     }
   ]
 }
