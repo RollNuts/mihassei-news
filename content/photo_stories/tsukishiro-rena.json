@@ -210,6 +210,21 @@
         "cut_id": "01",
         "image_sha256": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313"
       }
+    },
+    {
+      "id": "tsukishiro-rena-post-20261203204353134000",
+      "model_id": "tsukishiro-rena",
+      "published_at": "2026-12-03T20:43:53.134+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "帰宅してレコードをかけた。暖房の音が気になって一度止めたら、今度は部屋が静かすぎる。結局、両方つけた。",
+      "source": {
+        "issue_slug": "november-city-pause-rena-008",
+        "cut_id": "04",
+        "image_sha256": "277d9413c29aa3618e45c7c049168bc30e905f97599a9350187aab9570c01ef3"
+      }
     }
   ]
 }
