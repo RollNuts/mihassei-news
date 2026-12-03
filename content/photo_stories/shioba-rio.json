@@ -210,6 +210,21 @@
         "cut_id": "10",
         "image_sha256": "76775ea7ba45066c0aea1cd5071fa464645dcbc88306039581fbcd8a0ba04ff3"
       }
+    },
+    {
+      "id": "shioba-rio-post-20261203091250272000",
+      "model_id": "shioba-rio",
+      "published_at": "2026-12-03T09:12:50.272+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "取材の合間に窓際の席でひと休み。冬の日差しが思ったより暖かく、次の集合時間までコートを脱いで過ごしました。",
+      "source": {
+        "issue_slug": "november-off-clock-rio-002",
+        "cut_id": "01",
+        "image_sha256": "101edc530c7f6321b70369f60cfe282aa9304283c84b767c38f47cf29168f1a4"
+      }
     }
   ]
 }
