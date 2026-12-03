@@ -67,6 +67,7 @@
   },
   {
     "slug": "closed-restaurant-scent-small-batch-orders",
+    "broadcast_feature": true,
     "category": "経済",
     "flash": "閉店後も売れる店の香り",
     "art": "generic",
