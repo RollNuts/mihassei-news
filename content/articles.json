@@ -1,5 +1,71 @@
 [
   {
+    "slug": "port-shared-flood-defense-small-warehouse-gate",
+    "category": "政治",
+    "flash": "港の防潮設備を共同で整備",
+    "art": "generic",
+    "fiction_company": "汐梁市・汐梁港・舟縁倉庫・沖継物流（架空）",
+    "fiction_at": "2031-12-04T08:09:00+09:00",
+    "published_at": "2026-12-04T08:09:00+09:00",
+    "publication_slot": "2026-12-04T07:30:00+09:00",
+    "title": "市、小さな倉庫の敷地に共同防潮壁　大手物流会社が建設費を多く負担",
+    "summary": "2031年、汐梁市が港の企業を個別に守る防潮設備から、複数の敷地を一続きに守る方式に切り替えた。大手物流会社は小さな倉庫会社の敷地を借りなければ自社の倉庫も守れないため、共同防潮壁の建設費を多く負担する契約を結んだ。",
+    "paragraphs": [
+      "汐梁港の小さな倉庫会社、舟縁倉庫の敷地で、社員が新しい防潮壁の門を開いた。隣接する沖継物流の大型トラックが、これまで自社にはなかった海側の出入り口から荷物を積みに来た。新しい門と壁は舟縁倉庫の土地にあるが、建設費の多くを支払ったのは隣の沖継物流だ。",
+      "汐梁市は港の管理者として、海面上昇や高潮に備えた港内の防護計画を今年更新した。2025年に港湾の官民が共同で防護計画を作る制度が設けられてから、港の水害予測を企業間で共有し、一つの敷地だけでは防げない浸水を調べる取り組みが進んだ。汐梁港では、個々の建物を囲う壁ではなく、隣り合う施設の海側に一続きの壁を建てる方針を選んだ。",
+      "沖継物流は自社の敷地だけを高い壁で囲む案を持っていた。しかし、隣の舟縁倉庫を通る低い荷役道路から水が回り込むおそれがあり、道路を含めて守るには舟縁倉庫の土地が必要だった。舟縁倉庫には大規模な壁を建てる資金がなく、共同工事の計画にも当初は反対していた。壁を置けば荷物を積む場所が減るからだ。",
+      "市は両社と協議し、壁の位置を海側へ寄せ、舟縁倉庫に残る荷役場所と共同の通行口を確保した。沖継物流は、単独で高い壁を建てる場合の費用と、浸水で物流が止まる損失を見積もった。その上で建設費の多くを負担し、舟縁倉庫は土地の使用を認めることにした。市は公道と接する部分の工事費を負担し、設備の維持管理費や門の閉鎖手順も協定に定めた。",
+      "海側の門は、平常時だけ両社の車両が使える。高潮の警戒時は荷役を中止し、港の管理者の指示に従って訓練を受けた両社の担当者が閉鎖する。共同の壁で防げる水位には限界があり、従業員の避難と倉庫の浸水対策も従来通り必要だ。完成後の訓練では、両社の車両がすべて退避してから門を閉じ、閉鎖状態を市へ報告した。",
+      "平時には新しい出入り口が近隣の荷物を扱う共同集荷にも使われるようになった。小口の荷物を運ぶ舟縁倉庫は、沖継物流の大型便に合わせて集荷を引き受ける契約も結んだ。以前は大手から仕事を受けるために営業へ出向いていた舟縁倉庫だったが、今朝は沖継物流の配車担当が次の便で預ける荷物の一覧を持って、舟縁倉庫の事務所に来た。"
+    ],
+    "source": {
+      "kind": "国土交通省の公式発表",
+      "publisher": "国土交通省",
+      "published_at": "2026-12-03T00:00:00+09:00",
+      "url": "https://www.mlit.go.jp/report/press/port07_hh_000275.html",
+      "topic": "2026年12月3日、国土交通省が港湾の協働防護計画作成ガイドライン等の見直しに向けた検討委員会を12月7日に開催すると発表した。協働防護の枠組みは2025年4月に港湾法へ位置付けられた。2031年の汐梁市の計画、壁の設計、企業間協定・集荷契約は創作。"
+    },
+    "scene_prompt": "Horizontal 16:9 realistic Japanese documentary newspaper photograph at a fictional working cargo port, a small warehouse beside a much larger logistics warehouse behind a continuous concrete coastal flood barrier, an open engineered floodgate for vehicles on a dry normal working morning, a plain unbranded freight truck passing through at low speed, adult warehouse worker in safety vest standing off the vehicle lane, natural winter daylight, no readable text, no logos, no disaster imagery.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "防災",
+      "物流"
+    ],
+    "satire_tags": [],
+    "x_tags": [
+      "港湾",
+      "防災"
+    ],
+    "x_tickers": [],
+    "reader_interest": "general_society",
+    "editorial_lane": "social_life",
+    "editorial_form": "policy_announcement",
+    "editorial_tone": "plausible_future",
+    "editorial_payoff": "action",
+    "editorial_signature": {
+      "present": "港湾法に協働防護が位置付けられ国土交通省が官民共同の防護計画ガイドラインの見直しを検討",
+      "target": "自治体が企業の敷地をまたぐ一続きの防潮設備を共同で整備する制度",
+      "action": "市が共同の壁と通行口を計画し大手物流会社が小さな倉庫会社の土地の使用と引き換えに建設費の多くを負担する",
+      "outcome": "小さな倉庫の土地に共同防潮壁と出入り口が完成し大手の便へ小口荷物を集める契約も結ばれる"
+    },
+    "reader_clarity": {
+      "who": "大手物流会社",
+      "action": "小さな倉庫会社の敷地に共同防潮壁を整備する費用を多く負担する",
+      "oddity": "自社だけを守れない大手が小さな倉庫会社の土地を必要とし、協定を結んで共同防護と集荷を始める"
+    },
+    "behavior_basis": {
+      "motive": "大手物流会社は港の浸水による物流停止を減らし小さな倉庫会社は荷役場所を残したい",
+      "ordinary_alternative": "沖継物流が自社の土地だけを高い壁で囲う",
+      "why_not": "低い隣接道路から浸水するおそれがあるため市と隣の会社が共同で防護する必要がある",
+      "evidence_quote": "しかし、隣の舟縁倉庫を通る低い荷役道路から水が回り込むおそれがあり、道路を含めて守るには舟縁倉庫の土地が必要だった。"
+    },
+    "plausibility_basis": {
+      "present_signal": "2025年に港湾の協働防護が法制度化され2026年12月にガイドライン見直しの検討が発表された",
+      "continuation_force": "官民による浸水リスク共有や共同計画が進み施設ごとの工事を越えて土地利用と費用負担の協定を結ぶ港が現れる",
+      "future_result": "小規模な倉庫の土地を含む防潮壁を共同整備し大手が多くの建設費を負担することで隣接企業の荷役協力にもつながる"
+    }
+  },
+  {
     "slug": "stage-crew-motion-reconstruction-touring-sets",
     "category": "技術",
     "flash": "舞台裏の動きから大道具を設計",
@@ -67,6 +133,7 @@
   },
   {
     "slug": "closed-restaurant-scent-small-batch-orders",
+    "broadcast_feature": true,
     "category": "経済",
     "flash": "閉店後も売れる店の香り",
     "art": "generic",

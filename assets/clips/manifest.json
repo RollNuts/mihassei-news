@@ -299,6 +299,19 @@
       "fps": 24,
       "duration_ms": 12000,
       "created_at": "2026-12-02T05:38:09.071932+00:00"
+    },
+    "closed-restaurant-scent-small-batch-orders": {
+      "origin": "verified-still-motion",
+      "motion_style_version": 3,
+      "article_sha256": "2351f463407986b73aed4356cc8366c98d56b5e78a48eb32b908f44ee87ac540",
+      "image_sha256": "c597c776e806a06457563537262dd161edccc7c0035cdaa278ffbc5341a47b85",
+      "sha256": "c31528f90977995caa3ad91fb133897b554209f0d99ebb04c430e9c83c020ca5",
+      "bytes": 128785,
+      "width": 640,
+      "height": 360,
+      "fps": 24,
+      "duration_ms": 12000,
+      "created_at": "2026-12-03T21:04:37.872638+00:00"
     }
   }
 }

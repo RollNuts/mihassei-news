@@ -13410,6 +13410,174 @@
     }
   }
 }
+  ,
+    "stage-crew-motion-reconstruction-touring-sets": {
+  "article_sha256": "a86399c5bd6e12678d28eebab793247de81d17a40ac30632fb9483f6cbe06375",
+  "bytes": 176402,
+  "generated_at": "2026-12-03T11:08:27.806Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "96d355d1-322d-44a7-b3d6-8855c71970f7",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:96d355d1-322d-44a7-b3d6-8855c71970f7",
+  "generation_prompt": "Horizontal realistic Japanese documentary newspaper photograph backstage at a modest theater, two adult stagehands in dark work clothes maneuvering a large lightweight wooden scenic window frame around a taped narrow corner on a rehearsal floor, one wearing a small head-mounted camera, stage manager watching from a safe distance, ordinary theatrical lighting, no readable text or logos, no collage.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "fb546affe726ac6faf6352461fbca80618a7e311dad97dfe585777340d5ad765",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:49cdf9af-7204-4b71-9406-552bcbbd1f50",
+    "instanceID": "xmp:iid:96d355d1-322d-44a7-b3d6-8855c71970f7",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          42,
+          179,
+          138,
+          61,
+          58,
+          108,
+          105,
+          144,
+          80,
+          158,
+          244,
+          63,
+          215,
+          116,
+          96,
+          253,
+          23,
+          78,
+          127,
+          135,
+          222,
+          241,
+          215,
+          158,
+          224,
+          32,
+          222,
+          112,
+          147,
+          100,
+          27,
+          131
+        ]
+      },
+      "specVersion": "2.2.0",
+      "org.contentauth.c2pa_rs": "0.79.2"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-12-03T11:08:24.256188857Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-12-03T11:08:24.256190489Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-12-03T11:08:24.255740141Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "863c9ff1cfbef0946357ea9970625550a43a209fa55819c632d18e5e5492dd13",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:a86399c5bd6e12678d28eebab793247de81d17a40ac30632fb9483f6cbe06375",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/a2b3382469b0/generated_images as /workspace/scratch/a2b3382469b0/generated_images/exec-21976e58-3c73-4f52-a9f3-a1623c74e6c5.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-12-03T11:08:27.806Z",
+    "bytes": 2492017,
+    "width": 1536,
+    "height": 1024,
+    "caBX_sha256": "80c90cda90e4c9c80e62d58edb0a6cf07944fcc4ca64c9e1e24b8bfc92be088a",
+    "candidate_branch": "native-image-candidate/stage-crew-motion-reconstruction-touring-sets/a86399c5bd6e1267-99ecefbd98dd",
+    "candidate_commit": "05bf7c9a8ae9315dae89d6aa0d3bb89d290b20f1",
+    "receipt_path": "maintenance/native-image-candidates/stage-crew-motion-reconstruction-touring-sets/receipt.json",
+    "receipt_sha256": "42a7743a73cbd397647950ecd8ea74a74f4d0ff3d772cbb21983bfe5f5747835",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/stage-crew-motion-reconstruction-touring-sets/source.png.part000",
+        "bytes": 524288,
+        "sha256": "5813bffed2f7d62da6bf65bd1edc0a80404ada569172ab471ee5b01ec443ce64",
+        "blob_sha": "e2123311030cfd3742f5a5b2f8282d7b3603bdad"
+      },
+      {
+        "path": "maintenance/native-image-candidates/stage-crew-motion-reconstruction-touring-sets/source.png.part001",
+        "bytes": 524288,
+        "sha256": "f4495456631e38785464019678bdc0fc7ab47862740b30cc1d00662192057b0a",
+        "blob_sha": "4ede44e05a51b71ca27ac79e9b8abe013b9ea110"
+      },
+      {
+        "path": "maintenance/native-image-candidates/stage-crew-motion-reconstruction-touring-sets/source.png.part002",
+        "bytes": 524288,
+        "sha256": "7b438d6eb78d9ae525f7806328f453dcdd813048369209aad1d21a9b37a71606",
+        "blob_sha": "9060b35ebfb9c1977758ed5d6c930c2dc9feea62"
+      },
+      {
+        "path": "maintenance/native-image-candidates/stage-crew-motion-reconstruction-touring-sets/source.png.part003",
+        "bytes": 524288,
+        "sha256": "648b6604b3cdd6760097f5674f59748539d02dbb4329d8180e9acf5ab549e7ef",
+        "blob_sha": "8d37dfbad6b36b7ce1fb116e102d2676ecef3886"
+      },
+      {
+        "path": "maintenance/native-image-candidates/stage-crew-motion-reconstruction-touring-sets/source.png.part004",
+        "bytes": 394865,
+        "sha256": "0d43b633ef21129b7f6dab89cdb9f2d2fd4ad186cb3fc440ecbe2f571eca7792",
+        "blob_sha": "315948f0a482e05657f4f8a16e5cf2031c348809"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-preflight/transport",
+      "commit_sha": "26cf34de89262b2ee8f18c83f3fa5df9a1b8293a",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "62d56e08340588ca8e8b02b1d84fde047ab3bfaaf7016039f95dc48ae8eea81f",
+      "observed_at": "2026-12-03T11:06:48.743Z",
+      "route": "PNG data URL in this code runtime to GitHub candidate storage",
+      "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+      "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/217bcfec860bdeac838924891a6ffdd2f4757e572e91b6fcab892c100fc5dc6f",
+      "receipt_path": "maintenance/native-image-generation-claims/217bcfec860bdeac838924891a6ffdd2f4757e572e91b6fcab892c100fc5dc6f.json",
+      "receipt_sha256": "068fc85b891fe2deb6a64b473bf8812d31ac96b68f2cb1ff8e81186434e20545",
+      "commit_sha": "33de70add99cfbf7e887f49bad20a21080f9fda9"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {
