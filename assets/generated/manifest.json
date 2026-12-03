@@ -13578,6 +13578,180 @@
     }
   }
 }
+  ,
+    "port-shared-flood-defense-small-warehouse-gate": {
+  "article_sha256": "c0069a86351b3c7e2d84a3b60e6ca178614abccc09e3aca42587db0feec01df3",
+  "bytes": 197014,
+  "generated_at": "2026-12-03T23:10:55.567Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "5ca1644e-6f1e-4db7-b8cc-dfe3c0b9244d",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:5ca1644e-6f1e-4db7-b8cc-dfe3c0b9244d",
+  "generation_prompt": "Horizontal 16:9 realistic Japanese documentary newspaper photograph at a fictional working cargo port, a small warehouse beside a much larger logistics warehouse behind a continuous concrete coastal flood barrier, an open engineered floodgate for vehicles on a dry normal working morning, a plain unbranded freight truck passing through at low speed, adult warehouse worker in safety vest standing off the vehicle lane, natural winter daylight, no readable text, no logos, no disaster imagery.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "400c3120bf6fe9f953632bf0eb6e8f28f26a06860908f43773cab066e88618b6",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:42693f4a-8a2d-4ffa-a23f-dca327c0132c",
+    "instanceID": "xmp:iid:5ca1644e-6f1e-4db7-b8cc-dfe3c0b9244d",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          205,
+          79,
+          84,
+          67,
+          161,
+          174,
+          75,
+          28,
+          75,
+          28,
+          30,
+          198,
+          135,
+          68,
+          211,
+          65,
+          222,
+          20,
+          183,
+          81,
+          195,
+          79,
+          238,
+          227,
+          140,
+          36,
+          188,
+          211,
+          144,
+          21,
+          208,
+          166
+        ]
+      },
+      "specVersion": "2.2.0",
+      "org.contentauth.c2pa_rs": "0.79.2"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-12-03T23:10:54.133961524Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-12-03T23:10:54.133964829Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-12-03T23:10:54.131416084Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "6a4facc645524605a3126e5661b27cdd69e3fb841eed7de9215bd0ac175fb32c",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:c0069a86351b3c7e2d84a3b60e6ca178614abccc09e3aca42587db0feec01df3",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/6c46947dd5c9/generated_images as /workspace/scratch/6c46947dd5c9/generated_images/exec-5ba424b3-769e-48b3-8997-9da47574c15d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-12-03T23:10:55.567Z",
+    "bytes": 2637719,
+    "width": 1672,
+    "height": 941,
+    "caBX_sha256": "990911b1c3b28226f2dac993a5c21a62328010d28d4db58157cbc7a6c29b7ef9",
+    "candidate_branch": "native-image-candidate/port-shared-flood-defense-small-warehouse-gate/c0069a86351b3c7e-ba0ccb999df3",
+    "candidate_commit": "ea4231ba553159441d9ce6749575ac0912e14a65",
+    "receipt_path": "maintenance/native-image-candidates/port-shared-flood-defense-small-warehouse-gate/receipt.json",
+    "receipt_sha256": "4a9aef696cd7370b3901676df43057bf32939040963c263216d2ed4f251d5c38",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/port-shared-flood-defense-small-warehouse-gate/source.png.part000",
+        "bytes": 524288,
+        "sha256": "ba6858ea6558e67ea1ffbd9119d8cad8974aae5dbd52d3daf771325fb4080bc3",
+        "blob_sha": "3af99ed4a7fa313dc04a63ca8df9d20b81c31ea7"
+      },
+      {
+        "path": "maintenance/native-image-candidates/port-shared-flood-defense-small-warehouse-gate/source.png.part001",
+        "bytes": 524288,
+        "sha256": "ca2d88a3cf582b9aaa9727073d2490c16e026488d585b9def10157c16a2cd465",
+        "blob_sha": "1d1d4eb9019d2a1bd7b188a4ed50902de732f30b"
+      },
+      {
+        "path": "maintenance/native-image-candidates/port-shared-flood-defense-small-warehouse-gate/source.png.part002",
+        "bytes": 524288,
+        "sha256": "62741fecb1aceb409c9e7f1ac4973379bf34413e049014cb3e373915a26fcb1c",
+        "blob_sha": "e53771181f35c9ecbfece6008a822983ff497c50"
+      },
+      {
+        "path": "maintenance/native-image-candidates/port-shared-flood-defense-small-warehouse-gate/source.png.part003",
+        "bytes": 524288,
+        "sha256": "0b9c49f38b91f72e34ec88f7deb66f2186eafdb4ab7dcdf37b8e2d6b6bab2036",
+        "blob_sha": "95cc844dc1a93d1a07139c7728100f63d4abd2bd"
+      },
+      {
+        "path": "maintenance/native-image-candidates/port-shared-flood-defense-small-warehouse-gate/source.png.part004",
+        "bytes": 524288,
+        "sha256": "28e79b808dda667779801b5ee7738cd94f7b081f55a6d79b95b9424ecea49f48",
+        "blob_sha": "61a00c342586d847d344145c2576c79a904e32c1"
+      },
+      {
+        "path": "maintenance/native-image-candidates/port-shared-flood-defense-small-warehouse-gate/source.png.part005",
+        "bytes": 16279,
+        "sha256": "fe5d4731cb2a4d10d692520bb602be5f686719b68d33f2b2ac1f31f6b592de20",
+        "blob_sha": "d6ce10bbd50d4b6e4a65dc97f23a33ef0044cfd3"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-preflight/transport",
+      "commit_sha": "62a5a150cb1a7b62918fab045bcae140b0033957",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "dbc22ae78bae5fdc4bafd19a51cd229260b1e956f255e6cab530477e33ad76f3",
+      "observed_at": "2026-12-03T23:09:45.766Z",
+      "route": "PNG data URL in this code runtime to GitHub candidate storage",
+      "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+      "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/a1c6ae0151b51cc2a87da6f0f2eb6e16278de78b0402442236736f8f5212145a",
+      "receipt_path": "maintenance/native-image-generation-claims/a1c6ae0151b51cc2a87da6f0f2eb6e16278de78b0402442236736f8f5212145a.json",
+      "receipt_sha256": "be534b9dd19bf3d49cc67e21c6719e9edea9b4023d88aadd5c5b5e22723dce85",
+      "commit_sha": "0a293ad1c67e6b2879a3f861975a64a83d44f8ff"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {
