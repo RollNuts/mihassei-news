@@ -195,6 +195,21 @@
         "cut_id": "02",
         "image_sha256": "9f1c9a37177dd542b69d000d453d03124bbc456bf4487087fdbd923da90fa543"
       }
+    },
+    {
+      "id": "hanase-mio-post-20261203121623915000",
+      "model_id": "hanase-mio",
+      "published_at": "2026-12-03T12:16:23.915+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "昼、足湯のベンチに座って靴下を脱いだ。帰りに片方が見つからなくて、上着のポケットを探ったら丸まって入っていた。",
+      "source": {
+        "issue_slug": "november-city-evening-mio-012",
+        "cut_id": "06",
+        "image_sha256": "a5d73dd13d950383ee2e354728393dd0efb833083ccc809f4951c314853b0c42"
+      }
     }
   ]
 }
