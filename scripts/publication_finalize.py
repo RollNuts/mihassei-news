@@ -31,6 +31,7 @@ except ImportError:
 REPO = "RollNuts/mihassei-news"
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ".github/workflows/check.yml"
+NOTICE = re.compile(r"Publication notice ([a-f0-9]{40}) \(PR #([1-9][0-9]{0,8})\) (publish|verify|photo|skip)")
 VERIFY = "/actions/workflows/verify-public-photos.yml/dispatches"
 MOTION = "/actions/workflows/auto-motion-clips.yml/dispatches"
 MARKER = re.compile(r"<!-- publication-finalize\s*\n(.*?)\n-->", re.S)
@@ -279,6 +280,14 @@ def validate_merge(api, pr, run, root):
                     require(target.is_file() and not target.is_symlink(), "Daily snapshot is not an ordinary file")
                     validate_snapshot(json.loads(target.read_text(encoding="utf-8")), day)
             attestation = approval(pr)
+            # A later bulletin can land on main after CI. A clean Git merge
+            # can then append an older dispatch after the newer one.
+            if "content/market_bulletins.json" in changed:
+                try:
+                    from .market_bulletins import load_market_bulletins
+                except ImportError:
+                    from market_bulletins import load_market_bulletins
+                load_market_bulletins(checkout)
             if attestation["kind"] == "cast_story":
                 require(len(changed) == 1 and changed[0] in STORY_FILES, "Expected one story source file")
                 path = changed[0]
@@ -419,7 +428,7 @@ def verify_editorial_revision(root, revision, base, head):
     return {"status": "verified", "merge_sha": revision, "public_revision": actual}
 
 
-def dispatch(api, revision, *, previous_main=None, source=None):
+def dispatch(api, revision, *, previous_main=None, source=None, reviewed_photo_pr=None):
     revision = sha(revision)
     current = sha(api.get("/git/ref/heads/main")["object"]["sha"])
     # A confirmed merge can reach the ref reader after the PUT response.
@@ -435,7 +444,9 @@ def dispatch(api, revision, *, previous_main=None, source=None):
     inputs = {"expected_sha": revision}
     # A merge made by GITHUB_TOKEN does not trigger another pull_request_target
     # run. Carry the opt-in on this already-required public verification.
-    if source and (source.get("body") or "").splitlines().count("<!-- reviewed-photo-ready -->") == 1:
+    if reviewed_photo_pr:
+        inputs["reviewed_photo_source"] = str(reviewed_photo_pr)
+    elif source and (source.get("body") or "").splitlines().count("<!-- reviewed-photo-ready -->") == 1:
         if approval(source)["kind"] == "news" and re.search(r"^<!-- photo-recovery(?::[1-9][0-9]*)? -->\r?$", source["body"], re.M):
             inputs["reviewed_photo_source"] = str(source["number"])
     api.request("POST", VERIFY, {"ref": "main", "inputs": inputs})
@@ -537,11 +548,12 @@ def await_mergeability(api, number, pr, expected_head, attestation):
 
 
 def latest_validation_id(api, head):
-    listing = api.get("/actions/workflows/check.yml/runs?event=pull_request&head_sha=" + head + "&per_page=20")
+    listing = api.get("/actions/workflows/check.yml/runs?event=pull_request&head_sha=" + head + "&per_page=100")
     candidates = listing.get("workflow_runs")
     require(isinstance(candidates, list), "CI run inventory unavailable")
     candidates = [r for r in candidates if r.get("head_sha") == head
-                  and r.get("event") == "pull_request" and r.get("path") == WORKFLOW]
+                  and r.get("event") == "pull_request" and r.get("path") == WORKFLOW
+                  and not NOTICE.fullmatch(r.get("display_title") or "")]
     require(all(type(r.get("id")) is int and r["id"] > 0 for r in candidates), "Invalid CI run inventory")
     return max((r["id"] for r in candidates), default=None)
 
@@ -590,7 +602,42 @@ def editorial_finalizer_is_only_blocker(api, number, head, test_job):
             and all(status.get("state") == "success" for status in statuses))
 
 
-def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, validate=None, root=ROOT):
+def receive_notice(api, run, notice):
+    """A read-only PR job can wake us, but cannot attest a review or CI."""
+    head, pr_id, kind = notice.groups()
+    number = int(pr_id)
+    require(run["path"] == WORKFLOW and run["event"] == "pull_request"
+            and run["status"] == "completed" and run["conclusion"] == "success"
+            and run["head_repository"]["full_name"] == REPO and run["repository"]["full_name"] == REPO
+            and run["head_sha"] == head, "Unverified publication notice")
+    pr = api.get(f"/pulls/{number}")
+    require(pr["number"] == number and pr["head"]["repo"]["full_name"] == REPO
+            and pr["base"]["repo"]["full_name"] == REPO and pr["base"]["ref"] == "main"
+            and pr["head"]["ref"] == run["head_branch"], "Notice identifies another branch")
+    if pr["head"]["sha"] != head or kind == "skip":
+        return {"status": "superseded", "pr": number}
+    actor = run["actor"]["login"]
+    trusted(api, actor)
+    if kind == "publish":
+        if pr.get("state") != "open" or pr.get("draft") is not False:
+            return {"status": "superseded", "pr": number}
+        return finalize(api, number, head, automatic=True)
+    require(pr.get("merged") is True and pr["state"] == "closed", "Expected a merged source")
+    trusted(api, pr["user"]["login"])
+    if kind == "photo":
+        require((pr.get("body") or "").splitlines().count("<!-- reviewed-photo-ready -->") == 1,
+                "Missing photo handoff")
+        api.verify_body_editor(pr, actor)
+        live_image_guard(api)
+        return dispatch(api, pr["merge_commit_sha"], reviewed_photo_pr=number)
+    consent = approval(pr)
+    require(consent["approved_head"] == head and actor == consent["authorized_by"], "Changed approval")
+    api.verify_body_editor(pr, actor)
+    return dispatch(api, pr["merge_commit_sha"], source=pr)
+
+
+def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, validate=None, root=ROOT,
+             automatic=False):
     require(type(number) is int and number > 0
             and (run_id is None or type(run_id) is int and run_id > 0), "Invalid PR/run")
     expected_head = sha(expected_head)
@@ -613,7 +660,7 @@ def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, vali
     if pr.get("merged") is True:
         # Recovery dispatch has not checked CI in this invocation. Keep its
         # legacy result unbound rather than attesting the supplied run/attempt.
-        if editorial:
+        if editorial or automatic:
             return {"status": "already_merged", "pr": number, "merge_sha": sha(pr["merge_commit_sha"])}
         return dispatch(api, pr["merge_commit_sha"], source=pr)
     pr = await_mergeability(api, number, pr, expected_head, attestation)
@@ -693,7 +740,7 @@ def finalize(api, number, expected_head, run_id=None, *, owner=owner_check, vali
             and latest.get("status") == "completed" and latest.get("conclusion") == "success"
             and latest.get("head_sha") == expected_head
             and latest.get("run_attempt") == run.get("run_attempt"), "CI was restarted during finalization")
-    if editorial:
+    if editorial or automatic:
         api.verify_body_editor(fresh, attestation["authorized_by"])
         require(latest_validation_id(api, expected_head) == run_id, "New validation started during editorial approval")
         require(api.get("/git/ref/heads/main")["object"]["sha"] == current, "Main advanced before editorial merge")
@@ -772,11 +819,16 @@ def main(argv=None):
         api = GitHub()
         if "workflow_run" in event:
             run = event["workflow_run"]
+            notice = NOTICE.fullmatch(run.get("display_title") or "")
+            if notice:
+                print(json.dumps(receive_notice(api, run, notice)))
+                return 0
             candidates = run.get("pull_requests", [])
             if len(candidates) != 1:
                 print(json.dumps({"status": "unverified_pr"}))
                 return 0
-            number, head, run_id = candidates[0]["number"], run["head_sha"], run["id"]
+            print(json.dumps(finalize(api, candidates[0]["number"], run["head_sha"], run["id"], automatic=True)))
+            return 0
         elif "pull_request" in event:
             number, head, run_id = event["number"], event["pull_request"]["head"]["sha"], None
         else:

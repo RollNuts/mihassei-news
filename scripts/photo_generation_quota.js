@@ -257,6 +257,69 @@ var PhotoGenerationQuota = (() => {
     }
     return {reserveStep:(input,checkpoint)=>apply(input,checkpoint,false),finishStep:(input,checkpoint)=>apply(input,checkpoint,true)};
   }
-  return {create};
+  // Read-only input for the existing daily producer. Branches identify files
+  // to recover, never available stock or authorisation for a new generation.
+  async function inspect({modelId, now, fetchRepository, fetchFile}) {
+    const day = week(stamp(now));
+    check(typeof modelId === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(modelId), "Invalid producer");
+    const prefix = "photo-issue-plan/", key = "stock-" + modelId + "-" + day;
+    const branch = prefix + key, tag = modelId.split("-").pop();
+    const result = {week_start:day, branch, may_generate:false, used:null};
+    try {
+      const reply = await fetchRepository({url:ROOT+"/git/matching-refs/heads/"+prefix});
+      const unwrap = raw => {
+        let value = raw;
+        for (let i=0;i<5;i++) {
+          check(value && !value.error && !value.error_code && !value.isError && !value.truncated
+            && !value.content_truncated && !value.incomplete_results, "Incomplete GitHub response");
+          if (value.structuredContent !== undefined) value = value.structuredContent;
+          else if (value.result !== undefined) value = value.result;
+          else return value;
+        }
+        throw Error("Unrecognized connector response");
+      };
+      const body = unwrap(reply);
+      const refs = typeof body.content === "string" ? JSON.parse(body.content) : body;
+      check(Array.isArray(refs) && new Set(refs.map(r=>r.ref)).size === refs.length &&
+        refs.every(r => r.ref.startsWith("refs/heads/"+prefix) && sha(r.object?.sha)
+          && r.object.type === "commit"), "Incomplete weekly branch list");
+      const heads = refs.map(r => [r.ref.slice(("refs/heads/"+prefix).length),r.object.sha]);
+      // Name hints only. The existing receipt reader checks the owner and image.
+      result.candidate_heads = Object.fromEntries(heads.filter(([name]) =>
+        name !== key && name.split("-").includes(tag) && /^[a-z0-9-]+$/.test(name)));
+      const commit = heads.find(([name])=>name === key)?.[1];
+      const previous = week(start(day)-1), previousKey = "stock-"+modelId+"-"+previous;
+      const previousCommit = heads.find(([name])=>name===previousKey)?.[1];
+      const empty = {...result, status:"ledger_not_seen", next:"check_originals_and_transport"};
+      if (!commit && !previousCommit) return empty;
+      const ledgerPath = name => "maintenance/photo-issue-plans/"+name+"/generation-attempts.json";
+      const file = async (ref,path) => {
+        const f = unwrap(await fetchFile({repository_full_name:REPO,ref,path,encoding:"utf-8"}));
+        check(f.encoding === "utf-8" && sha(f.sha) && (!f.path || f.path === path) &&
+          typeof f.content === "string" && f.content.length <= 262144, "Incomplete producer file");
+        return JSON.parse(f.content);
+      };
+      const producer = await file("cast-source-drafts","drafts/cast-voices/"+modelId+".json");
+      check(producer.model_id === modelId && chat(producer.source_chat_url), "Wrong producer");
+      // A Saturday upload may still be in flight on Sunday. Keep its original
+      // attempt separate from the new week's allowance, even before a new ledger exists.
+      let carry;
+      if (previousCommit) {
+        const prior = await file(previousCommit,ledgerPath(previousKey));
+        validate(prior,producer,previous);
+        const pending = prior.attempts.filter(a=>a.status==="reserved").map(a=>a.attempt_id);
+        if (pending.length) carry = {week_start:previous,commit:previousCommit,pending};
+      }
+      if (!commit) return carry ? {...empty,carry,next:"recover_reserved_original"} : empty;
+      const path = ledgerPath(key), ledger = await file(commit,path);
+      const used = validate(ledger,producer,day);
+      const pending = ledger.attempts.filter(a=>a.status==="reserved").map(a=>a.attempt_id);
+      return {...result, status:"observed", commit, path, used, pending, ...(carry ? {carry} : {}),
+        next:carry || pending.length ? "recover_reserved_original" : used===LIMIT ? "existing_originals_only" : "check_originals_and_transport"};
+    } catch (_) {
+      return {...result, status:"unverified", next:"recheck_weekly_ledger"};
+    }
+  }
+  return {create,inspect};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = PhotoGenerationQuota;

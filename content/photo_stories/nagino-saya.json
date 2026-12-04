@@ -225,6 +225,21 @@
         "cut_id": "08",
         "image_sha256": "0385f5862929df14010986fc2cecad1c8efe11a401177965564b2d5bfc089cb6"
       }
+    },
+    {
+      "id": "nagino-saya-post-20261205071919883000",
+      "model_id": "nagino-saya",
+      "published_at": "2026-12-05T07:19:19.883+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "散歩の途中で手袋を落としたことに気づき、来た道を戻りました。拾ってくれた人と話し込んで、結局遠回りの朝です。",
+      "source": {
+        "issue_slug": "winter-coat-swimsuit-saya-001",
+        "cut_id": "01",
+        "image_sha256": "7d6077a0f2ef923fee0793ac3da51350a58c0d614c173756822eada2c3da7939"
+      }
     }
   ]
 }

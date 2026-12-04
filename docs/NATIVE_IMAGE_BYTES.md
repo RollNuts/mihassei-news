@@ -441,19 +441,22 @@ Choose the route for the generator actually available in this execution. A file-
 
 File probes must reopen the selected input through the normal reader. A connector refusal applies to that file. Stop and record the operation and safe error. A successful test on a separately authorized file does not release the refused file. See [Library recovery](#blocked-photo-file-reference) for an original that is independently available for export. After the reader returns bytes, a `verify_png` failure identifies a byte or metadata mismatch. For `cloud_status`, `create_blob` or `fetch_file_readback` failures, keep the same verified fixture and address the indicated stop or GitHub operation.
 
-Load the original handoff, native byte and staging helpers at the reviewed main commit. The verification runtime loads only SHA-256. Keep the byte-bearing tool results inside code mode.
+For a fresh fixture check, load only `scripts/photo_original_handoff.js` at the reviewed main commit as `H`. The helper loads its verification dependencies at that revision and checks the live stop state before the GitHub blob write. Use the transport the producer actually has.
 
 ```js
-const runtime = await bytesAPI.verificationRuntime(github.fetch_file);
-const {cloudStatus} = stageAPI.create({controlOnly:true, github, repository:"RollNuts/mihassei-news", readCloudWorkflow});
-// Top-level Python has created the offline fixture and returned its path.
-const handoff = H.create({runtime, github, cloudStatus, readCandidatePng});
-text(await handoff.checkOriginalTransport({route:"file", file:probeSource, offlineProbeCommit:reviewedMainCommit}));
+// The file returned by the offline bootstrap in this execution.
+const probe = {route:"file", file:probeSource, offlineProbeCommit:reviewedMainCommit};
+text(await H.probeTransport({github, ref:reviewedMainCommit, readCloudWorkflow, readCandidatePng, probe}));
 ```
+
+Stop on `blocked` and record only the operation and safe reason. A verified test grants no generation. Check the [weekly allowance](#weekly-photo-quota) before a new original.
 
 For the Library export, use two fresh cells in place of `checkOriginalTransport`. Load the three helpers and the pinned SHA dependency in each cell (four callbacks). Set `file` to the actual local path from the current authorized export. Save only the small checkpoint between cells.
 
 ```js
+const runtime = await bytesAPI.verificationRuntime(github.fetch_file);
+const {cloudStatus} = stageAPI.create({controlOnly:true, github, repository:"RollNuts/mihassei-news", readCloudWorkflow});
+const handoff = H.create({runtime, github, cloudStatus, readCandidatePng});
 const ref = {file, issue, commit, receipt_sha256, source_sha256, model_id, source_chat_url};
 const pending = await handoff.checkReceivedOriginalTransportStep(ref);
 text(pending); // retain the checkpoint only if status is file_probe_pending
@@ -644,11 +647,12 @@ image("data:image/jpeg;base64," + runtime.toBase64(verified.bytes));
 
 On an interrupted ref update, recover with the same plan. The immutable JPEG path, SHA and source receipt are the editor's handoff. Only count the cut after its committed bytes have been read and inspected alongside the source. A blob or staging receipt alone is not acceptance. Use [the weekly editorial process](EDITORIAL_LOOP.md#成人の軽い未来企画既存枠) for the column, formal selection and publication.
 
-#### Prepare a saved ten-cut selection
+<a id="prepare-a-saved-ten-cut-selection"></a>
+#### Prepare a saved selection of six to ten cuts
 
 For a numbered PNG/JPEG handoff with `editorial_review.status: "selected_pending_release_receipts"`, continue the existing editor's selection. Use the issue's normal `photo-issue/issue-NNN` release branch (create it from the latest main if absent), its current head and the frozen draft. Bind `readWeeklyPng` to the weekly PNG reader. For an already prepared PNG/JPEG pair, load the same three helpers and use `const runtime = await bytesAPI.verificationRuntime(fetchFile)` with GitHub’s `fetch_file` callback. This loads only the pinned SHA-256 dependency. Pass `controlOnly: true` to `stageAPI.create({runtime, github, repository, readCloudWorkflow, controlOnly:true})` and bind its `cloudStatus` to the original handoff helper. The producer uses the full conversion runtime when encoding a JPEG. Keep one measured import time. **Run each numbered operation in its own cell.**
 
-1. `text((await original.openReviewedSelection({issue, selectionCommit, releaseCommit, importedAt})).plan)` returns a small plan. It checks the saved notes, ten selections, original Git IDs, registered producer and both catalogs. Preserve that plan and the two branch identities. Set `ref = {slug: issue.slug, edition: plan.edition, selectionCommit}`.
+1. `text((await original.openReviewedSelection({issue, selectionCommit, releaseCommit, importedAt})).plan)` returns a small plan. It checks the saved notes, all six to ten selections, original Git IDs, registered producer and both catalogs. Preserve that plan and the two branch identities. Set `ref = {slug: issue.slug, edition: plan.edition, selectionCommit}`.
 2. `text(await original.startReviewedPacket(plan))` creates `maintenance/photo-issue-plans/<slug>/release-packet.json` on the release branch. After a lost create response, repeat this call to recover the commit and first missing cut. For an existing packet it verifies the stored receipt hashes against the saved selection and returns `next: null` when all cuts are prepared. If the helper requests a fresh preflight, repeat step 1 at the current heads using the original import time. A conflicting packet needs reconciliation.
 3. `text(await original.continueReviewedPacket(ref))` checks one selected PNG/JPEG pair against the immutable handoff, prepares its formal receipt and saves its SHA-256 to that packet with the prior file SHA. Repeat in fresh cells until `next` is null. After a timeout, use this same call: it reads the committed packet and finds the first missing cut. With the verification runtime the cold cell uses four setup reads, four material reads, five live guard callbacks and one GitHub update. An overlapping editor cannot overwrite another packet revision.
 4. At the current release head, repeat step 1 for a fresh plan. Set `ref.commit` to this release head. In the next cell, `text(await original.prepareReviewedTree(ref, freshPlan))` builds the release tree with the original and JPEG blob IDs and formal receipts. It removes only this feature's temporary packet from the proposed tree. Retain the returned base commit and tree SHA. The branch still contains its recoverable packet.

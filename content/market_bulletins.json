@@ -8874,5 +8874,567 @@
         "checked_on": "2026-12-03"
       }
     ]
+  },
+  {
+    "slug": "2026-12-04-open",
+    "day": "2026-12-04",
+    "slot": "open",
+    "coverage": "investor",
+    "published_at": "2026-12-04T09:45:37+09:00",
+    "title": "日経平均0.47%高、半導体株2.88%高　TOPIXは小幅安",
+    "summary": "4日朝の日経平均は61,900.87円。半導体株指数が上昇する一方、TOPIXやJPX日経400は下落した。",
+    "lead": "12月4日の東京株式市場で、日経平均は9時39分時点で61,900.87円と、3日終値比290.97円（0.47%）高でした。日経半導体株指数は同時点で2.88%高。一方、JPXの9時29分更新値ではTOPIXが0.34%安となりました。",
+    "sections": [
+      {
+        "heading": "半導体株の上昇率は日経平均を上回る",
+        "paragraphs": [
+          "日経半導体株指数は19,379.67ポイントで、3日終値の18,837.40ポイントから542.27ポイント上昇しました。上昇率は日経平均を2.41ポイント上回っています。前日の米国市場でも半導体株指数が上昇していましたが、4日朝の日本株全体が同じ方向に動いているわけではありません。"
+        ]
+      },
+      {
+        "heading": "電気機器は上昇、輸送用機器は下落",
+        "paragraphs": [
+          "JPXの9時29分更新値では電気機器が1.29%高、輸送用機器が1.31%安でした。TOPIXは3,971.83ポイントで0.34%安。同じく日経公表の9時39分値ではJPX日経400が0.35%安、JPX日経中小型株指数が0.21%安でした。日経平均の上昇に対し、より幅広い銘柄で構成される指数は下落しています。いずれも前営業日比の取引途中値で、観測時刻は異なります。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec4-open",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "4日9時39分の途中値。3日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-04T09:39:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": 0.47,
+            "state": "実績"
+          },
+          {
+            "label": "半導体株指数",
+            "value": 2.88,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "electrical-transport-dec4-open",
+        "kind": "bars",
+        "title": "電気機器と輸送用機器",
+        "note": "JPXの4日9時29分更新値。前営業日比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-04T09:29:00+09:00",
+        "values": [
+          {
+            "label": "電気機器",
+            "value": 1.29,
+            "state": "実績"
+          },
+          {
+            "label": "輸送用機器",
+            "value": -1.31,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "jpx400-small-dec4-open",
+        "kind": "bars",
+        "title": "JPX日経400と中小型株",
+        "note": "4日9時39分の途中値。3日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-04T09:39:00+09:00",
+        "values": [
+          {
+            "label": "JPX日経400",
+            "value": -0.35,
+            "state": "実績"
+          },
+          {
+            "label": "JPX日経中小型株",
+            "value": -0.21,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：4日9時39分の指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave/index",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：4日9時29分更新の現物指数値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：現物指数更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "NYSE：取引日程",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      }
+    ]
+  }
+,
+  {
+    "slug": "2026-12-04-am",
+    "day": "2026-12-04",
+    "slot": "am",
+    "coverage": "investor",
+    "published_at": "2026-12-04T11:49:51+09:00",
+    "title": "米半導体株指数3.90%高、ダウ平均は0.20%安",
+    "summary": "米国3日の取引で半導体株指数が1万ポイントを回復。ナスダック総合は0.34%高、ダウ平均は0.20%安となり、主要指数の方向は分かれた。",
+    "lead": "12月3日の米国株式市場（日本時間4日朝）で、フィラデルフィア半導体株指数は10,002.29ポイントで取引を終え、2日終値比3.90%上昇しました。ナスダック総合は0.34%高、S&P500は0.06%高、ダウ平均は0.20%安でした。",
+    "sections": [
+      {
+        "heading": "半導体株指数が1万ポイントを回復",
+        "paragraphs": [
+          "ナスダック算出の半導体株指数は2日の9,626.80ポイントから10,002.29ポイントへ375.49ポイント上昇しました。ナスダック総合は24,689.01ポイントから24,773.02ポイントへ上昇。前日終値から本紙が計算した騰落率の差は3.56ポイントで、半導体株指数の上昇が際立ちました。"
+        ]
+      },
+      {
+        "heading": "大型株全体の上昇は小幅",
+        "paragraphs": [
+          "S&P500は7,405.98ポイント、ダウ平均は51,156.87ポイントで終了しました。AP通信によれば、小型株のラッセル2000も2,778.70ポイント（約0.1%安）でした。半導体株の反発に対し、大型株全体や小型株の指数は小動きで、米国株全体が一様に上昇したわけではありません。"
+        ]
+      },
+      {
+        "heading": "東京市場では半導体株が前日に大幅高",
+        "paragraphs": [
+          "3日の東京市場では日経平均が61,609.90円（1.61%高）、日経半導体株指数が5.11%高で終了しました。4日の東京市場が開く前の焦点は、前日に大きく上がった半導体株に続き、ほかの業種にも買いが広がるかどうかでした。米国3日終値は日本時間4日6時の値であり、日本の4日の株価ではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "us-chip-nasdaq-dec3",
+        "kind": "bars",
+        "title": "米半導体株指数とナスダック総合",
+        "note": "米国12月3日通常取引終値（日本時間4日6時）、2日終値比。本紙計算。",
+        "unit": "%",
+        "source_url": "https://indexes.nasdaqomx.com/Index/Overview/SOX",
+        "observed_at": "2026-12-04T06:00:00+09:00",
+        "values": [
+          {
+            "label": "半導体株指数",
+            "value": 3.9,
+            "state": "公開資料から計算"
+          },
+          {
+            "label": "ナスダック総合",
+            "value": 0.34,
+            "state": "公開資料から計算"
+          }
+        ]
+      },
+      {
+        "id": "us-sp-dow-dec3",
+        "kind": "bars",
+        "title": "S&P500とダウ平均",
+        "note": "米国12月3日通常取引終値（日本時間4日6時）、2日終値比。ロイター報道。",
+        "unit": "%",
+        "source_url": "https://www.reuters.com/business/wall-st-futures-fall-investors-await-huangs-senate-hearing-2026-12-03/",
+        "observed_at": "2026-12-04T06:00:00+09:00",
+        "values": [
+          {
+            "label": "S&P500",
+            "value": 0.06,
+            "state": "実績"
+          },
+          {
+            "label": "ダウ平均",
+            "value": -0.2,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "Nasdaq：12月3日PHLX Semiconductor指数値",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/SOX",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "Nasdaq：12月3日NASDAQ Composite指数値",
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/COMP",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "Reuters：12月3日の米国株式市場終値",
+        "url": "https://www.reuters.com/business/wall-st-futures-fall-investors-await-huangs-senate-hearing-2026-12-03/",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "AP通信：12月3日の米国主要指数終値",
+        "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "本紙：12月2日の米国指数終値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-03-am/",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "本紙：12月3日東京市場大引け",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-03-close/",
+        "published_on": "2026-12-03",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "NYSE：休場・取引時間",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-04-noon",
+    "day": "2026-12-04",
+    "slot": "noon",
+    "coverage": "investor",
+    "published_at": "2026-12-04T13:07:06+09:00",
+    "title": "日経平均0.57%安で前引け、半導体株指数も下落に転じる",
+    "summary": "4日の東京市場で日経平均は61,257.45円で前引け。朝方に2.88%上昇していた日経半導体株指数も小幅安に転じ、東証プライムでは下落銘柄が約8割を占めた。",
+    "lead": "12月4日の東京株式市場で、日経平均は11時30分の前引けに61,257.45円となり、3日終値比352.45円（0.57%）下落しました。朝方は上昇していた日経半導体株指数も0.12%安に転じました。",
+    "sections": [
+      {
+        "heading": "半導体株指数は朝の上昇を失う",
+        "paragraphs": [
+          "日経半導体株指数は前引けに18,815.40ポイントとなり、3日終値から22.00ポイント下落しました。4日9時39分の2.88%高から、前日比の騰落率は3.00ポイント低下しました。日経平均も同時刻の61,900.87円から前引けまでに643.42円下落し、朝方の上昇を失いました。"
+        ]
+      },
+      {
+        "heading": "東証プライムの下落銘柄は約8割",
+        "paragraphs": [
+          "株探の11時31分配信によると、前引けの東証プライムは値上がり303銘柄、値下がり1,192銘柄、変わらず51銘柄でした。値上がり・値下がり・変わらずの計1,546銘柄のうち下落は約77%（本紙計算）。日経平均の反落だけでなく、幅広い銘柄で前日終値を下回りました。"
+        ]
+      },
+      {
+        "heading": "中小型株も下落",
+        "paragraphs": [
+          "日経公表の11時30分値ではJPX日経400が36,068.88ポイント（0.55%安）、JPX日経中小型株指数は25,549.56ポイント（0.64%安）でした。どちらも3日終値を下回り、半導体株以外にも弱さが広がっています。掲載値は前場終了時点であり、大引けの終値ではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec4-noon",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "4日11時30分の前引け、3日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-04T11:30:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": -0.57,
+            "state": "実績"
+          },
+          {
+            "label": "半導体株指数",
+            "value": -0.12,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "breadth-dec4-noon",
+        "kind": "bars",
+        "title": "東証プライムの騰落銘柄数",
+        "note": "4日前引け、株探11時31分配信。変わらず51銘柄は図外。",
+        "unit": "銘柄",
+        "source_url": "https://s.kabutan.jp/news/n202612040587/",
+        "observed_at": "2026-12-04T11:30:00+09:00",
+        "values": [
+          {
+            "label": "値上がり",
+            "value": 303,
+            "state": "実績"
+          },
+          {
+            "label": "値下がり",
+            "value": 1192,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "jpx400-small-dec4-noon",
+        "kind": "bars",
+        "title": "JPX日経400と中小型株",
+        "note": "4日11時30分値、3日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-04T11:30:00+09:00",
+        "values": [
+          {
+            "label": "JPX日経400",
+            "value": -0.55,
+            "state": "実績"
+          },
+          {
+            "label": "JPX日経中小型株",
+            "value": -0.64,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [
+      {
+        "exchange": "東証",
+        "code": "1719",
+        "currency": "JPY",
+        "market_date": "2026-12-04",
+        "previous_market_date": "2026-12-03",
+        "price_kind": "intraday",
+        "name": "安藤ハザマ",
+        "previous_close": 1817,
+        "close": 1783.5,
+        "direction": "下落",
+        "observed_at": "2026-12-04T11:30:00+09:00",
+        "source_url": "https://finance.yahoo.co.jp/quote/1719.T",
+        "corporate_action_checked": true,
+        "adjustment_note": "Yahoo!ファイナンスの3日終値と調整後終値はともに1,817円。株価ランキング通信の分割・併合欄に記録なし。分割調整なしで比較。",
+        "context": "安藤ハザマは4日朝、2027年3月期の連結営業利益の会社予想を376億円から216億円へ引き下げた。茨城県東海村の発電所防潮堤工事の補修・補強などで約160億円の追加費用等を見込む。一方、政策保有株式の売却益などを織り込んだ純利益予想は269億円から276億円へ引き上げ、配当予想は据え置いた（同日公表の業績予想修正資料）。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：4日11時30分の指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave/index",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "株探：4日前引けの騰落銘柄数",
+        "url": "https://s.kabutan.jp/news/n202612040587/",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "本紙：4日朝の指数値",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-04-open/",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "NYSE：取引日程",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "安藤ハザマ：2027年3月期通期業績予想の修正（会社開示PDF）",
+        "url": "https://tdnet-pdf.kabutan.jp/20261204/140120261203591500.pdf",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "Yahoo!ファイナンス：安藤ハザマ4日11時30分の株価",
+        "url": "https://finance.yahoo.co.jp/quote/1719.T",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "Yahoo!ファイナンス：安藤ハザマ3日の終値・調整後終値",
+        "url": "https://finance.yahoo.co.jp/quote/1719.T/history",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "株価ランキング通信：安藤ハザマの株式分割・併合欄",
+        "url": "https://kabu.money-plan.net/detail/1719.htm",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-04-close",
+    "day": "2026-12-04",
+    "slot": "close",
+    "coverage": "investor",
+    "published_at": "2026-12-04T16:16:38+09:00",
+    "title": "日経平均2.70%安、6万円割れ　半導体株は引け間際に5.62%安",
+    "summary": "4日の東京市場で日経平均は59,944.73円で大引け。半導体株は引け間際に5%を超えて下落し、非鉄金属や電気機器も売られた。一方、医薬品や食料品の業種指数は小幅高だった。",
+    "lead": "12月4日の東京株式市場で、日経平均は59,944.73円で取引を終えました。3日終値比1,665.17円（2.70%）安となり、6万円を割り込みました。前引けの61,257.45円からさらに1,312.72円下落しました。",
+    "sections": [
+      {
+        "heading": "半導体株は朝の上昇から大幅安へ",
+        "paragraphs": [
+          "日経半導体株指数は9時49分に19,535.19ポイントまで上昇しましたが、15時29分には17,778.62ポイント（3日終値比5.62%安）となりました。前引けの0.12%安から下げ幅が拡大し、日経平均の下落率を上回りました。半導体株指数の値は大引け直前の途中値です。"
+        ]
+      },
+      {
+        "heading": "非鉄金属と電気機器にも売り",
+        "paragraphs": [
+          "JPXの15時32分更新の公表値では、TOPIXは3,915.25ポイント（1.76%安）、非鉄金属は4.74%安、電気機器は3.47%安、機械は3.09%安でした。東証グロース市場250指数も2.65%安で、下落は半導体関連に限らず、新興株にも及びました。これらは同時刻の更新表示値であり、確定終値とは区別します。"
+        ]
+      },
+      {
+        "heading": "医薬品・食料品は逆行高",
+        "paragraphs": [
+          "同じJPX公表値では、医薬品は0.25%高、食料品は0.04%高でした。東証REIT指数は0.48%安にとどまりました。半導体や素材関連の下落率が大きかった一方で、一部の業種は前日水準を維持しており、全業種が同じように売られたわけではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-intraday-dec4-close",
+        "kind": "bars",
+        "title": "日経平均の前引けと大引け",
+        "note": "4日11時30分の前引けと15時30分の大引け。前引けは本紙12:40枠の記録。",
+        "unit": "円",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index/profile?idx=nk225",
+        "observed_at": "2026-12-04T15:30:00+09:00",
+        "values": [
+          {
+            "label": "前引け",
+            "value": 61257.45,
+            "state": "実績"
+          },
+          {
+            "label": "大引け",
+            "value": 59944.73,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "industry-dec4-close",
+        "kind": "bars",
+        "title": "非鉄金属と電気機器の下落率",
+        "note": "JPXの4日15時32分更新表示値、3日終値比。確定終値とは区別。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-04T15:32:00+09:00",
+        "values": [
+          {
+            "label": "非鉄金属",
+            "value": -4.74,
+            "state": "実績"
+          },
+          {
+            "label": "電気機器",
+            "value": -3.47,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "growth-topix-dec4-close",
+        "kind": "bars",
+        "title": "TOPIXとグロース250",
+        "note": "JPXの4日15時32分更新表示値、3日終値比。確定終値とは区別。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-04T15:32:00+09:00",
+        "values": [
+          {
+            "label": "TOPIX",
+            "value": -1.76,
+            "state": "実績"
+          },
+          {
+            "label": "グロース250",
+            "value": -2.65,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：4日の大引け",
+        "url": "https://indexes.nikkei.co.jp/nkave/index/profile?idx=nk225",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "日経半導体株指数：4日15時29分値",
+        "url": "https://indexes.nikkei.co.jp/nkave/index/profile?idx=nkscd",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：リアルタイム株価指数公開ファイル（4日15時32分更新）",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：公開ファイルの更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "本紙：4日前引けの記録",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-04-noon/",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：営業時間・休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "NYSE：取引日程",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      }
+    ]
   }
 ]

@@ -35,7 +35,7 @@ if __package__:
     from .photo_stories import (
         STORY_STRIP_POSTS_PER_MODEL, latest_model_stories, load_photo_stories,
     )
-    from .photo_issues import load_photo_issues, published_issues, issue_url, photo_image_url, cover_shot
+    from .photo_issues import load_photo_issues, published_issues, issue_url, photo_image_url, cover_shot, valid_cut_plan
     from .share_desk import select_candidates
     from .serial_discovery import choose_serial, primary_episode
     from .serials import public_serials
@@ -60,7 +60,7 @@ else:
     from photo_stories import (
         STORY_STRIP_POSTS_PER_MODEL, latest_model_stories, load_photo_stories,
     )
-    from photo_issues import load_photo_issues, published_issues, issue_url, photo_image_url, cover_shot
+    from photo_issues import load_photo_issues, published_issues, issue_url, photo_image_url, cover_shot, valid_cut_plan
     from share_desk import select_candidates
     from serial_discovery import choose_serial, primary_episode
     from serials import public_serials
@@ -804,11 +804,11 @@ def verify_article_diagram(article: dict, markup: str, *, fetch=None, root=ROOT)
 
 
 def verify_latest_photo_issue_delivery(issues, *, fetch=None):
-    """Verify the newest validated, latest-first photo feature with eleven GETs.
+    """Verify the newest published feature with one GET per page and planned cut.
 
-    The share-card check only reads its cover. Check all ten body photographs
+    The share-card check only reads its cover. Check every planned photograph
     against their accepted bytes, in the renderer's cover-first reading order,
-    and the column between the first and second groups of five photographs.
+    and the column after the first half of the photographs.
     An empty published catalog needs no reads; any delivery failure propagates.
     """
     if not issues:
@@ -838,14 +838,16 @@ def verify_latest_photo_issue_delivery(issues, *, fetch=None):
     if headings != [issue["title"]] or summaries != [issue["summary"]]:
         raise RuntimeError(path + ": photo feature title or summary mismatch")
 
+    if not valid_cut_plan(issue.get("shots")):
+        raise RuntimeError(path + ": invalid photo feature cut plan")
     first = cover_shot(issue)
     shots = [first] + [shot for shot in issue["shots"] if shot["id"] != first["id"]]
     figures = [element for element in elements
                if "photo-issue-shot" in (element["attrs"].get("class") or "").split()]
-    if (len(shots) != 10 or len(figures) != 10
+    if (len(figures) != len(shots)
             or [figure["attrs"].get("id") for figure in figures]
             != ["photo-" + shot["id"] for shot in shots]):
-        raise RuntimeError(path + ": photo feature needs ten cuts in cover-first order")
+        raise RuntimeError(path + ": photo feature needs all planned cuts in cover-first order")
     columns = [element for element in elements
                if "photo-issue-column" in (element["attrs"].get("class") or "").split()]
     if len(columns) != 1 or columns[0]["tag"] != "section":
@@ -853,7 +855,8 @@ def verify_latest_photo_issue_delivery(issues, *, fetch=None):
     reading_blocks = [element for element in elements
                       if {"photo-issue-shot", "photo-issue-column"}
                       & set((element["attrs"].get("class") or "").split())]
-    if reading_blocks != figures[:5] + columns + figures[5:]:
+    split = len(shots) // 2
+    if reading_blocks != figures[:split] + columns + figures[split:]:
         raise RuntimeError(path + ": photo feature column reading position mismatch")
     paragraphs = ["".join(child["text"]) for child in columns[0]["children"]
                   if child["tag"] == "p"

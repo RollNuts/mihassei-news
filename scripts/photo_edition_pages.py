@@ -125,7 +125,7 @@ def render_photo_edition(edition, models, layout):
         rows.append('<li class="photo-edition-feature">'
                     f'<a class="photo-edition-feature-image" href="{h(issue_url(feature))}">{_cover_image({"ordered_features":[feature]})}</a>'
                     '<div class="photo-edition-feature-copy">'
-                    f'<p class="photo-issue-eyebrow">{position:02d} / 10 PHOTOS & COLUMN</p>'
+                    f'<p class="photo-issue-eyebrow">{position:02d} / {len(feature["shots"])} PHOTOS & COLUMN</p>'
                     f'<p class="photo-edition-model"><a href="{h(model_url(model))}">{h(model["name"])}（{h(model["age"])}歳）</a></p>'
                     f'<h3><a href="{h(issue_url(feature))}">{h(feature["title"])}</a></h3>'
                     f'<p>{h(feature["summary"])}</p><a class="photo-edition-read" href="{h(issue_url(feature))}">'

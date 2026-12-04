@@ -406,17 +406,59 @@ class PhotoIssueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "editorial fingerprint"):
             p.validate_published_issue(self.issue, root=self.root, now=NOW)
 
-    def test_reduced_swimwear_exception_preserves_ten_cuts_and_normal_qa(self):
+    def test_short_feature_needs_all_planned_cuts_and_new_reviews(self):
+        original = copy.deepcopy(self.issue)
+        for count in range(6, 11):
+            with self.subTest(count=count):
+                self.catalog["issues"][0] = self.issue = copy.deepcopy(original)
+                self.issue["shots"] = self.issue["shots"][:count]
+                self.issue["issue_sha256"] = p.issue_fingerprint(self.issue)
+                self.release_fixture()
+                for image in self.issue["images"].values():
+                    image["review"]["swimwear_visible"] = True
+                p.validate_catalog(self.catalog)
+                self.assertEqual(p.published_issues(self.catalog, root=self.root, now=NOW), [self.issue])
+                self.assertEqual(p.status_report(self.catalog)["issues"][0]["planned_count"], count)
+                self.issue["images"].pop(f"{count:02}")
+                with self.assertRaisesRegex(ValueError, "Missing photo issue cut"):
+                    p.validate_published_issue(self.issue, root=self.root, now=NOW)
+
+    def test_invalid_feature_lengths_and_gaps_fail_in_catalog_release_and_history(self):
+        original = copy.deepcopy(self.issue)
+        shots = original["shots"]
+        for plan in [shots[:5], shots + [dict(shots[-1], id="11")], shots[:5] + shots[6:7]]:
+            with self.subTest(ids=[s["id"] for s in plan]):
+                self.catalog["issues"][0] = self.issue = copy.deepcopy(original)
+                self.issue["shots"] = plan
+                self.issue["issue_sha256"] = p.issue_fingerprint(self.issue)
+                with self.assertRaisesRegex(ValueError, "6–10 planned"):
+                    p.validate_catalog(self.catalog)
+                with self.assertRaisesRegex(ValueError, "6–10 ordered"):
+                    p.validate_published_issue(self.issue, root=self.root, now=NOW)
+                version = copy.deepcopy(original)
+                version["editorial_history"] = [{"editorial": p.editorial_snapshot(self.issue),
+                                                "issue_sha256": self.issue["issue_sha256"],
+                                                "images": {}, "generation_holds": {}, "reason": "Changed cut plan"}]
+                with self.assertRaisesRegex(ValueError, "historical photo cuts"):
+                    p._editorial_history(version)
+
+    def test_shortening_an_existing_plan_cannot_reuse_the_old_approval(self):
         self.issue["swimwear_exception"] = {"kind": "reduced_swimwear", "reason": "An existing indoor fashion set contains no swimwear."}
         self.issue["issue_sha256"] = p.issue_fingerprint(self.issue)
         self.release_fixture()
         for image in self.issue["images"].values():
             image["review"]["swimwear_visible"] = False
         self.issue["shots"].pop()
-        with self.assertRaisesRegex(ValueError, "exactly ten"):
+        with self.assertRaisesRegex(ValueError, "editorial fingerprint"):
             p.validate_published_issue(self.issue, root=self.root, now=NOW)
-        with self.assertRaisesRegex(ValueError, "ten planned"):
+        with self.assertRaisesRegex(ValueError, "fingerprint"):
             p.validate_catalog(self.catalog)
+        self.issue["issue_sha256"] = p.issue_fingerprint(self.issue)
+        with self.assertRaisesRegex(ValueError, "planned cuts"):
+            p.validate_published_issue(self.issue, root=self.root, now=NOW)
+        self.issue["images"].pop("10")
+        with self.assertRaises(ValueError):
+            p.validate_published_issue(self.issue, root=self.root, now=NOW)
 
     def test_reduced_swimwear_exception_does_not_waive_review_framing_provenance_or_uniqueness(self):
         self.issue["swimwear_exception"] = {"kind": "reduced_swimwear", "reason": "The reviewed existing set focuses on ordinary clothes."}

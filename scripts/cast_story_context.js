@@ -250,7 +250,71 @@ var CastStoryContext = (function () {
     if (ownerCounts.get(matchedName) > 1) return { ...result, status: "unverified", reason: "duplicate_model_handoff" };
     return handoff === undefined ? { ...result, status: "not_listed" } : { ...result, status: "found", handoff };
   }
-  async function read({ fetchFile, ref, modelId, now, skipIfRecorded = false, compactPhotos = false } = {}) {
+  // Inspect only the creator's explicitly pinned recovery packet. Keep file
+  // handles private to the current producer cell. No reuse or generation grant.
+  async function originalQueue(weekly, modelId, fetchFile, getCatalog, keepOriginals) {
+    const links = [...(weekly.handoff || "").matchAll(/https:\/\/github\.com\/RollNuts\/mihassei-news\/blob\/([a-f0-9]{40})\/(maintenance\/photo-issue-plans\/[a-z0-9-]+\/)(library-receipts\.json|source-inventory-unreceived-\d{8}\.json)\)/g)];
+    if (!links.length) return;
+    const [, commit, dir, file] = links[0];
+    const base = { commit, path: dir + file, may_generate: false, image_bytes_verified: false };
+    const check = ok => { if (!ok) throw Error("Invalid original handoff"); };
+    try {
+      check(links.length === 1);
+      const load = async (name, sha = commit) => JSON.parse((await fileAt(fetchFile, sha, dir + name)).content);
+      const [data, catalog] = await Promise.all([load(file), getCatalog()]);
+      check(Array.isArray(data.items) && data.items.length > 0 && data.items.length <= 30 &&
+        catalog.models.filter(model => model.id === modelId).length === 1 && Array.isArray(catalog.issues));
+      const used = new Set();
+      for (const issue of catalog.issues) {
+        if (issue.state === "published") check(object(issue.images) && Object.keys(issue.images).length === issue.shots.length);
+        for (const entry of Object.values(issue.images || {})) {
+          for (const sha of [entry.source_sha256, entry.source_png_sha256]) if (sha) used.add(sha);
+        }
+      }
+      const files = [], seen = new Set();
+      function add(row, name, ref) {
+        check(typeof row.source_sha256 === "string" && SHA.test(row.source_sha256) && !seen.has(row.source_sha256) && typeof name === "string" &&
+          /^[^/\\\x00-\x1f]+\.png$/i.test(name) && [row.source_bytes, row.width, row.height].every(n => Number.isSafeInteger(n) && n > 0));
+        seen.add(row.source_sha256);
+        if (!used.has(row.source_sha256)) files.push({ file_name:name, source_sha256:row.source_sha256,
+          bytes:row.source_bytes, width:row.width, height:row.height, ...ref });
+      }
+      const library = file === "library-receipts.json";
+      if (library) {
+        const issue = dir.split("/")[2];
+        check(data.issue === issue && typeof data.source_inventory_commit === "string" && GIT.test(data.source_inventory_commit) &&
+          data.source_inventory_path === dir + "original-inventory.json" && data.count === data.items.length);
+        const [qa, inventory] = await Promise.all([load("source-original-qa.json"), load("original-inventory.json",data.source_inventory_commit)]);
+        check(qa.model_id === modelId && inventory.model_id === modelId && qa.issue === issue && inventory.issue === issue &&
+          typeof data.source_chat_url === "string" && /^https:\/\/chatgpt\.com\/c\/[a-f0-9-]{36}$/.test(data.source_chat_url) &&
+          qa.source_inventory.commit === data.source_inventory_commit && qa.source_inventory.path === data.source_inventory_path &&
+          qa.source_inventory.source_chat_url === data.source_chat_url && data.source_chat_url === inventory.source_chat_url);
+        for (const row of qa.items.filter(item => item.editorial_status === "usable_reserve")) {
+          const ordinal = row.source_ordinal;
+          const [receipts, sources] = [data,inventory].map(input => input.items.filter(item => item.source_ordinal === ordinal));
+          check(Number.isSafeInteger(ordinal) && ordinal > 0 && receipts.length === 1 && sources.length === 1);
+          const r = receipts[0], s = sources[0];
+          check(row.original_individually_displayed_and_seen === true && r.status === "succeeded" && r.source_format === "PNG" &&
+            r.source_chat_url === data.source_chat_url && r.source_sha256 === row.source_sha256 && r.source_sha256 === s.sha256 &&
+            r.source_bytes === s.bytes && r.height === s.height && r.width === s.width &&
+            r.source_filename === s.filename && r.source_filename === row.filename &&
+            r.source_observed_file_id === s.observed_file_id && row.observed_file_id === s.observed_file_id &&
+            /^file_[a-z0-9_-]+$/i.test(r.file_id) && /^libfile_[a-z0-9_-]+$/i.test(r.library_file_id));
+          add(r,r.file_name,{file_id:r.file_id,library_file_id:r.library_file_id,source_ordinal:ordinal});
+        }
+      } else {
+        check(data.kind === "source_inventory_unreceived" && data.model_id === modelId);
+        for (const row of data.items) {
+          check(row.model_id === modelId);
+          add(row,row.filename,{source_ordinal:row.source_ordinal ?? null});
+        }
+      }
+      const next = files.length ? (library ? "materialize_verified_reference" : "look_up_original_names") : "no_unused_reference";
+      if (keepOriginals) await keepOriginals({model_id:modelId, commit, path:base.path, files});
+      return {...base, status:"references_only", count:files.length, next};
+    } catch (_) { return {...base, status:"unverified", next:"recheck_original_handoff"}; }
+  }
+  async function read({ fetchFile, fetchRepository, inspectWeekly, keepOriginals, ref, modelId, now, skipIfRecorded = false, compactPhotos = false } = {}) {
     const clock = stamp(now);
     if (typeof fetchFile !== "function" || !GIT.test(ref || "") || !SLUG.test(modelId || "")
         || typeof skipIfRecorded !== "boolean" || typeof compactPhotos !== "boolean")
@@ -265,12 +329,17 @@ var CastStoryContext = (function () {
     }
     let catalogRequest;
     const getCatalog = () => catalogRequest ??= load(CATALOG_PATH);
-    const [catalog, history, stream, weekly] = await Promise.all([
+    const [catalog, history, stream, weekly, supply] = await Promise.all([
       skipIfRecorded ? undefined : getCatalog(), load(historyPath), load(storyPath),
-      readWeeklyHandoff({ fetchFile, ref, modelId }, getCatalog)
+      readWeeklyHandoff({ fetchFile, ref, modelId }, getCatalog),
+      inspectWeekly && Promise.resolve().then(() => inspectWeekly({ modelId, now, fetchRepository, fetchFile }))
+        .catch(() => ({ status: "unverified", may_generate: false, next: "recheck_weekly_ledger" }))
     ]);
     if (weekly.source.blob_sha) source.blob_shas[WEEKLY_PATH] = weekly.source.blob_sha;
     const weeklyHandoff = { status: weekly.status };
+    if (supply) weeklyHandoff.supply = supply;
+    const originals = await originalQueue(weekly, modelId, fetchFile, getCatalog, keepOriginals);
+    if (originals) weeklyHandoff.originals = originals;
     if (weekly.handoff) weeklyHandoff.handoff = weekly.handoff;
     if (weekly.reason) weeklyHandoff.reason = weekly.reason;
     for (const doc of [history, stream]) {

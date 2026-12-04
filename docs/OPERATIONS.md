@@ -13,7 +13,7 @@
 | 朝編集・月曜は週次判断 | 毎日05:45 | 月曜だけ冒頭に週次編集を行い、過去7日の実文と実測から翌週に変えることを1つ決める。続いて通常の[日次編集](EDITORIAL_LOOP.md#次の発行へ学ぶ)で前日の掲載と初読結果を照合し、日次メモと次候補を07:30の発行へ渡す |
 | 障害修理（ChatGPT） | 定例なし／明示された障害時のみ | 既存のサイト日次改善が、各編集担当から実証されたコード・CI・認証・保存基盤の故障を引き取り、今回使える実行環境とGitHub接続で修理する。修復成果と同じ候補・PRを元の編集担当へ返し、正常な執筆・画像採否・公開処理は重ねない |
 | サイト日次改善 | 毎日22:40 JST | Xの定常監査はGitHubに任せ、前回の取得成功以降に変わった送達・実投稿・異常だけを照合する。初回は旧X担当の最終取得成功から続ける。下記の未公開PR回収後、水曜は[週次SEO・UX点検](SEARCH_INDEX_REFRESH.md)、他の曜日は表示・操作の不具合と明示された未完画像を扱う |
-| 週刊グラビア編集・公開 | 毎日06:00 JST | 日曜〜土曜の7人を週初めに一度だけシャッフルして固定し、毎日当日担当1人の新しい10枚とコラムを公開する。既刊第1号は保持し、新号は公開済み特集だけを目次へ順に追加する。素材は既存のモデル別GPT制作チャットから受領し、編集・掲載担当は新規生成をしない。日次近況は下記の人物別既存タスクへ分担し、編集は未完了の復旧だけを扱う。新しいタスク・workflowは作らない。既存7人の制作タスクは毎日の近況と、EDITORIAL_LOOP「写真ストックと制作量」に定める在庫連動の補充・原本受渡しを同じ既存枠で行う。100枚は累計目標で、追加の枠や臨時起動による埋め合わせはしない。形式・固定順・遅延・品質・プロフィールはEDITORIAL_LOOPを正本とする |
+| 週刊グラビア編集・公開 | 毎日06:00 JST | 日曜〜土曜の7人を週初めに一度だけシャッフルして固定し、毎日当日担当1人の新作とコラムを[写真特集の掲載基準](EDITORIAL_LOOP.md#写真ストックと制作量)に従って公開する。既刊第1号は保持し、新号は公開済み特集だけを目次へ順に追加する。素材は既存のモデル別GPT制作チャットから受領し、編集・掲載担当は新規生成をしない。日次近況は下記の人物別既存タスクへ分担し、編集は未完了の復旧だけを扱う。新しいタスク・workflowは作らない。既存7人の制作タスクは毎日の近況と、EDITORIAL_LOOP「写真ストックと制作量」に定める在庫連動の補充・原本受渡しを同じ既存枠で行う。100枚は累計目標で、追加の枠や臨時起動による埋め合わせはしない。形式・固定順・遅延・品質・プロフィールはEDITORIAL_LOOPを正本とする |
 | 未来相場観測室 | 平日08:30（寄り前）・09:40（寄り後）・12:40（後場）・15:50（引け後）の4枠 | 週20枠。確認できた日米の市況と注目株の値動き・公表材料を既存枠で届ける。新材料がない枠は見送る。記事・出典・既刊の扱いは[SERIAL_EDITING_GUIDE](SERIAL_EDITING_GUIDE.md#未来相場観測室の市況と注目株)を参照 |
 | X朝・X夜 | 一時停止 | 手動投稿の原稿案と配信後の編集メモ |
 | X自動投稿 | 停止中 | 本人の明示依頼でのみ再開する。[送信設定と停止手順](../social-bot/article-picks/README.md#配信) |
@@ -79,6 +79,8 @@
 原稿のCIを失効させる保守変更（実行コード・テストなど）を統合する時は、承認済みでCI・自動統合中の原稿を先に通す。原稿がこの修正自体を待っている場合は、修正を先に統合する。
 
 実ログが`Main runtime changed since CI; fresh CI is required`など新しいCIを要求した場合は、実行コード以外の差分でも旧headの許可で押し通さない。旧許可を外して保存・読み戻し、同PRへ最新mainを通常mergeする。本文・採用画像・字幕・既刊と予測履歴の保持を確かめ、kind別の必要確認を満たした新headでCIと承認参照を更新する。現在の実コードが認めるdocs-only等の例外を勝手に広げず、成功済みの無関係なCIや古いattemptを流用しない。
+
+承認がCI完了より後でも、同じPR本文に許可を保存し、下書きならreadyにする。GitHubの `Publication notice` は変更通知で、検査結果には数えない。mainの公開処理が承認者・現head・実際の `test` の成功を再照合する。CI完了と通知が重なっても同じPRの処理は直列に進む。
 
 ニュース・市況・本人近況の承認済みPRが未統合なら、同じPR・head・実CIを下記の`readHandoffStatus`へ渡す。本人近況のPR・headは初読一覧の`outside_scope`で確認できる。`finalizer_run_id`を省くと当該CI実行・attemptに対応する失敗runを1回探す。許可を後で記入した場合は`Publication head <head> (PR #<番号>)`の実run IDを渡す。`latest_main_requires_fresh_ci`は、種別・PR・head・CIが一致した失敗ログに基づく。`tested_main`と`current_main`は停止時の値なので、現担当と最新の実行状況を照合して上の手順で復旧する。
 
@@ -168,10 +170,19 @@ GPTは許可の保存と再読後に「CI・公開検証へ移譲済み」とし
 
 ```js
 const C = new Function(helperSource + "\nreturn CastStoryContext;")();
-text(await C.read({fetchFile, ref: mainSha, modelId, now: new Date().toISOString(), skipIfRecorded: true, compactPhotos: true}));
+const Q = new Function(quotaSource + "\nreturn PhotoGenerationQuota;")();
+const queueKey = "weekly-originals:" + mainSha + ":" + modelId;
+store(queueKey, null);
+text(await C.read({fetchFile, fetchRepository, inspectWeekly: Q.inspect, ref: mainSha, modelId,
+  keepOriginals: packet => store(queueKey, packet),
+  now: new Date().toISOString(), skipIfRecorded: true, compactPhotos: true}));
 ```
 
 `fetchFile`は実際に露出したGitHubの`fetch_file`へ束縛する。`story_records_only`は当日記録の照合、`metadata_only`は投稿準備用のメタデータ照合を示す。どちらも実画像と本番配信は未確認。`open_prs: unknown`を0件とせず、本人のPRだけ別に確認する。当日既刊があれば追加しない。新規投稿は返却された `source.story_path`（本人専用ファイル）へ原文を1件追記し、そのファイルの `blob_shas` を照合して通常のPRへ進める。CLIの `adopt_cast_story.py --write` も同じ場所を使う。採用時は下記の既存原文・写真照合を通す。
+
+同じmainの `scripts/photo_generation_quota.js` を `quotaSource`、GitHubの `fetch({url})` を `fetchRepository` に渡す。近況掲載済みでも `weekly_handoff.supply` を処理する。本人名を含む候補枝のheadは探索用で、在庫数や採用の証明にはしない。未完予約は前週の `carry.pending`、当週の `pending` の順で同じIDから回収し、上限到達なら既存原本だけを扱う。台帳未検出は消費0を意味しない。読取失敗時は該当台帳を再確認する。補充時は[在庫と原本受渡し](EDITORIAL_LOOP.md#写真ストックと制作量)に従い、保存試験・予約を通してから1枚ずつ進める。
+
+本人宛ての固定原本一覧がある場合、`weekly_handoff.originals` は掲載台帳と照合した参照数を返す。既存予約・保存済みの同じSHAを先に照合し、未着のものだけ `load(queueKey).files` から選ぶ。`materialize_verified_reference` は[Libraryからの回収](NATIVE_IMAGE_BYTES.md#blocked-photo-file-reference)へ、`look_up_original_names` は新しく参照できる原本のファイル名とSHAの照合へ進む。IDや番号の推測、同じ未着確認の繰り返し、原本参照のログ出力をしない。`unverified` は元の引継ぎを確認。受領後の照合には固定commitを使い、参照数を在庫や生成許可に換算しない。
 
 応答の `weekly_handoff.status` が `found` なら、近況が当日公開済みでも `handoff` にある本人の次操作を同じ枠で続ける。`not_listed` は明示された本人宛ての行がないことを示し、在庫数は未確認。`unverified` は `reason` と[週刊の引継ぎ](DAILY_EDITORIAL_BRIEF.md#weekly-stock-handoff)を照合する。本人の太字見出しに本番プロフィールをリンクすると、既刊時は人物カタログの読取を省ける。従来の人名表記は同じ版のカタログで照合する。
 

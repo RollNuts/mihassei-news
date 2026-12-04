@@ -25,6 +25,12 @@ var PublicationReviewContext = (function () {
   function matches(pattern, value) {
     return typeof value === "string" && !/[\r\n]/.test(value) && pattern.test(value);
   }
+  function validationRun(run, head, number) {
+    // The same workflow also relays metadata edits, which never run the test job.
+    const notice = "Publication notice " + head + " (PR #" + number + ") ";
+    return run.path === CI_WORKFLOW && run.event === "pull_request" && run.head_sha === head
+      && !["publish", "photo", "verify", "skip"].some(kind => run.display_title === notice + kind);
+  }
   function calendarDay(day) {
     if (!matches(/^\d{4}-\d\d-\d\d$/, day) || day.startsWith("0000-")) return false;
     const time = Date.parse(day + "T00:00:00Z");
@@ -244,15 +250,14 @@ var PublicationReviewContext = (function () {
       // A check called "test" does not identify the required workflow or this PR.
       // Use the repository runs route supported by the existing GitHub reader.
       const runs = await pages("/actions/runs?event=pull_request&head_sha=" + pr.head.sha, "workflow_runs");
-      const candidates = runs.filter(run => run.path === CI_WORKFLOW
-        && run.event === "pull_request" && run.head_sha === pr.head.sha);
+      const candidates = runs.filter(run => validationRun(run, pr.head.sha, pr.number));
       if (!candidates.length) return { state: "ci_unverified" };
       require(candidates.every(run => Number.isSafeInteger(run.id) && run.id > 0), "Invalid CI run identity");
       const latest = candidates.reduce((a, b) => a.id > b.id ? a : b);
       const run = await get("/actions/runs/" + latest.id);
       const binding = { ci_run_id: latest.id };
-      if (run.id !== latest.id || run.path !== CI_WORKFLOW || run.event !== "pull_request"
-          || run.head_sha !== pr.head.sha || run.head_repository?.full_name !== REPOSITORY
+      if (run.id !== latest.id || !validationRun(run, pr.head.sha, pr.number)
+          || run.head_repository?.full_name !== REPOSITORY
           || !Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1
           || !Array.isArray(run.pull_requests)
           || run.pull_requests.filter(p => p.number === pr.number && p.head?.sha === pr.head.sha
@@ -581,6 +586,9 @@ var PublicationReviewContext = (function () {
         require(target.status !== "rejected", "Requested photograph remains rejected");
       }
       let rows = report.photo_followup.filter(row => row.status !== "rejected" && (slug === undefined || row.slug === slug));
+      // Queue arrived JPEGs before unresolved claims, consistently across pages.
+      const pendingFirst = (a, b) => Number(b.status === "pending") - Number(a.status === "pending");
+      rows.sort(pendingFirst);
       const searchLimit = 8;
       async function findSources(row, includeReady = false) {
         const source = '"photo-recovery" AND "' + row.article_sha256 + '"';
@@ -740,7 +748,7 @@ var PublicationReviewContext = (function () {
       const main = await get(API + "/git/ref/heads/main");
       require(main.object?.sha === ref, "Main moved during photograph lookup");
       return { status: "checked", check_sha: checkRef, selected: selected.sort((a, b) =>
-        Number(!!b.ready_candidate) - Number(!!a.ready_candidate) || a.pr - b.pr), attention,
+        Number(!!b.ready_candidate) - Number(!!a.ready_candidate) || pendingFirst(a, b) || a.pr - b.pr), attention,
         ...(priority && { resume_inventory: { batchSize: 3 } }),
         next_offset: cursor < rows.length ? cursor : null, ...(slug === undefined ? {} : { scoped_slug: slug }), may_generate: false };
     } catch (error) {
@@ -794,13 +802,12 @@ var PublicationReviewContext = (function () {
       value.base?.repo?.full_name, value.merge_commit_sha, value.merged_at, value.body];
     const runIdentity = value => [value.id, value.path, value.event, value.head_sha,
       value.head_branch, value.repository?.full_name, value.head_repository?.full_name,
-      value.run_attempt, value.status, value.conclusion, value.updated_at];
+      value.run_attempt, value.status, value.conclusion, value.updated_at, value.display_title];
     async function latestCI() {
       const listing = await get("/actions/runs?event=pull_request&head_sha=" + head + "&per_page=100");
       check(Array.isArray(listing.workflow_runs) && listing.total_count === listing.workflow_runs.length
         && listing.total_count <= 100, "ci_inventory_incomplete");
-      const candidates = listing.workflow_runs.filter(run => run.path === CI_WORKFLOW
-        && run.event === "pull_request" && run.head_sha === head
+      const candidates = listing.workflow_runs.filter(run => validationRun(run, head, number)
         && (!discoverCI || run.head_branch === snapshot.head.ref
           && run.head_repository?.full_name === REPOSITORY));
       if (discoverCI && !candidates.length) throw Error("ci_run_not_observed");
@@ -965,6 +972,7 @@ var PublicationReviewContext = (function () {
       result.stage = "ci";
       ciListing = await latestCI();
       const ci = await run(ciListing[0], CI_WORKFLOW, ["pull_request"], head, snapshot.head.ref, "ci");
+      check(validationRun(ci, head, number), "ci_run_unbound");
       check(ci.run_attempt === ciListing[1], "ci_attempt_unbound");
       check(Array.isArray(ci.pull_requests), "ci_pr_binding_unverified");
       const linked = ci.pull_requests.filter(item => item.number === number && item.head?.sha === head
@@ -996,14 +1004,16 @@ var PublicationReviewContext = (function () {
       }
       result.stage = "finalizer";
       const failureScope = story ? "story" : "publication";
+      const ciTitle = "Publication head " + head + " (CI " + ci.id + "/" + ci.run_attempt + ")";
+      const prTitle = "Publication head " + head + " (PR #" + number + ")";
+      const trustedFinalizer = value => value.event === "workflow_run" && value.head_branch === "main"
+        && (value.display_title === ciTitle || value.display_title === prTitle);
       if (snapshot.merged && finalizer_run_id === undefined) {
         const mergedAt = Date.parse(snapshot.merged_at);
         check(Number.isFinite(mergedAt) && Date.parse(ci.created_at) <= mergedAt, "merge_time_unverified");
-        const ciTitle = "Publication head " + head + " (CI " + ci.id + "/" + ci.run_attempt + ")";
-        const prTitle = "Publication head " + head + " (PR #" + number + ")";
         finalizer_run_id = await uniqueVerificationRun("created=" + encodeURIComponent(ci.created_at + ".." + snapshot.merged_at),
           "finalizer", value => Date.parse(value.run_started_at) <= mergedAt && Date.parse(value.updated_at) >= mergedAt
-            && (value.event === "workflow_run" && value.head_branch === "main" && value.display_title === ciTitle
+            && (trustedFinalizer(value)
               || value.event === "pull_request_target" && value.display_title === prTitle
                 && (value.head_branch === "main" || value.head_branch === snapshot.head.ref && value.head_sha === head)));
       }
@@ -1015,9 +1025,7 @@ var PublicationReviewContext = (function () {
           + encodeURIComponent(">=" + ci.created_at) + "&per_page=100");
         check(Array.isArray(listing.workflow_runs) && listing.total_count === listing.workflow_runs.length
           && listing.total_count <= 100, failureScope + "_finalizer_inventory_incomplete");
-        const title = "Publication head " + head + " (CI " + ci.id + "/" + ci.run_attempt + ")";
-        const matching = listing.workflow_runs.filter(item => item.path === VERIFY && item.event === "workflow_run"
-          && item.head_branch === "main" && item.display_title === title && positive(item.id));
+        const matching = listing.workflow_runs.filter(item => item.path === VERIFY && trustedFinalizer(item) && positive(item.id));
         check(matching.length === 1, failureScope + "_finalizer_unverified");
         finalizer_run_id = matching[0].id;
       }

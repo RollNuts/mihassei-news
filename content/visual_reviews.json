@@ -1171,6 +1171,8 @@
     "closed-restaurant-scent-small-batch-orders": {"decision":"accepted","article_sha256":"2351f463407986b73aed4356cc8366c98d56b5e78a48eb32b908f44ee87ac540","image_sha256":"c597c776e806a06457563537262dd161edccc7c0035cdaa278ffbc5341a47b85","reviewed_at":"2026-12-02T23:13:47.522Z","note":"固定候補commitの原本と1200×675 JPEGを表示。年配の料理人が自宅の木の卓で小さな無地の箱を開き、箱内のコーン型のお香と手前の陶皿のお香が見える。手指と箱の接触は自然、冬の窓光で生活の場面として成立。本文末段の自分の店のお香を受け取る動作に一致し、読める文字・ロゴ・比較図なし。"}
   ,
     "stage-crew-motion-reconstruction-touring-sets": {"decision":"accepted","article_sha256":"a86399c5bd6e12678d28eebab793247de81d17a40ac30632fb9483f6cbe06375","image_sha256":"fb546affe726ac6faf6352461fbca80618a7e311dad97dfe585777340d5ad765","reviewed_at":"2026-12-03T11:10:21.251Z","note":"固定候補05bf7c9a8ae9315dae89d6aa0d3bb89d290b20f1の原PNGと1200×675 JPEGを実表示し、現本文6段落と照合。舞台裏で成人の大道具係二人が大きな木製窓枠を持ち、床テープで狭い角を示した通路で運ぶ姿、頭部の小型カメラ、離れて見守る舞台監督が確認できる。本文冒頭の動作記録・運搬検討の場面に一致する。持ち手改造後の寸法検証を写真だけで証明するものではない。肌・髪・手袋・綿の作業服、傷のある床、木目と劇場照明の陰影が普通の現場写真として自然。小カード相当のJPEGでも窓枠・二人の動作・カメラを識別でき、文字やロゴの誤読もない。"}
+  ,
+    "port-shared-flood-defense-small-warehouse-gate": {"decision":"accepted","article_sha256":"c0069a86351b3c7e2d84a3b60e6ca178614abccc09e3aca42587db0feec01df3","image_sha256":"400c3120bf6fe9f953632bf0eb6e8f28f26a06860908f43773cab066e88618b6","reviewed_at":"2026-12-03T23:12:42.114Z","note":"固定候補ea4231baの原PNG・1200×675 JPEGを実表示し本文6段落と照合。海沿いの連続したコンクリート防潮壁の開いた車両門を無銘のトラックが通り、小さな倉庫と大きな物流施設が背後に並ぶ。成人作業員は車線外の安全な縁に立ち、平時の共用出入口という冒頭場面に合う。冬の自然光、舗装・鋼製門・倉庫壁の質感は自然で、災害や危険な閉鎖操作・読める看板やロゴはない。費用負担・土地所有・企業間契約を写真だけで証明せず本文の説明と併せる。原PNG6分割とJPEGを固定commitから読戻し、SHAと再変換一致を確認。"}
   },
   "version": 1
 }

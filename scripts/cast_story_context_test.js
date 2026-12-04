@@ -442,3 +442,82 @@ test("mixed legacy and linked weekly assignments share the catalog read on both 
   assert.equal(result.today_has_record, true);
   assert.deepEqual(result.weekly_handoff, { status: "unverified", reason: "weekly_creator_unverified" });
 });
+
+test("daily story already recorded still checks weekly supply and isolates a broken ledger", async () => {
+  const input = fixture();
+  input.stories.stories.push(story(input,1,"2026-11-17T15:01:00Z"));
+  const opts = {ref:REF,modelId:input.modelId,now:NOW,skipIfRecorded:true,fetchFile:reader(input).fetchFile,
+    fetchRepository:async()=>({result:{content:"[]"}}),inspectWeekly:require("./photo_generation_quota.js").inspect};
+  const result = await context.read(opts);
+  assert.equal(result.today_has_record,true);
+  assert.equal(result.weekly_handoff.supply.status,"ledger_not_seen");
+  assert.equal(result.weekly_handoff.supply.may_generate,false);
+  const failed = await context.read({...opts,inspectWeekly:()=>{throw Error("offline");}});
+  assert.equal(failed.today_has_record,true);
+  assert.equal(failed.weekly_handoff.supply.next,"recheck_weekly_ledger");
+});
+
+function recoveryWorld(library) {
+  const input = fixture(), ledger = reader(input);
+  const commit = "9".repeat(40), inventory = "8".repeat(40), issue = "november-saya-test";
+  const dir = "maintenance/photo-issue-plans/" + issue + "/";
+  const file = library ? "library-receipts.json" : "source-inventory-unreceived-20261201.json";
+  const link = "https://github.com/RollNuts/mihassei-news/blob/" + commit + "/" + dir + file;
+  input.brief = handoffHeading + "\n" + sayaHandoff + "[原本](" + link + ")";
+  input.stories.stories.push(story(input,1,"2026-11-17T15:01:00Z"));
+  input.catalog.issues[0].images["01"].source_sha256 = SHA(301);
+  const chat = "https://chatgpt.com/c/6af86796-53b4-83ee-98e4-6e5509d8ced6";
+  const rows = [1,2,3].map(i => ({model_id:input.modelId,source_sha256:SHA(300+i),source_ordinal:i,
+    source_bytes:4000,width:1024,height:1536,filename:i+".png",source_filename:i+".png",file_name:i+".png",
+    file_id:"file_"+i,library_file_id:"libfile_"+i,status:"succeeded",source_format:"PNG",source_chat_url:chat,
+    source_observed_file_id:"file_origin"+i}));
+  const owner = {issue,model_id:input.modelId,source_chat_url:chat};
+  const records = {
+    [file]:{...owner,source_inventory_commit:inventory,source_inventory_path:dir+"original-inventory.json",
+      count:3,items:rows,kind:"source_inventory_unreceived"},
+    "original-inventory.json":{...owner,items:rows.map(r=>({source_ordinal:r.source_ordinal,sha256:r.source_sha256,
+      bytes:r.source_bytes,width:r.width,height:r.height,filename:r.filename,observed_file_id:r.source_observed_file_id}))},
+    "source-original-qa.json":{...owner,source_inventory:{commit:inventory,path:dir+"original-inventory.json",source_chat_url:chat},
+      items:rows.map(r=>({...r,observed_file_id:r.source_observed_file_id,original_individually_displayed_and_seen:true,
+        editorial_status:r.source_ordinal===3?"hold":"usable_reserve"}))}
+  };
+  const kept = [];
+  const run = () => context.read({ref:REF,modelId:input.modelId,now:NOW,skipIfRecorded:true,keepOriginals:p=>kept.push(p),
+    fetchFile:args=>{
+      if (!args.path.startsWith(dir)) return ledger.fetchFile(args);
+      const name=args.path.slice(dir.length);
+      assert.equal(args.ref,name==="original-inventory.json"?inventory:commit);
+      return {encoding:"utf-8",content:JSON.stringify(records[name]),sha:commit,path:args.path};
+    }});
+  return {run,rows,kept,records,input};
+}
+test("daily recovery joins immutable Library receipts and reviews, omitting holds, published cuts and private IDs",async()=>{
+  const w=recoveryWorld(true), result=await w.run(), originals=result.weekly_handoff.originals;
+  assert.equal(result.today_has_record,true);
+  assert.equal(originals.next,"materialize_verified_reference");
+  assert.equal(originals.count,1);
+  assert.equal(originals.image_bytes_verified,false);
+  assert.equal(originals.may_generate,false);
+  assert.equal(w.kept[0].files[0].file_id,"file_2");
+  assert(!JSON.stringify(result).includes("file_2"));
+});
+test("unreceived inventory gives name hints without making up an ordinal or a Library ID",async()=>{
+  const w=recoveryWorld(false);
+  w.rows[1].source_ordinal=null;
+  const result=await w.run();
+  assert.equal(result.weekly_handoff.originals.next,"look_up_original_names");
+  assert.equal(result.weekly_handoff.originals.count,2);
+  assert.equal(w.kept[0].files[0].source_ordinal,null);
+  assert(!("file_id" in w.kept[0].files[0]));
+});
+test("changed receipt or ambiguous inventory never grants access or breaks story reads",async()=>{
+  for(const mutate of [w=>w.rows[1].source_sha256=SHA(78),w=>w.records["source-original-qa.json"].model_id="other",
+    w=>w.rows[1].source_ordinal=1,w=>w.rows[1].file_name="../bad.png",w=>w.rows[1].width++,
+    w=>w.rows[1].source_chat_url="other",w=>w.input.brief+=w.input.brief.split("[原本]")[1]]) {
+    const w=recoveryWorld(true);mutate(w);
+    const result=await w.run();
+    assert.equal(result.today_has_record,true);
+    assert.equal(result.weekly_handoff.originals.status,"unverified");
+    assert.deepEqual(w.kept,[]);
+  }
+});
