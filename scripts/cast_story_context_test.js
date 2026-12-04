@@ -442,3 +442,17 @@ test("mixed legacy and linked weekly assignments share the catalog read on both 
   assert.equal(result.today_has_record, true);
   assert.deepEqual(result.weekly_handoff, { status: "unverified", reason: "weekly_creator_unverified" });
 });
+
+test("daily story already recorded still checks weekly supply and isolates a broken ledger", async () => {
+  const input = fixture();
+  input.stories.stories.push(story(input,1,"2026-11-17T15:01:00Z"));
+  const opts = {ref:REF,modelId:input.modelId,now:NOW,skipIfRecorded:true,fetchFile:reader(input).fetchFile,
+    fetchRepository:async()=>({result:{content:"[]"}}),inspectWeekly:require("./photo_generation_quota.js").inspect};
+  const result = await context.read(opts);
+  assert.equal(result.today_has_record,true);
+  assert.equal(result.weekly_handoff.supply.status,"ledger_not_seen");
+  assert.equal(result.weekly_handoff.supply.may_generate,false);
+  const failed = await context.read({...opts,inspectWeekly:()=>{throw Error("offline");}});
+  assert.equal(failed.today_has_record,true);
+  assert.equal(failed.weekly_handoff.supply.next,"recheck_weekly_ledger");
+});

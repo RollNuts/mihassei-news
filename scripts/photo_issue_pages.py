@@ -198,8 +198,9 @@ def render_photo_issue(issue, model, layout, *, edition=None):
     first = cover_shot(issue)
     remaining = [shot for shot in issue["shots"] if shot["id"] != first["id"]]
     column = "".join(f'<p>{h(paragraph)}</p>' for paragraph in issue["column"])
-    opening = "".join(_photo_figure(issue, shot) for shot in remaining[:4])
-    closing = "".join(_photo_figure(issue, shot) for shot in remaining[4:])
+    split = len(issue["shots"]) // 2 - 1  # The cover already opens the feature.
+    opening = "".join(_photo_figure(issue, shot) for shot in remaining[:split])
+    closing = "".join(_photo_figure(issue, shot) for shot in remaining[split:])
     source = (issue.get("source_article") or {}).get("slug")
     related = (f'<p class="photo-issue-related"><a href="/articles/{h(source)}/">'
                f'{h(model["name"])}が登場する記事を読む <span aria-hidden="true">↗</span></a></p>'

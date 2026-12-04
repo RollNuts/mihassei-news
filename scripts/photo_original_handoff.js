@@ -1051,6 +1051,13 @@ var PhotoOriginalHandoff = (() => {
       requireThat(data.schema_version === 1 && Array.isArray(data.issues), "Invalid edition catalog");
       return data.issues;
     }
+    function plannedCutCount(issue) {
+      const shots = issue.shots;
+      requireThat(Array.isArray(shots) && shots.length >= 6 && shots.length <= 10 &&
+        shots.every((shot, i) => shot?.id === String(i + 1).padStart(2, "0")),
+      "Expected 6–10 ordered release cuts");
+      return shots.length;
+    }
     // One saved editorial selection; source ordinals can repeat across different archives.
     async function openReviewedSelection({issue, selectionCommit, releaseCommit, importedAt}) {
       const prefix = planPrefix(issue.slug), path = prefix + "handoff.json";
@@ -1065,11 +1072,12 @@ var PhotoOriginalHandoff = (() => {
           record.branch === "photo-issue-plan/" + issue.slug && Array.isArray(record.candidates), "Wrong candidate handoff");
         return record;
       }
+      const count = plannedCutCount(issue);
       const selectedHandoff = await handoff(selectionCommit), review = selectedHandoff.editorial_review;
       requireThat(review?.status === "selected_pending_release_receipts" && review.model_id === issue.model_id &&
-        GIT.test(review.candidate_commit) && Array.isArray(review.selected) && review.selected.length === 10 &&
-        review.face_and_body_reference_checked === true && review.byte_readback_count === 10 &&
-        review.reviewed_jpeg_count >= 10 && review.previous_catalog_sha_overlap === 0, "Missing completed editorial selection");
+        GIT.test(review.candidate_commit) && Array.isArray(review.selected) && review.selected.length === count &&
+        review.face_and_body_reference_checked === true && review.byte_readback_count === count &&
+        Number.isSafeInteger(review.reviewed_jpeg_count) && review.reviewed_jpeg_count >= count && review.previous_catalog_sha_overlap === 0, "Missing completed editorial selection");
       const commit = review.candidate_commit;
       const sourceHandoff = commit === selectionCommit ? selectedHandoff : await handoff(commit);
       requireThat(matchesProducer(selectedHandoff, sourceHandoff) && same(selectedHandoff.candidates, sourceHandoff.candidates),
@@ -1083,7 +1091,7 @@ var PhotoOriginalHandoff = (() => {
       const live = await reviewHead("main"), current = await catalog(live);
       const editing = releaseCommit === live ? current : await catalog(releaseCommit);
       const drafts = [...current, ...editing, issue].filter(item => item.slug === issue.slug);
-      requireThat(drafts.every(item => item.state === "draft" && item.issue_sha256 === issue.issue_sha256 &&
+      requireThat(drafts.every(item => item.state === "draft" && plannedCutCount(item) === count && item.issue_sha256 === issue.issue_sha256 &&
         item.model_id === issue.model_id && item.model_snapshot.master.sha256 === issue.model_snapshot.master.sha256 &&
         item.model_snapshot.body_profile_sha256 === issue.model_snapshot.body_profile_sha256),
       "Feature already published or release draft changed");
@@ -1267,11 +1275,12 @@ var PhotoOriginalHandoff = (() => {
       return {base:ref.commit, tree:gitId(tree,"tree"), cuts:Object.keys(release.images).length};
     }
     async function stockContext(issue, releaseCommit, modelId, groups) {
+      const count = plannedCutCount(issue);
       const live = await reviewHead("main");
       const current = await catalog(live), editing = releaseCommit === live ? current : await catalog(releaseCommit);
       const targets = editing.filter(i => i.slug === issue.slug);
       requireThat(issue.state === "draft" && issue.model_id === modelId && issue.model_snapshot?.id === modelId && HASH.test(issue.issue_sha256) &&
-        targets.length <= 1 && targets.every(i => i.state === "draft" && i.model_id === issue.model_id &&
+        targets.length <= 1 && targets.every(i => i.state === "draft" && plannedCutCount(i) === count && i.model_id === issue.model_id &&
           i.issue_sha256 === issue.issue_sha256 && i.model_snapshot.master.sha256 === issue.model_snapshot.master.sha256 &&
           i.model_snapshot.body_profile_sha256 === issue.model_snapshot.body_profile_sha256) &&
         !current.some(i => i.slug === issue.slug && i.state === "published"), "Expected the editor's fixed draft for this producer");
