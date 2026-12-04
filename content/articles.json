@@ -1,5 +1,68 @@
 [
   {
+    "slug": "freestyle-basketball-copy-award",
+    "category": "スポーツ",
+    "flash": "観客が再現した技に大会賞",
+    "art": "generic",
+    "fiction_company": "輪拍フリースタイル連盟（架空）",
+    "fiction_at": "2031-12-04T19:30:00+09:00",
+    "published_at": "2026-12-04T19:30:00+09:00",
+    "publication_slot": "2026-12-04T19:30:00+09:00",
+    "title": "バスケの技、観客がまねできた人数で表彰　初戦敗退の選手が別の賞を獲得",
+    "summary": "2031年、輪拍フリースタイル連盟の大会で、バスケットボールの技を観客が再現できた人数を競う部門が始まった。会場と各地の練習場の映像からボールの動きを照合する仕組みにより、初戦で敗れた選手が、初心者にもできる技で観客部門の賞を獲得した。",
+    "paragraphs": [
+      "輪拍フリースタイル連盟の大会で、初戦で敗れた選手が、競技を終えた後にもう一度表彰台に上がった。選手が披露した、ボールを腰の周りで回して反対の手で受け取る技を、会場と各地の練習場で最も多くの観客が再現したためだ。",
+      "フリースタイルバスケットボールは、音楽に合わせてボールを操る技を披露し、選手同士が競う競技だ。連盟は今年、通常の勝敗とは別に、初めて観戦する人にもボールに触れてもらう部門を設けた。参加を希望する選手は、試合中に披露した技のうち一つを登録する。試合で敗れても登録した技は観客部門に残る。",
+      "観客は休憩時間に、会場内の練習区画か、提携する各地の体育館で挑戦できる。選手の動きを正面と側面から撮影した映像を見ながら、同じようにボールを動かす。練習区画のカメラは手とボールの位置を読み取り、技ごとに定めた動作の順番を満たしたかを判定する。判定が曖昧な場合は係員が確認する。参加者は同じ技で一度だけ得点に数えられ、撮影を希望しない人も判定なしで練習できる。",
+      "従来の観客投票では拍手を送れば参加できたが、それだけでは観戦後に実際にボールを手に取った人は分からなかった。連盟はカメラの設置費や練習場所の人件費を負担し、普及活動に協賛する企業から観客部門の賞金を集めた。安全に試せる技だけを登録対象にし、通常の競技では引き続き難しい技も含めて審査員が勝敗を決める。",
+      "この日、決勝へ進んだ選手は複雑なドリブルを登録した。練習区画では何度もボールを取り落とす人がいた。一方、初戦敗退の選手は、初心者向けの技を登録した。会場でボールを借りた観客が成功すると、隣で見ていた友人も列に並んだ。各地の体育館からも同じ技の成功が次々に報告された。集計の結果、決勝の勝者とは別の選手が観客部門を制した。",
+      "大会終了後、観客部門を逃した決勝進出者が練習区画に現れた。自分の技を観客がどこで失敗したのか見てみたいという。ボールを借りたばかりの女性に声を掛け、手の動きを一つずつ変えながら、一緒に練習を始めた。"
+    ],
+    "source": {
+      "kind": "企業の公式発表",
+      "publisher": "株式会社TOKO",
+      "published_at": "2026-12-04T15:34:00+09:00",
+      "url": "https://prtimes.jp/main/html/rd/p/000000005.000174088.html",
+      "topic": "2026年12月4日、株式会社TOKOは音楽に合わせて技を競うフリースタイルバスケットボール大会GroovMixの10周年記念年間王者決定戦を12月20日に開催すると発表した。地域予選やU-15カテゴリーも紹介されている。2031年の輪拍フリースタイル連盟、観客の動作判定、観客部門と結果は創作。"
+    },
+    "scene_prompt": "Horizontal 16:9 realistic documentary newspaper photograph inside a fictional Japanese indoor freestyle basketball event, adult participants in a separate supervised practice area, an adult freestyle athlete demonstrating how to pass a single orange basketball around the waist to an adult beginner, other adult spectators watching from a safe distance, a small fixed camera on a tripod at the edge of the practice floor, natural indoor sports lighting, unbranded clothing, no readable text, no logos.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "バスケットボール",
+      "観戦"
+    ],
+    "satire_tags": [
+      "評価の逆転"
+    ],
+    "x_tags": [
+      "バスケ",
+      "フリースタイル"
+    ],
+    "x_tickers": [],
+    "reader_interest": "fandom_entertainment",
+    "editorial_lane": "social_life",
+    "editorial_form": "satire",
+    "editorial_tone": "comic_exaggeration",
+    "editorial_payoff": "action",
+    "editorial_signature": {
+      "present": "音楽と技術を競うフリースタイルバスケの大会が地域や世代を広げて開催される",
+      "target": "フリースタイルバスケ大会に観客が再現した技の人数を競う別部門が登場する",
+      "action": "会場と遠隔練習場で手とボールの動きを判定して成功した参加者数を集計する",
+      "outcome": "通常競技の初戦敗退者が初心者向けの技で観客部門の賞を獲得し決勝進出者が観客の失敗を一緒に練習して調べる"
+    },
+    "reader_clarity": {
+      "who": "選手",
+      "action": "観客が再現した技の人数を競う別部門で表彰を受ける",
+      "oddity": "通常競技で初戦敗退した選手が初心者にもできる技で別の賞を獲得し、決勝進出者が観客の失敗から学ぶ"
+    },
+    "behavior_basis": {
+      "motive": "連盟は観戦から実際の競技参加につながる人を増やし、選手は別部門の賞金と技の普及を狙う",
+      "ordinary_alternative": "従来の拍手や人気投票で観客賞を決める",
+      "why_not": "人気投票だけでは実際にボールを手に取って挑戦したか分からないため動作の成功を集計する",
+      "evidence_quote": "従来の観客投票では拍手を送れば参加できたが、それだけでは観戦後に実際にボールを手に取った人は分からなかった。"
+    }
+  },
+  {
     "slug": "port-shared-flood-defense-small-warehouse-gate",
     "category": "政治",
     "flash": "港の防潮設備を共同で整備",
