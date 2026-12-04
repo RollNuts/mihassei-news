@@ -9142,9 +9142,9 @@
         ]
       },
       {
-        "heading": "東証プライムの下落銘柄が増える",
+        "heading": "東証プライムの下落銘柄は約8割",
         "paragraphs": [
-          "株探の11時31分配信によると、前引けの東証プライムは値上がり303銘柄、値下がり1,192銘柄、変わらず51銘柄でした。騰落が判明した1,546銘柄のうち下落は約77%（本紙計算）。日経平均の反落だけでなく、幅広い銘柄で前日終値を下回りました。"
+          "株探の11時31分配信によると、前引けの東証プライムは値上がり303銘柄、値下がり1,192銘柄、変わらず51銘柄でした。値上がり・値下がり・変わらずの計1,546銘柄のうち下落は約77%（本紙計算）。日経平均の反落だけでなく、幅広い銘柄で前日終値を下回りました。"
         ]
       },
       {
@@ -9220,7 +9220,25 @@
       }
     ],
     "conditions": [],
-    "picks": [],
+    "picks": [
+      {
+        "exchange": "東証",
+        "code": "1719",
+        "currency": "JPY",
+        "market_date": "2026-12-04",
+        "previous_market_date": "2026-12-03",
+        "price_kind": "intraday",
+        "name": "安藤ハザマ",
+        "previous_close": 1817,
+        "close": 1783.5,
+        "direction": "下落",
+        "observed_at": "2026-12-04T11:30:00+09:00",
+        "source_url": "https://finance.yahoo.co.jp/quote/1719.T",
+        "corporate_action_checked": true,
+        "adjustment_note": "Yahoo!ファイナンスの3日終値と調整後終値はともに1,817円。株価ランキング通信の分割・併合欄に記録なし。分割調整なしで比較。",
+        "context": "安藤ハザマは4日朝、2027年3月期の連結営業利益の会社予想を376億円から216億円へ引き下げた。茨城県東海村の発電所防潮堤工事の補修・補強などで約160億円の追加費用等を見込む。一方、政策保有株式の売却益などを織り込んだ純利益予想は269億円から276億円へ引き上げ、配当予想は据え置いた（同日公表の業績予想修正資料）。"
+      }
+    ],
     "sources": [
       {
         "title": "日経平均プロフィル：4日11時30分の指数値",
@@ -9249,6 +9267,30 @@
       {
         "title": "NYSE：取引日程",
         "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "安藤ハザマ：2027年3月期通期業績予想の修正（会社開示PDF）",
+        "url": "https://tdnet-pdf.kabutan.jp/20261204/140120261203591500.pdf",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "Yahoo!ファイナンス：安藤ハザマ4日11時30分の株価",
+        "url": "https://finance.yahoo.co.jp/quote/1719.T",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "Yahoo!ファイナンス：安藤ハザマ3日の終値・調整後終値",
+        "url": "https://finance.yahoo.co.jp/quote/1719.T/history",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "株価ランキング通信：安藤ハザマの株式分割・併合欄",
+        "url": "https://kabu.money-plan.net/detail/1719.htm",
         "published_on": "2026-12-04",
         "checked_on": "2026-12-04"
       }
