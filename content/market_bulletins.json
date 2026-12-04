@@ -8874,5 +8874,128 @@
         "checked_on": "2026-12-03"
       }
     ]
+  },
+  {
+    "slug": "2026-12-04-open",
+    "day": "2026-12-04",
+    "slot": "open",
+    "coverage": "investor",
+    "published_at": "2026-12-04T09:45:37+09:00",
+    "title": "日経平均0.47%高、半導体株2.88%高　TOPIXは小幅安",
+    "summary": "4日朝の日経平均は61,900.87円。半導体株指数が上昇する一方、TOPIXやJPX日経400は下落した。",
+    "lead": "12月4日の東京株式市場で、日経平均は9時39分時点で61,900.87円と、3日終値比290.97円（0.47%）高でした。日経半導体株指数は同時点で2.88%高。一方、JPXの9時29分更新値ではTOPIXが0.34%安となりました。",
+    "sections": [
+      {
+        "heading": "半導体株の上昇率は日経平均を上回る",
+        "paragraphs": [
+          "日経半導体株指数は19,379.67ポイントで、3日終値の18,837.40ポイントから542.27ポイント上昇しました。上昇率は日経平均を2.41ポイント上回っています。前日の米国市場でも半導体株指数が上昇していましたが、4日朝の日本株全体が同じ方向に動いているわけではありません。"
+        ]
+      },
+      {
+        "heading": "電気機器は上昇、輸送用機器は下落",
+        "paragraphs": [
+          "JPXの9時29分更新値では電気機器が1.29%高、輸送用機器が1.31%安でした。TOPIXは3,971.83ポイントで0.34%安。同じく日経公表の9時39分値ではJPX日経400が0.35%安、JPX日経中小型株指数が0.21%安でした。日経平均の上昇に対し、より幅広い銘柄で構成される指数は下落しています。いずれも前営業日比の取引途中値で、観測時刻は異なります。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-chip-dec4-open",
+        "kind": "bars",
+        "title": "日経平均と半導体株指数",
+        "note": "4日9時39分の途中値。3日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-04T09:39:00+09:00",
+        "values": [
+          {
+            "label": "日経平均",
+            "value": 0.47,
+            "state": "実績"
+          },
+          {
+            "label": "半導体株指数",
+            "value": 2.88,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "electrical-transport-dec4-open",
+        "kind": "bars",
+        "title": "電気機器と輸送用機器",
+        "note": "JPXの4日9時29分更新値。前営業日比。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-04T09:29:00+09:00",
+        "values": [
+          {
+            "label": "電気機器",
+            "value": 1.29,
+            "state": "実績"
+          },
+          {
+            "label": "輸送用機器",
+            "value": -1.31,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "jpx400-small-dec4-open",
+        "kind": "bars",
+        "title": "JPX日経400と中小型株",
+        "note": "4日9時39分の途中値。3日終値比。",
+        "unit": "%",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index",
+        "observed_at": "2026-12-04T09:39:00+09:00",
+        "values": [
+          {
+            "label": "JPX日経400",
+            "value": -0.35,
+            "state": "実績"
+          },
+          {
+            "label": "JPX日経中小型株",
+            "value": -0.21,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：4日9時39分の指数値",
+        "url": "https://indexes.nikkei.co.jp/nkave/index",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：4日9時29分更新の現物指数値",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：現物指数更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "NYSE：取引日程",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      }
+    ]
   }
 ]
