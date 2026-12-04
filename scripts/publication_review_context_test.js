@@ -448,6 +448,34 @@ test("latest current-head CI supersedes an older success and cancelled work rema
   assert.equal(report.attention[0].ci_run_id, 10002);
 });
 
+function publicationNotice(ci, pr, kind, id) {
+  return { ...ci, id, display_title: "Publication notice " + ci.head_sha + " (PR #" + pr.number + ") " + kind };
+}
+
+test("PR metadata notices cannot supersede a real validation or stand in for a missing one", async () => {
+  const w = world(), pr = w.add(10);
+  pr.draft = false; pr.body = marker(pr.head.sha);
+  const runs = w.runs.get(pr.head.sha), ci = runs[0];
+  for (const kind of ["publish", "photo", "verify", "skip"]) {
+    runs.push(publicationNotice(ci, pr, kind, ci.id + runs.length));
+  }
+  const result = await w.read();
+  assert.equal(result.attention[0].ci_run_id, ci.id);
+  assert.equal(result.attention[0].reason, "publication_unverified");
+  runs.shift();
+  assert.equal((await w.read()).attention[0].reason, "ci_unverified");
+
+  const v = validationWorld(), real = v.runs.get(101);
+  const notice = publicationNotice(real, v.pr, "publish", 104);
+  v.ciInventory.push(notice);
+  assert.equal((await v.readValidation({ ci_run_id: undefined })).evidence.ci.run_id, real.id);
+  assert.equal((await v.readValidation({ ci_run_id: notice.id })).reason, "newer_or_unrelated_ci_run");
+  v.ciInventory = [notice];
+  assert.equal((await v.readValidation({ ci_run_id: undefined })).reason, "ci_run_not_observed");
+  v.ciInventory = [real, { ...notice, display_title: notice.display_title + " other" }];
+  assert.equal((await v.readValidation()).reason, "newer_or_unrelated_ci_run");
+});
+
 test("empty is only reported after successful complete inventories at the fixed main", async () => {
   const w = world(), report = await w.read({ photoReport: { checkout_sha: REF, photo_followup: [] } });
   assert.equal(report.empty, true); assert.equal(report.open_pr_count, 0);
@@ -772,6 +800,25 @@ test("merged news, market, cast and weekly photo delivery are recoverable from t
     assert(w.calls.length <= 22, "bounded GitHub GET inventory");
     assert.equal(result.review_completed, false); assert.equal(result.publication_authorized, false);
     assert.equal(result.photo_adoption, "not_assessed");
+  }
+});
+
+test("a late approval's trusted workflow_run binds both successful and blocked handoffs to the original CI", async () => {
+  for (const { w, outcome } of [{ w: discoveredDelivery("market") }, stoppedPublication("market")]) {
+    const merged = w.pr.merged;
+    const finalizer = w.runs.get(102);
+    finalizer.display_title = "Publication head " + w.pr.head.sha + " (PR #" + w.pr.number + ")";
+    w.ciInventory.push(publicationNotice(w.runs.get(101), w.pr, "publish", 104));
+    const read = () => w.read({ ci_run_id: undefined, finalizer_run_id: undefined, verification_run_id: undefined });
+    const result = await read();
+    assert.equal(result.evidence.ci.run_id, 101);
+    assert.equal(result.evidence.finalizer.run_id, 102);
+    if (merged) assert.equal(result.status, "verified");
+    else assert.equal(result.reason, "latest_main_requires_fresh_ci");
+    w.setFinalizerOutcome({ ...(outcome || w.finalizerOutcome), ci_run_id: 104 });
+    assert.equal((await read()).reason, merged ? "finalizer_handoff_binding_unverified" : "publication_failure_binding_unverified");
+    finalizer.display_title = "Publication head " + w.pr.head.sha + " (PR #99)";
+    assert.equal((await read()).reason, merged ? "finalizer_run_not_unique" : "publication_finalizer_unverified");
   }
 });
 

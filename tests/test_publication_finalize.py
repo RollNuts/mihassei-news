@@ -138,6 +138,77 @@ class FinalizationTests(unittest.TestCase):
         api.files = [{"filename": path, "status": "modified"} for path in f.EDITORIAL_DOCS]
         return api
 
+    def notice_api(self, kind="publish"):
+        api = API()
+        api.pr["head"]["ref"] = "release/rice"
+        api.verify_body_editor = lambda pr, login: self.assertEqual((pr, login), (api.pr, "RollNuts"))
+        run = {**api.run, "id": 234, "head_branch": "release/rice", "actor": {"login": "RollNuts"},
+               "display_title": f"Publication notice {H} (PR #819) {kind}", "repository": {"full_name": f.REPO}}
+        api.run_inventory = [run, api.run]
+        return api, run
+
+    def notice(self, api, run):
+        with patch.object(f, "finalize", partial(f.finalize, validate=lambda *_: B,
+                                                owner=lambda *_: {"status": "clear"})):
+            return f.receive_notice(api, run, f.NOTICE.fullmatch(run["display_title"]))
+
+    def test_late_approval_binds_real_ci_and_serialized_delivery_happens_once(self):
+        api, run = self.notice_api()
+        self.assertEqual(self.notice(api, run)["ci_run_id"], 123)
+        self.assertEqual(self.notice(api, run)["status"], "superseded")
+        self.assertEqual(f.finalize(api, 819, H, 123, automatic=True)["status"], "already_merged")
+        self.assertEqual([method for method, *_ in api.writes], ["PUT", "POST"])
+
+    def test_notice_before_ci_or_after_a_changed_head_cannot_publish(self):
+        api, run = self.notice_api()
+        api.run["status"] = "queued"
+        self.assertEqual(self.notice(api, run)["status"], "ci_pending")
+        api.pr["head"]["sha"] = B
+        self.assertEqual(self.notice(api, run)["status"], "superseded")
+        self.assertEqual(api.writes, [])
+
+    def test_notice_never_substitutes_for_review_or_ci(self):
+        for change in (lambda a, r: r.update(head_repository={"full_name": "other/repo"}),
+                       lambda a, r: r.update(head_branch="other"),
+                       lambda a, r: r.update(head_sha=M),
+                       lambda a, r: r.update(path=".github/workflows/other.yml"),
+                       lambda a, r: a.run.update(conclusion="failure"),
+                       lambda a, r: a.jobs[0].update(conclusion="skipped"),
+                       lambda a, r: setattr(a, "permission", "read"),
+                       lambda a, r: setattr(a, "verify_body_editor", lambda *_: f.require(False, "wrong editor"))):
+            api, run = self.notice_api()
+            change(api, run)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.notice(api, run)
+            self.assertEqual(api.writes, [])
+
+    def test_photo_notice_after_merge_uses_the_existing_verified_source_dispatch(self):
+        api, run = self.notice_api("photo")
+        run["pull_requests"] = []
+        api.pr.update(state="closed", merged=True, merge_commit_sha=M, body="<!-- reviewed-photo-ready -->")
+        api.main = M
+        api.workflow_state = "disabled_manually"
+        with self.assertRaises(ValueError):
+            self.notice(api, run)
+        self.assertEqual(api.writes, [])
+        api.workflow_state = "active"
+        self.notice(api, run)
+        self.assertEqual(api.writes, [("POST", f.VERIFY, {"ref": "main", "inputs": {
+            "expected_sha": M, "reviewed_photo_source": "819"}})])
+
+    def test_notification_never_runs_checkout_or_replaces_validation(self):
+        workflow = (f.ROOT / ".github/workflows/check.yml").read_text()
+        relay = workflow.split("  notify:\n", 1)[1].split("  test:\n", 1)[0]
+        self.assertIn("permissions: {}", relay)
+        self.assertNotIn("uses:", relay)
+        self.assertNotIn("secrets.", relay)
+        self.assertIn("edited, ready_for_review, closed", workflow)
+        self.assertIn("&& 'metadata only' || 'test'", workflow)
+        self.assertIn("github.run_id || github.event.pull_request.number", workflow)
+        trusted = (f.ROOT / ".github/workflows/verify-public-photos.yml").read_text()
+        self.assertNotIn("\n  pull_request_target:", trusted)
+        self.assertIn("workflows: [Validate newspaper]", trusted)
+
     def test_ordinary_docs_require_separate_actor_bound_receipt_then_verify_without_another_workflow(self):
         api = self.editorial_api()
         api.verify_body_editor = lambda pr, login: self.assertEqual((pr, login), (api.pr, "RollNuts"))
@@ -1006,6 +1077,30 @@ class MergedSourceTests(unittest.TestCase):
             with patch("scripts.visual_review.reviewed_generated_scene", return_value=False):
                 with self.assertRaisesRegex(ValueError, "accepted photograph"):
                     validate(proposed, captions)
+
+    def test_late_bulletin_cannot_follow_a_newer_dispatch_in_the_merged_archive(self):
+        path = "content/market_bulletins.json"
+        earlier, later = json.loads((f.ROOT / path).read_text())[:2]
+        api = API()
+        api.main = M
+        api.files = [{"filename": path, "status": "modified"}]
+        api.pr["body"] = body({**handoff("market"), "article_sha256": {}})
+
+        def merged_git(where, *args):
+            if args[0] == "diff":
+                return "" if "--diff-filter=A" in args else path
+            if "merge" in args:
+                (where / "content").mkdir(parents=True)
+                (where / "content/articles.json").write_text("[]")
+                (where / path).write_text(json.dumps([later, earlier]))
+            if args[0] == "show":
+                return "[]"
+            return ""
+
+        with patch.object(f, "git", side_effect=merged_git), patch.object(f.subprocess, "run"):
+            with self.assertRaisesRegex(ValueError, "strictly chronological"):
+                f.finalize(api, 819, H, 123, owner=lambda *_: {"status": "clear"})
+        self.assertEqual(api.writes, [])
 
     def test_main_daily_snapshot_advance_rechecks_data_but_never_admits_runtime_or_history_changes(self):
         metric_path = "analytics/daily/2026-11-18.json"
