@@ -1601,6 +1601,48 @@ var PhotoOriginalHandoff = (() => {
       prepareCheckpoint, publishCheckpoint, restoreCheckpoint, readCheckpointOriginal,
       readOriginalStep, readCheckpointOriginalStep, uploadReviewJpeg, prepareReviewJpeg, publishReviewJpeg, readReviewJpeg};
   }
-  return {create};
+  // One cold producer cell, including its caller's fetch of this helper.
+  // Only the already published fixture is round-tripped. The normal reservation
+  // is separate and must still recheck the producer, weekly limit and live stop.
+  async function probeTransport({github, ref, readCloudWorkflow, readCandidatePng, probe} = {}) {
+    let operation = "select_route";
+    const route = probe?.route;
+    try {
+      requireThat(typeof ref === "string" && GIT.test(ref) && ["file","inline_png"].includes(route) &&
+        (probe.offlineProbeCommit === undefined || probe.offlineProbeCommit === ref) &&
+        typeof github?.fetch === "function" && typeof github.fetch_file === "function" &&
+        typeof github.create_blob === "function" && typeof readCloudWorkflow === "function" &&
+        (route !== "file" || typeof readCandidatePng === "function"), "Missing probe input");
+      function complete(reply) {
+        const result = payload(reply);
+        requireThat(!reply.truncated && !reply.content_truncated && !result.truncated &&
+          !result.content_truncated && !result.incomplete_results, "Incomplete probe input");
+        return result;
+      }
+      operation = "verify_main";
+      const current = complete(await github.fetch({url:"https://api.github.com/repos/"+REPO+"/branches/main"}));
+      const main = typeof current.content === "string" ? JSON.parse(current.content) : current;
+      requireThat(main.name === "main" && main.commit?.sha === ref, "Stale helper revision");
+      async function load(path, symbol) {
+        const source = complete(await github.fetch_file({repository_full_name:REPO, ref, path, encoding:"utf-8"}));
+        requireThat(source.encoding === "utf-8" && typeof source.content === "string" && GIT.test(source.sha) &&
+          (source.path === undefined || source.path === path), "Unexpected helper source");
+        return new Function(source.content+"\nreturn "+symbol+";")();
+      }
+      operation = "load_transport_helpers";
+      const [bytes, stage] = await Promise.all([load("scripts/native_image_bytes.js","NativeImageBytes"),
+        load("scripts/native_image_stage.js","NativeImageStage")]);
+      operation = "load_verification_runtime";
+      const runtime = await bytes.verificationRuntime(args => github.fetch_file(args));
+      const {cloudStatus} = stage.create({github, repository:REPO, controlOnly:true, readCloudWorkflow});
+      const handoff = create({github, runtime, readCandidatePng, cloudStatus:() => cloudStatus(currentSha =>
+        requireThat(currentSha === ref, "Main changed during transport check"))});
+      return {...await handoff.checkOriginalTransport(probe), may_generate:false};
+    } catch (_) {
+      return {status:"blocked", route:["file","inline_png"].includes(route) ? route : null,
+        operation, reason:"Weekly transport setup failed", may_generate:false};
+    }
+  }
+  return {create, probeTransport};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = PhotoOriginalHandoff;
