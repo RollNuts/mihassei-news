@@ -1,5 +1,72 @@
 [
   {
+    "slug": "fan-plate-taxi-supporter-route",
+    "category": "社会",
+    "flash": "球団の図柄から街の新コース",
+    "art": "generic",
+    "fiction_company": "梢浜交通（架空）",
+    "fiction_at": "2031-12-05T07:37:12+09:00",
+    "published_at": "2026-12-05T07:37:12+09:00",
+    "publication_slot": "2026-12-05T07:30:00+09:00",
+    "title": "タクシー運転手、遠方のファンから街の歴史を教わる　球団の図柄ナンバーで観光コース誕生",
+    "summary": "2031年、梢浜市で地元球団の図柄ナンバーを付けたタクシーの指名予約が始まった。梢浜交通の運転手は、遠方のファンが訪ねる旧球場跡や商店の由来を客から教わり、試合前に立ち寄る場所を巡る観光コースを作った。",
+    "paragraphs": [
+      "梢浜交通の運転手は、駅前で乗せた客から、今は駐車場になっている旧球場の入口に寄ってほしいと頼まれた。県外から試合を見に来たという客は、古い試合の写真を携帯電話で見せた。地元で長く運転してきた運転手も、そこが球場の入口だったとは知らなかった。",
+      "梢浜市では数年前、住民投票で選ばれた地元球団のキャラクターが描かれた図柄ナンバープレートの交付が始まった。梢浜交通は地域への愛着を示そうと、交付対象の自社車両の一部を図柄入りに替えた。今年からは配車アプリで、空いている図柄入りの車を指定して予約できるようにした。",
+      "会社が予想したのは、地元の乗客が好きな図柄を選ぶことだった。ところが試合のある日は、駅から球場への移動を申し込む県外のファンから指名が続いた。球場までの普通の送迎なら図柄を指定しなくてもよいが、ファンは応援する球団の絵が付いた車で街に入り、試合の前から観戦気分を味わいたいという。",
+      "運転手は客に教わった旧球場のほか、選手が通ったという食堂や、昔の応援写真が残る商店を訪ねた。営業所では、店主や地域資料館に由来を確かめ、立ち寄ってよい場所だけを共同の案内地図に登録した。各地のファンが予約時に寄りたい場所を提案できるようにし、運転手は確認済みの場所から客と相談して経路を組む。",
+      "会社は通常の運賃とは別に、停車して見学する時間を含めた貸切観光コースを設けた。図柄への交換費と案内地図の管理費は会社が負担する。飲食や買い物は客が各店で支払う。試合前の貸切に全車両を回すと住民の足が減るため、通常の配車を優先する車を残した。案内地図は図柄のない車でも使える。",
+      "この日、運転手は以前なら球場に直行していた客を旧球場跡に案内した。近くの食堂では、店主が棚の奥から古い応援旗を出し、県外の客と当時の試合について話し始めた。帰りの車内で客が次は別の店にも寄りたいと言うと、運転手は笑って答えた。「次は私が案内できるように、先に食べに行っておきます。」"
+    ],
+    "source": {
+      "kind": "自治体公表",
+      "publisher": "名古屋市",
+      "published_at": "2026-12-04T10:30:00+09:00",
+      "url": "https://www.city.nagoya.jp/houdou/3003942/3003951/3006436.html",
+      "topic": "名古屋市は2026年12月4日午前10時30分、地方版図柄ナンバープレートのアンケート10,989票のうち最多5,650票を獲得した球団キャラクター案を国へ提案すると発表した。事業用登録車も対象で、国の審査が必要。2031年の梢浜市・梢浜交通・球団・予約方式・観光コース・人物と結果は創作で、名古屋市や実在球団の施策・実績ではない。"
+    },
+    "scene_prompt": "Horizontal 16:9 realistic documentary newspaper photo of a fictional Japanese regional city taxi parked in a permitted roadside parking area beside an old modest local diner, adult taxi driver in understated uniform chatting with an adult baseball fan carrying a plain scarf, fan showing an old stadium photograph on a phone, small decorative regional plate motif indistinct with no legible registration number, winter morning light, unbranded, no logos or readable text, natural human gestures.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "地域",
+      "ファン文化",
+      "野球"
+    ],
+    "satire_tags": [],
+    "x_tags": [
+      "図柄ナンバー",
+      "タクシー"
+    ],
+    "x_tickers": [],
+    "reader_interest": "relationships_social",
+    "editorial_lane": "social_life",
+    "editorial_form": "feature",
+    "editorial_tone": "plausible_future",
+    "editorial_payoff": "dialogue",
+    "editorial_signature": {
+      "present": "自治体が住民アンケートで選んだ球団キャラクターの地方版図柄ナンバーを国へ提案する",
+      "target": "地元球団の図柄ナンバーを指定してタクシーを予約できる地域の観光交通",
+      "action": "県外ファンが旧球場跡などの由来を運転手に教え、会社が確認済みの立ち寄り地を案内地図に登録する",
+      "outcome": "住民向けに導入した図柄が県外ファンを呼び込み、運転手と商店がファンから歴史を学んで試合前の観光コースを作る"
+    },
+    "reader_clarity": {
+      "who": "タクシー運転手",
+      "action": "遠方のファンから地元球団ゆかりの場所を教わり観光コースを作る",
+      "oddity": "住民の愛着を示す図柄で県外のファンが車を指名し、地元の運転手が観光客から街の歴史を学ぶ"
+    },
+    "behavior_basis": {
+      "motive": "県外ファンは球団の図柄入りの車で街に入り、試合前から観戦気分を味わいたい。会社は観光収入を得る",
+      "ordinary_alternative": "図柄を選ばず普通の車で駅から球場へ直行する",
+      "why_not": "ファンは試合前から球団ゆかりの街を楽しみたいので車を指定し途中に立ち寄る",
+      "evidence_quote": "球場までの普通の送迎なら図柄を指定しなくてもよいが、ファンは応援する球団の絵が付いた車で街に入り、試合の前から観戦気分を味わいたいという。"
+    },
+    "plausibility_basis": {
+      "present_signal": "住民の意見を反映した球団キャラクターの地域図柄ナンバーが提案され、事業用登録車も対象となる",
+      "continuation_force": "交付された図柄が数年間で街の目印となり、車両指定の配車予約とファンの立ち寄り先の蓄積が観光サービスへ結び付く",
+      "future_result": "図柄を選ぶファンが地元の運転手に球団の歴史を伝え、地域商店を巡る新しい貸切観光コースが成立する"
+    }
+  },
+  {
     "slug": "freestyle-basketball-copy-award",
     "category": "スポーツ",
     "flash": "観客が再現した技に大会賞",
