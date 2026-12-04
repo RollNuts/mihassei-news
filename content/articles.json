@@ -64,6 +64,7 @@
   },
   {
     "slug": "port-shared-flood-defense-small-warehouse-gate",
+    "broadcast_feature": true,
     "category": "政治",
     "flash": "港の防潮設備を共同で整備",
     "art": "generic",
