@@ -225,6 +225,21 @@
         "cut_id": "01",
         "image_sha256": "b666b4105c64ce01b80cae435ad98fb35f076e6b5d3f0619a33ab735995b68cc"
       }
+    },
+    {
+      "id": "kiritani-sumire-post-20261204140940745000",
+      "model_id": "kiritani-sumire",
+      "published_at": "2026-12-04T14:09:40.745+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "昼過ぎ、マフラーを探しに出かけた。淡い水色のニットに合わせるつもりで、結局また灰色を二種類持って帰った。",
+      "source": {
+        "issue_slug": "november-favorite-colors-sumire-007",
+        "cut_id": "06",
+        "image_sha256": "f934f64fb03eaf2b8f4ed4717c7b5e78d1d60197296acf9aec9660256d6ff8a0"
+      }
     }
   ]
 }
