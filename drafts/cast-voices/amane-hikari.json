@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "amane-hikari",
   "name": "天音ひかり",
-  "created_date": "2026-12-03",
+  "created_date": "2026-12-04",
   "source_chat_url": "https://chatgpt.com/c/6af86796-53b4-83ee-98e4-6e5509d8ced6",
   "photo_reference": {
     "issue_slug": "november-city-lights-hikari-006",
-    "cut_id": "05",
-    "image_sha256": "af3a9de67c9895964b74c1d26a3968873368ebf351d23c38ac825ccb9607ab38"
+    "cut_id": "07",
+    "image_sha256": "157d6ed58435ccec63b4df557a7ddca1b16b79212c31af2dd5776334b8e4a974"
   },
-  "post_text": "振付の休憩中、靴ひもを結び直したら左右で長さが全然違った。きれいに揃うまで何度も結んでたら、休憩が終わっちゃった！",
-  "spoken_line": "休憩が終わっちゃった！",
+  "post_text": "差し入れのクッキーが星の形だったよ。きれいな星を最後に食べようと思ってたのに、話しながら真っ先に食べちゃった！",
+  "spoken_line": "真っ先に食べちゃった！",
   "future_idea": null
 }
