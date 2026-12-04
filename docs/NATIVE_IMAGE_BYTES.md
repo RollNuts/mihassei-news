@@ -441,19 +441,22 @@ Choose the route for the generator actually available in this execution. A file-
 
 File probes must reopen the selected input through the normal reader. A connector refusal applies to that file. Stop and record the operation and safe error. A successful test on a separately authorized file does not release the refused file. See [Library recovery](#blocked-photo-file-reference) for an original that is independently available for export. After the reader returns bytes, a `verify_png` failure identifies a byte or metadata mismatch. For `cloud_status`, `create_blob` or `fetch_file_readback` failures, keep the same verified fixture and address the indicated stop or GitHub operation.
 
-Load the original handoff, native byte and staging helpers at the reviewed main commit. The verification runtime loads only SHA-256. Keep the byte-bearing tool results inside code mode.
+For a fresh fixture check, load only `scripts/photo_original_handoff.js` at the reviewed main commit as `H`. The helper loads its verification dependencies at that revision and checks the live stop state before the GitHub blob write. Use the transport the producer actually has.
 
 ```js
-const runtime = await bytesAPI.verificationRuntime(github.fetch_file);
-const {cloudStatus} = stageAPI.create({controlOnly:true, github, repository:"RollNuts/mihassei-news", readCloudWorkflow});
-// Top-level Python has created the offline fixture and returned its path.
-const handoff = H.create({runtime, github, cloudStatus, readCandidatePng});
-text(await handoff.checkOriginalTransport({route:"file", file:probeSource, offlineProbeCommit:reviewedMainCommit}));
+// The file returned by the offline bootstrap in this execution.
+const probe = {route:"file", file:probeSource, offlineProbeCommit:reviewedMainCommit};
+text(await H.probeTransport({github, ref:reviewedMainCommit, readCloudWorkflow, readCandidatePng, probe}));
 ```
+
+Stop on `blocked` and record only the operation and safe reason. A verified test grants no generation. Check the [weekly allowance](#weekly-photo-quota) before a new original.
 
 For the Library export, use two fresh cells in place of `checkOriginalTransport`. Load the three helpers and the pinned SHA dependency in each cell (four callbacks). Set `file` to the actual local path from the current authorized export. Save only the small checkpoint between cells.
 
 ```js
+const runtime = await bytesAPI.verificationRuntime(github.fetch_file);
+const {cloudStatus} = stageAPI.create({controlOnly:true, github, repository:"RollNuts/mihassei-news", readCloudWorkflow});
+const handoff = H.create({runtime, github, cloudStatus, readCandidatePng});
 const ref = {file, issue, commit, receipt_sha256, source_sha256, model_id, source_chat_url};
 const pending = await handoff.checkReceivedOriginalTransportStep(ref);
 text(pending); // retain the checkpoint only if status is file_probe_pending

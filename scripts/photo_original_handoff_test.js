@@ -947,7 +947,7 @@ function originalTransportFixture({active = true, changedReadback = false, fileE
   };
   const api = helper.create({github, readCandidatePng, runtime:{...bytes, sha256:hash},
     cloudStatus:async () => ({public:true, state:active ? "active" : "disabled", main_commit_sha:main, jpeg_bytes:123})});
-  return {api, calls, file, handle};
+  return {api, calls, file, handle, github, readCandidatePng};
 }
 
 test("original transport checks inline and file bytes by writing only the existing immutable blob", async () => {
@@ -1938,4 +1938,69 @@ for (const count of [6, 10]) test("mixed shoots resume after a lost update in a 
   assert.match(await cell(api=>api.checkStockSiblings(lastPlan)),/^[0-9a-f]{64}$/);
   trees.set(head,originalTree);
   await assert.rejects(cell(api=>api.publishStockCut("issue-004",second,secondCommit)),/Wrong stock commit/);
+});
+
+test("weekly cold bootstrap binds both helpers to current main, uses the real guard and never grants a call", async () => {
+  async function probe({route="file", writer=false, stopped=false, moved=false, stale=false, truncated=false, ...faults} = {}) {
+    const f = originalTransportFixture({offline:route==="file" && !writer, ...faults});
+    const calls=["photo_original_handoff.js"];
+    const bootstrap = new Function(readLocal("scripts/photo_original_handoff.js")+"\nreturn PhotoOriginalHandoff;")();
+    let branches=0;
+    const github = {
+      async fetch({url}) {
+        const path = url.slice(("https://api.github.com/repos/"+repo).length);
+        calls.push(path);
+        if (path==="") return {full_name:repo,private:false,visibility:"public"};
+        if (path==="/branches/main") return {structuredContent:{content:JSON.stringify({name:"main",
+          commit:{sha:stale || (moved && branches++) ? sha1("next") : main,commit:{tree:{sha:baseTree}}}})}};
+        if (path==="/git/trees/"+baseTree+"?recursive=1") return {sha:baseTree,truncated:false,tree:[]};
+        throw Error("unexpected GitHub request");
+      },
+      async fetch_file(args) {
+        if (args.encoding==="base64") return f.github.fetch_file(args);
+        calls.push(args.path);
+        if (args.path===bytes.SOURCES.sha.path) {
+          assert.equal(args.ref,bytes.SOURCES.sha.ref);
+          return {result:{content:process.env.MIHASSEI_TEST_SHA_SOURCE ?
+            readFileSync(process.env.MIHASSEI_TEST_SHA_SOURCE,"utf8") : "offline",encoding:"utf-8"}};
+        }
+        assert.equal(args.ref,main);
+        assert.equal(args.repository_full_name,repo);
+        assert.ok(["scripts/native_image_bytes.js","scripts/native_image_stage.js"].includes(args.path));
+        let content=readLocal(args.path).toString();
+        // Exercise the actual loader with a local digest when the pinned source isn't installed.
+        if (!process.env.MIHASSEI_TEST_SHA_SOURCE && args.path==="scripts/native_image_bytes.js")
+          content += '\nNativeImageBytes.verificationRuntime = async fetchFile => { await fetchFile(NativeImageBytes.SOURCES.sha); return {...NativeImageBytes,sha256:data=>process.getBuiltinModule("node:crypto").createHash("sha256").update(data).digest("hex")}; };';
+        return {structuredContent:{sha:sha1(content),encoding:"utf-8",content},truncated};
+      },
+      create_blob:f.github.create_blob
+    };
+    const readCloudWorkflow = async ({nonce}) => {
+      calls.push("live_stop");
+      return {version:1, repository:repo, nonce, checked_at:new Date().toISOString(),
+        state:stopped ? "disabled_manually" : "active",path:".github/workflows/free-cpu-scenes.yml"};
+    };
+    const options = route==="inline_png" ? {route} : writer ?
+      {route,writeProbeFile:async () => {calls.push("write_probe"); return f.handle;}} :
+      {route,file:f.handle,offlineProbeCommit:main};
+    const result = await bootstrap.probeTransport({github,ref:main,readCloudWorkflow,
+      readCandidatePng:f.readCandidatePng,probe:options});
+    assert.equal(result.may_generate,false);
+    assert.ok(calls.length+f.calls.length<=16);
+    assert.doesNotMatch(JSON.stringify(result),/fixture-file-handle|base64|private provider/);
+    return {result, calls:f.calls};
+  }
+  for (const options of [{},{route:"inline_png"},{writer:true}]) {
+    const {result,calls}=await probe(options);
+    assert.equal(result.status,"verified",JSON.stringify(result));
+    assert.equal(calls.filter(c=>c==="create_blob").length,1);
+  }
+  for (const [options,operation] of [[{stopped:true},"cloud_status"],[{moved:true},"cloud_status"],
+    [{stale:true},"verify_main"],[{truncated:true},"load_transport_helpers"],[{fileError:true},"read_candidate_png"],
+    [{changedReadback:true},"fetch_file_readback"],[{blobFailure:true},"create_blob"]]) {
+    const {result,calls}=await probe(options);
+    assert.equal(result.status,"blocked");
+    assert.equal(result.operation,operation);
+    if (!options.changedReadback && !options.blobFailure) assert.ok(!calls.includes("create_blob"));
+  }
 });

@@ -171,13 +171,18 @@ GPTは許可の保存と再読後に「CI・公開検証へ移譲済み」とし
 ```js
 const C = new Function(helperSource + "\nreturn CastStoryContext;")();
 const Q = new Function(quotaSource + "\nreturn PhotoGenerationQuota;")();
+const queueKey = "weekly-originals:" + mainSha + ":" + modelId;
+store(queueKey, null);
 text(await C.read({fetchFile, fetchRepository, inspectWeekly: Q.inspect, ref: mainSha, modelId,
+  keepOriginals: packet => store(queueKey, packet),
   now: new Date().toISOString(), skipIfRecorded: true, compactPhotos: true}));
 ```
 
 `fetchFile`は実際に露出したGitHubの`fetch_file`へ束縛する。`story_records_only`は当日記録の照合、`metadata_only`は投稿準備用のメタデータ照合を示す。どちらも実画像と本番配信は未確認。`open_prs: unknown`を0件とせず、本人のPRだけ別に確認する。当日既刊があれば追加しない。新規投稿は返却された `source.story_path`（本人専用ファイル）へ原文を1件追記し、そのファイルの `blob_shas` を照合して通常のPRへ進める。CLIの `adopt_cast_story.py --write` も同じ場所を使う。採用時は下記の既存原文・写真照合を通す。
 
 同じmainの `scripts/photo_generation_quota.js` を `quotaSource`、GitHubの `fetch({url})` を `fetchRepository` に渡す。近況掲載済みでも `weekly_handoff.supply` を処理する。本人名を含む候補枝のheadは探索用で、在庫数や採用の証明にはしない。未完予約は前週の `carry.pending`、当週の `pending` の順で同じIDから回収し、上限到達なら既存原本だけを扱う。台帳未検出は消費0を意味しない。読取失敗時は該当台帳を再確認する。補充時は[在庫と原本受渡し](EDITORIAL_LOOP.md#写真ストックと制作量)に従い、保存試験・予約を通してから1枚ずつ進める。
+
+本人宛ての固定原本一覧がある場合、`weekly_handoff.originals` は掲載台帳と照合した参照数を返す。既存予約・保存済みの同じSHAを先に照合し、未着のものだけ `load(queueKey).files` から選ぶ。`materialize_verified_reference` は[Libraryからの回収](NATIVE_IMAGE_BYTES.md#blocked-photo-file-reference)へ、`look_up_original_names` は新しく参照できる原本のファイル名とSHAの照合へ進む。IDや番号の推測、同じ未着確認の繰り返し、原本参照のログ出力をしない。`unverified` は元の引継ぎを確認。受領後の照合には固定commitを使い、参照数を在庫や生成許可に換算しない。
 
 応答の `weekly_handoff.status` が `found` なら、近況が当日公開済みでも `handoff` にある本人の次操作を同じ枠で続ける。`not_listed` は明示された本人宛ての行がないことを示し、在庫数は未確認。`unverified` は `reason` と[週刊の引継ぎ](DAILY_EDITORIAL_BRIEF.md#weekly-stock-handoff)を照合する。本人の太字見出しに本番プロフィールをリンクすると、既刊時は人物カタログの読取を省ける。従来の人名表記は同じ版のカタログで照合する。
 
