@@ -210,6 +210,21 @@
         "cut_id": "06",
         "image_sha256": "a5d73dd13d950383ee2e354728393dd0efb833083ccc809f4951c314853b0c42"
       }
+    },
+    {
+      "id": "hanase-mio-post-20261204114913712000",
+      "model_id": "hanase-mio",
+      "published_at": "2026-12-04T11:49:13.712+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "午前中、商店街で餅つきを体験した。杵を振り上げるだけで腕が疲れて、交代した途端にお腹が鳴った。つきたてを二個食べた。",
+      "source": {
+        "issue_slug": "november-city-evening-mio-012",
+        "cut_id": "08",
+        "image_sha256": "4ff2c49fa617cc7ad84a5fa306a75dab6edc73739bbb67bb1fe0f7a97c3c29d0"
+      }
     }
   ]
 }
