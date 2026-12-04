@@ -162,10 +162,10 @@ function fixture() {
       }}).cloudStatus;
     return quota.create({github:adapter, now:() => new Date(state.clock), cloudStatus:guard});
   }
-  async function step(method, input, checkpoint) {
+  async function step(method, input, checkpoint, hint) {
     const calls = [];
     try {
-      return await (await coldApi(calls))[method](input, checkpoint && JSON.parse(JSON.stringify(checkpoint)));
+      return await (await coldApi(calls))[method](input, checkpoint && JSON.parse(JSON.stringify(checkpoint)), hint);
     } finally {
       const mutations = calls.filter(name => /^(create_|update_)/.test(name)).length;
       state.cells.push({phase:checkpoint?.phase || "start", calls:calls.length, mutations});
@@ -479,4 +479,31 @@ test("daily supply reads only the producer's current ledger and never grants a g
   env.state.corruptReadback=true;
   assert.equal((await inspect(opts)).status,"unverified");
   assert.equal((await inspect({...opts,fetchRepository:async()=>({truncated:true,result:[]})})).status,"unverified");
+});
+
+test("daily inspection and write hints save cells without granting stale or duplicate attempts", async () => {
+  const env = fixture(), {inspect} = require("./photo_generation_quota.js");
+  const opts = {modelId:rio.model_id, now:env.state.clock, fetchRepository:env.github.fetch, fetchFile:env.github.fetch_file};
+  const input = request("first", {run_started_at:env.state.clock});
+  const missing = await inspect(opts);
+  const start = await env.step("reserveStep",input,undefined,missing);
+  assert.equal(start.phase,"seed");
+  assert.equal(start.may_generate,false);
+  const first = await env.drive("reserveStep",input,start.checkpoint);
+  assert.equal(first.may_generate,true);
+  assert.equal(env.state.cells.length,4);
+  const finish = {...input,week_start:first.week_start,status:"succeeded",result_ref:priorEvidence};
+  const saved = await env.step("finishStep",finish,undefined,first);
+  assert.equal(saved.status,"succeeded");
+  const observed = await inspect(opts);
+  assert.equal(observed.used,1);
+  const next = {...input,attempt_id:"second"};
+  assert.equal((await env.step("reserveStep",next,undefined,saved)).used,2);
+  const repeat = await env.step("reserveStep",next,undefined,{...observed,used:0});
+  assert.equal(repeat.status,"already_recorded");
+  assert.equal(repeat.may_generate,false);
+  assert.equal(repeat.used,2);
+  env.state.active=false;
+  await assert.rejects(env.step("reserveStep",{...next,attempt_id:"third"},undefined,observed));
+  assert.equal((await inspect(opts)).used,2);
 });

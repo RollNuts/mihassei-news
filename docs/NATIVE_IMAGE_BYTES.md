@@ -482,8 +482,11 @@ const {cloudStatus} = stage.create({controlOnly:true, github, repository:"RollNu
   readCloudWorkflow: ({nonce}) => readImageControl({nonce})});
 const quota = Q.create({github, cloudStatus});
 // Reuse the same input and checkpoint across cells. Keep helper source and GitHub responses private.
-const next = await quota.reserveStep(input, checkpoint);
+const hint = load(queueKey + ":supply"); // same producer and execution as the daily read
+const next = await quota.reserveStep(input, checkpoint, hint);
 ```
+
+The optional third argument reuses the daily inspection to skip one lookup. Pass the reservation result as the third argument to `finishStep`, then the terminal result to the next `reserveStep` in the same run. A hint only selects the first step. Every write still checks the live branch, producer, usage and stop state. If a previously observed ledger is missing, stop and verify its history.
 
 `input` identifies the registered `model_id`, `source_chat_url`, actual `run_id`, its offset-qualified `run_started_at`, and the stable `attempt_id` for one planned original. For `pending`, pass `next.checkpoint` to the next cell with the unchanged input; repeat only on a returned next phase. After an ambiguous write, look up that same attempt again. Preserve its ID across task retries. Only a fresh `may_generate === true` permits one call producing one original. Record an observed result with `finishStep` on the same week, run and attempt, using `week_start` from the reservation, `status` (`succeeded`, `failed` or `interrupted`) and `result_ref` pointing to the actual receipt or observed outcome. A reserved attempt with no confirmed result remains charged. Preserve existing original and checkpoint references for recovery.
 
