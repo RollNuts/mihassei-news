@@ -482,7 +482,7 @@ function recoveryWorld(library) {
         editorial_status:r.source_ordinal===3?"hold":"usable_reserve"}))}
   };
   const kept = [];
-  const run = () => context.read({ref:REF,modelId:input.modelId,now:NOW,skipIfRecorded:true,keepOriginals:p=>kept.push(p),
+  const run = inspectWeekly => context.read({inspectWeekly,ref:REF,modelId:input.modelId,now:NOW,skipIfRecorded:true,keepOriginals:p=>kept.push(p),
     fetchFile:args=>{
       if (!args.path.startsWith(dir)) return ledger.fetchFile(args);
       const name=args.path.slice(dir.length);
@@ -520,4 +520,21 @@ test("changed receipt or ambiguous inventory never grants access or breaks story
     assert.equal(result.weekly_handoff.originals.status,"unverified");
     assert.deepEqual(w.kept,[]);
   }
+});
+
+test("old name-only misses retain hashes without looping or superseding pending work",async()=>{
+  const w=recoveryWorld(false), record=w.records["source-inventory-unreceived-20261201.json"];
+  Object.assign(record,{current_local_originals_accessible:0,library_exact_file_name_matches:0,github_originals_uploaded:0});
+  w.rows.forEach(row=>Object.assign(row,{status:"sources_observed_not_received",observed_file_id:null,library_file_id:null}));
+  const read=async next=>(await w.run(()=>({next,may_generate:false}))).weekly_handoff;
+  const handoff=await read("check_originals_and_transport");
+  assert.equal(handoff.originals.next,"match_new_exports_only");
+  assert.equal(handoff.supply.producer_next,"check_stock_then_probe_if_low");
+  assert.equal(handoff.supply.may_generate,false);
+  assert.equal(w.kept[0].files.length,2);
+  for(const next of ["recover_reserved_original","recheck_weekly_ledger","existing_originals_only"])
+    assert.equal((await read(next)).supply.producer_next,next);
+  record.library_exact_file_name_matches=1;
+  assert.equal((await read("check_originals_and_transport")).supply.producer_next,"look_up_original_names");
+  assert.equal((await read("recover_reserved_original")).supply.producer_next,"recover_reserved_original");
 });

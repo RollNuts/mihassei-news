@@ -309,7 +309,14 @@ var CastStoryContext = (function () {
           add(row,row.filename,{source_ordinal:row.source_ordinal ?? null});
         }
       }
-      const next = files.length ? (library ? "materialize_verified_reference" : "look_up_original_names") : "no_unused_reference";
+      // A completed, unsuccessful lookup is historical evidence. Retain the
+      // hashes for new exports without queueing the same lookup every day.
+      const exhausted = !library && data.current_local_originals_accessible === 0 &&
+        data.library_exact_file_name_matches === 0 && data.github_originals_uploaded === 0 &&
+        data.items.every(row => row.status === "sources_observed_not_received" &&
+          !row.library_file_id && !row.observed_file_id);
+      const next = !files.length ? "no_unused_reference" : library ? "materialize_verified_reference" :
+        exhausted ? "match_new_exports_only" : "look_up_original_names";
       if (keepOriginals) await keepOriginals({model_id:modelId, commit, path:base.path, files});
       return {...base, status:"references_only", count:files.length, next};
     } catch (_) { return {...base, status:"unverified", next:"recheck_original_handoff"}; }
@@ -337,9 +344,18 @@ var CastStoryContext = (function () {
     ]);
     if (weekly.source.blob_sha) source.blob_shas[WEEKLY_PATH] = weekly.source.blob_sha;
     const weeklyHandoff = { status: weekly.status };
-    if (supply) weeklyHandoff.supply = supply;
     const originals = await originalQueue(weekly, modelId, fetchFile, getCatalog, keepOriginals);
     if (originals) weeklyHandoff.originals = originals;
+    if (supply) {
+      // Give the producer one next operation even on days with a published story.
+      let next = supply.next;
+      if (next !== "recheck_weekly_ledger" && next !== "recover_reserved_original") {
+        if (weekly.status === "unverified" || originals?.status === "unverified") next = "recheck_original_handoff";
+        else if (["materialize_verified_reference","look_up_original_names"].includes(originals?.next)) next = originals.next;
+        else if (next === "check_originals_and_transport") next = "check_stock_then_probe_if_low";
+      }
+      weeklyHandoff.supply = {...supply, producer_next:next};
+    }
     if (weekly.handoff) weeklyHandoff.handoff = weekly.handoff;
     if (weekly.reason) weeklyHandoff.reason = weekly.reason;
     for (const doc of [history, stream]) {

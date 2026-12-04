@@ -149,7 +149,7 @@ var PhotoGenerationQuota = (() => {
       check(used<LIMIT,"Weekly generation quota exhausted");
       return ledger;
     }
-    async function apply(input, checkpoint, finishing) {
+    async function apply(input, checkpoint, finishing, hint) {
       const time = now().getTime(), at = new Date(time).toISOString();
       const day = finishing ? input.week_start : week(time), loc = context(input,day);
       if (finishing) check(start(day)<=time && statuses.includes(input.status) && evidence(input.result_ref), "Provide an observed terminal result");
@@ -164,7 +164,16 @@ var PhotoGenerationQuota = (() => {
       const identity = JSON.stringify([kind,day,input.model_id,input.source_chat_url,input.run_id,input.attempt_id,
         input.run_started_at,input.status,input.result_ref,baselineInput]);
       if (checkpoint) check(checkpoint.version===1 && checkpoint.identity===identity && typeof checkpoint.phase==="string", "Unrelated quota checkpoint");
-      const phase = checkpoint?.phase ?? "lookup", pr = checkpoint?.pr;
+      // A daily inspection or the last write can save a lookup cell. A hint
+      // only selects a starting phase. Never use its count, grant or file bytes.
+      let phase = checkpoint?.phase ?? "lookup";
+      const pr = checkpoint?.pr;
+      if (!checkpoint && hint?.branch === loc.branch && hint.week_start === day) {
+        if (["observed","reserved","succeeded","failed","interrupted"].includes(hint.status) &&
+            hint.path === loc.path && sha(hint.commit)) phase = "publish";
+        else if (!finishing && hint.status === "ledger_not_seen" && day >= FIRST_WEEK &&
+                 input.baseline === undefined) phase = "policy";
+      }
       const pending = (next,proof=pr) => ({status:"pending",may_generate:false,phase:next,
         checkpoint:{version:1,identity,phase:next,...(proof===undefined?{}:{pr:proof})}});
       const result = (status,may_generate,commit,used) => ({status,may_generate,branch:loc.branch,path:loc.path,commit,week_start:day,used});
@@ -255,7 +264,8 @@ var PhotoGenerationQuota = (() => {
       await guard(); inWeek();
       return result(finishing?input.status:"reserved",!finishing,ack.commit_sha,count);
     }
-    return {reserveStep:(input,checkpoint)=>apply(input,checkpoint,false),finishStep:(input,checkpoint)=>apply(input,checkpoint,true)};
+    return {reserveStep:(input,checkpoint,hint)=>apply(input,checkpoint,false,hint),
+      finishStep:(input,checkpoint,hint)=>apply(input,checkpoint,true,hint)};
   }
   // Read-only input for the existing daily producer. Branches identify files
   // to recover, never available stock or authorisation for a new generation.
