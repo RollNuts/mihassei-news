@@ -80,6 +80,8 @@
 
 実ログが`Main runtime changed since CI; fresh CI is required`など新しいCIを要求した場合は、実行コード以外の差分でも旧headの許可で押し通さない。旧許可を外して保存・読み戻し、同PRへ最新mainを通常mergeする。本文・採用画像・字幕・既刊と予測履歴の保持を確かめ、kind別の必要確認を満たした新headでCIと承認参照を更新する。現在の実コードが認めるdocs-only等の例外を勝手に広げず、成功済みの無関係なCIや古いattemptを流用しない。
 
+承認がCI完了より後でも、同じPR本文に許可を保存し、下書きならreadyにする。GitHubの `Publication notice` は変更通知で、検査結果には数えない。mainの公開処理が承認者・現head・実際の `test` の成功を再照合する。CI完了と通知が重なっても同じPRの処理は直列に進む。
+
 ニュース・市況・本人近況の承認済みPRが未統合なら、同じPR・head・実CIを下記の`readHandoffStatus`へ渡す。本人近況のPR・headは初読一覧の`outside_scope`で確認できる。`finalizer_run_id`を省くと当該CI実行・attemptに対応する失敗runを1回探す。許可を後で記入した場合は`Publication head <head> (PR #<番号>)`の実run IDを渡す。`latest_main_requires_fresh_ci`は、種別・PR・head・CIが一致した失敗ログに基づく。`tested_main`と`current_main`は停止時の値なので、現担当と最新の実行状況を照合して上の手順で復旧する。
 
 朝編集は、日次メモ・候補表（`docs/DAILY_EDITORIAL_BRIEF.md`・`docs/EDITORIAL_IDEAS.md`）を確認したら、同PR本文の既存引継ぎ欄に次の許可を1つ保存して読み戻し、公開可能なPRをreadyにする。既刊1件を新たに動画選抜する場合は、採用済み写真と3字幕を実際に照合し、この許可に `"broadcast_slug":"対象の実slug"` を加える。
