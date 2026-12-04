@@ -13,7 +13,7 @@
 | 朝編集・月曜は週次判断 | 毎日05:45 | 月曜だけ冒頭に週次編集を行い、過去7日の実文と実測から翌週に変えることを1つ決める。続いて通常の[日次編集](EDITORIAL_LOOP.md#次の発行へ学ぶ)で前日の掲載と初読結果を照合し、日次メモと次候補を07:30の発行へ渡す |
 | 障害修理（ChatGPT） | 定例なし／明示された障害時のみ | 既存のサイト日次改善が、各編集担当から実証されたコード・CI・認証・保存基盤の故障を引き取り、今回使える実行環境とGitHub接続で修理する。修復成果と同じ候補・PRを元の編集担当へ返し、正常な執筆・画像採否・公開処理は重ねない |
 | サイト日次改善 | 毎日22:40 JST | Xの定常監査はGitHubに任せ、前回の取得成功以降に変わった送達・実投稿・異常だけを照合する。初回は旧X担当の最終取得成功から続ける。下記の未公開PR回収後、水曜は[週次SEO・UX点検](SEARCH_INDEX_REFRESH.md)、他の曜日は表示・操作の不具合と明示された未完画像を扱う |
-| 週刊グラビア編集・公開 | 毎日06:00 JST | 日曜〜土曜の7人を週初めに一度だけシャッフルして固定し、毎日当日担当1人の新しい10枚とコラムを公開する。既刊第1号は保持し、新号は公開済み特集だけを目次へ順に追加する。素材は既存のモデル別GPT制作チャットから受領し、編集・掲載担当は新規生成をしない。日次近況は下記の人物別既存タスクへ分担し、編集は未完了の復旧だけを扱う。新しいタスク・workflowは作らない。既存7人の制作タスクは毎日の近況と、EDITORIAL_LOOP「写真ストックと制作量」に定める在庫連動の補充・原本受渡しを同じ既存枠で行う。100枚は累計目標で、追加の枠や臨時起動による埋め合わせはしない。形式・固定順・遅延・品質・プロフィールはEDITORIAL_LOOPを正本とする |
+| 週刊グラビア編集・公開 | 毎日06:00 JST | 日曜〜土曜の7人を週初めに一度だけシャッフルして固定し、毎日当日担当1人の新作とコラムを[写真特集の掲載基準](EDITORIAL_LOOP.md#写真ストックと制作量)に従って公開する。既刊第1号は保持し、新号は公開済み特集だけを目次へ順に追加する。素材は既存のモデル別GPT制作チャットから受領し、編集・掲載担当は新規生成をしない。日次近況は下記の人物別既存タスクへ分担し、編集は未完了の復旧だけを扱う。新しいタスク・workflowは作らない。既存7人の制作タスクは毎日の近況と、EDITORIAL_LOOP「写真ストックと制作量」に定める在庫連動の補充・原本受渡しを同じ既存枠で行う。100枚は累計目標で、追加の枠や臨時起動による埋め合わせはしない。形式・固定順・遅延・品質・プロフィールはEDITORIAL_LOOPを正本とする |
 | 未来相場観測室 | 平日08:30（寄り前）・09:40（寄り後）・12:40（後場）・15:50（引け後）の4枠 | 週20枠。確認できた日米の市況と注目株の値動き・公表材料を既存枠で届ける。新材料がない枠は見送る。記事・出典・既刊の扱いは[SERIAL_EDITING_GUIDE](SERIAL_EDITING_GUIDE.md#未来相場観測室の市況と注目株)を参照 |
 | X朝・X夜 | 一時停止 | 手動投稿の原稿案と配信後の編集メモ |
 | X自動投稿 | 停止中 | 本人の明示依頼でのみ再開する。[送信設定と停止手順](../social-bot/article-picks/README.md#配信) |
@@ -170,10 +170,14 @@ GPTは許可の保存と再読後に「CI・公開検証へ移譲済み」とし
 
 ```js
 const C = new Function(helperSource + "\nreturn CastStoryContext;")();
-text(await C.read({fetchFile, ref: mainSha, modelId, now: new Date().toISOString(), skipIfRecorded: true, compactPhotos: true}));
+const Q = new Function(quotaSource + "\nreturn PhotoGenerationQuota;")();
+text(await C.read({fetchFile, fetchRepository, inspectWeekly: Q.inspect, ref: mainSha, modelId,
+  now: new Date().toISOString(), skipIfRecorded: true, compactPhotos: true}));
 ```
 
 `fetchFile`は実際に露出したGitHubの`fetch_file`へ束縛する。`story_records_only`は当日記録の照合、`metadata_only`は投稿準備用のメタデータ照合を示す。どちらも実画像と本番配信は未確認。`open_prs: unknown`を0件とせず、本人のPRだけ別に確認する。当日既刊があれば追加しない。新規投稿は返却された `source.story_path`（本人専用ファイル）へ原文を1件追記し、そのファイルの `blob_shas` を照合して通常のPRへ進める。CLIの `adopt_cast_story.py --write` も同じ場所を使う。採用時は下記の既存原文・写真照合を通す。
+
+同じmainの `scripts/photo_generation_quota.js` を `quotaSource`、GitHubの `fetch({url})` を `fetchRepository` に渡す。近況掲載済みでも `weekly_handoff.supply` を処理する。本人名を含む候補枝のheadは探索用で、在庫数や採用の証明にはしない。未完予約は前週の `carry.pending`、当週の `pending` の順で同じIDから回収し、上限到達なら既存原本だけを扱う。台帳未検出は消費0を意味しない。読取失敗時は該当台帳を再確認する。補充時は[在庫と原本受渡し](EDITORIAL_LOOP.md#写真ストックと制作量)に従い、保存試験・予約を通してから1枚ずつ進める。
 
 応答の `weekly_handoff.status` が `found` なら、近況が当日公開済みでも `handoff` にある本人の次操作を同じ枠で続ける。`not_listed` は明示された本人宛ての行がないことを示し、在庫数は未確認。`unverified` は `reason` と[週刊の引継ぎ](DAILY_EDITORIAL_BRIEF.md#weekly-stock-handoff)を照合する。本人の太字見出しに本番プロフィールをリンクすると、既刊時は人物カタログの読取を省ける。従来の人名表記は同じ版のカタログで照合する。
 

@@ -586,6 +586,9 @@ var PublicationReviewContext = (function () {
         require(target.status !== "rejected", "Requested photograph remains rejected");
       }
       let rows = report.photo_followup.filter(row => row.status !== "rejected" && (slug === undefined || row.slug === slug));
+      // Queue arrived JPEGs before unresolved claims, consistently across pages.
+      const pendingFirst = (a, b) => Number(b.status === "pending") - Number(a.status === "pending");
+      rows.sort(pendingFirst);
       const searchLimit = 8;
       async function findSources(row, includeReady = false) {
         const source = '"photo-recovery" AND "' + row.article_sha256 + '"';
@@ -745,7 +748,7 @@ var PublicationReviewContext = (function () {
       const main = await get(API + "/git/ref/heads/main");
       require(main.object?.sha === ref, "Main moved during photograph lookup");
       return { status: "checked", check_sha: checkRef, selected: selected.sort((a, b) =>
-        Number(!!b.ready_candidate) - Number(!!a.ready_candidate) || a.pr - b.pr), attention,
+        Number(!!b.ready_candidate) - Number(!!a.ready_candidate) || pendingFirst(a, b) || a.pr - b.pr), attention,
         ...(priority && { resume_inventory: { batchSize: 3 } }),
         next_offset: cursor < rows.length ? cursor : null, ...(slug === undefined ? {} : { scoped_slug: slug }), may_generate: false };
     } catch (error) {

@@ -45,6 +45,21 @@ class PhotoEditionPageTests(unittest.TestCase):
         for private in (self.edition["ranking"]["seed"],"feature_keys","source_png","assets/generated/","authored_fictional_design_cm"):
             self.assertNotIn(private,page)
 
+    def test_variable_feature_counts_and_column_position(self):
+        for count in range(6, 11):
+            with self.subTest(count=count):
+                edition = copy.deepcopy(self.edition)
+                feature = edition["ordered_features"][0]
+                feature["shots"] = feature["shots"][:count]
+                feature["cover_cut_id"] = feature["shots"][-1]["id"]
+                page = pages.render_photo_edition(edition, self.models, build.layout)
+                self.assertIn(f"01 / {count} PHOTOS & COLUMN", page)
+                self.assertIn(f"7人・{60+count}枚", page)
+                page = features.render_photo_issue(feature, feature["model_snapshot"], build.layout, edition=edition)
+                before, after = page.split('<section class="photo-issue-column"')
+                self.assertEqual(before.count('<figure class="photo-issue-shot'), count // 2)
+                self.assertEqual(after.count('<figure class="photo-issue-shot'), count - count // 2)
+
     def test_parent_engagement_uses_only_its_own_key_and_comments(self):
         page=pages.render_photo_edition(self.edition,self.models,build.layout)
         parsed=self.parse(page)

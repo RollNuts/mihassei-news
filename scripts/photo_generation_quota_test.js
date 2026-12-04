@@ -101,7 +101,7 @@ function fixture() {
       if (ref === "cast-source-drafts") {
         const model = /^drafts\/cast-voices\/([a-z-]+)\.json$/.exec(path)?.[1];
         assert.ok(Object.hasOwn(actors, model));
-        return reply({encoding, content:JSON.stringify({model_id:model, source_chat_url:actors[model]})});
+        return reply({encoding, sha:digest(model), content:JSON.stringify({model_id:model, source_chat_url:actors[model]})});
       }
       if (path === "docs/EDITORIAL_LOOP.md") {
         assert.ok(commits.has(ref) || ref === rollout);
@@ -203,7 +203,7 @@ function fixture() {
     refs.set("main", sha);
     return tree;
   }
-  return {api, drive, step, beforePhase, state, refs, contents, main, advanceMain};
+  return {api, github, drive, step, beforePhase, state, refs, contents, main, advanceMain};
 }
 
 const week = "2026-11-22";
@@ -447,4 +447,36 @@ test("both final operations recheck new main volume and live stop after CAS in a
       assert.equal(retry.may_generate,false);
     }
   }
+});
+
+test("daily supply reads only the producer's current ledger and never grants a generation", async () => {
+  const env = currentWeek(), {inspect} = require("./photo_generation_quota.js");
+  const opts = {modelId:rio.model_id, now:env.state.clock, fetchRepository:env.github.fetch, fetchFile:env.github.fetch_file};
+  env.refs.set("photo-issue-plan/coast-rio-015",env.main);
+  env.refs.set("photo-issue-plan/coast-sumire-012",env.main);
+  const missing = await inspect(opts);
+  assert.equal(missing.status,"ledger_not_seen");
+  assert.equal(missing.used,null);
+  assert.deepEqual(missing.candidate_heads,{"coast-rio-015":env.main});
+  assert.equal(missing.may_generate,false);
+  assert.equal(env.state.events.length,1);
+  const a = request("one",{baseline:reconciled(19)});
+  await env.api().reserve(a);
+  const held = await inspect(opts);
+  assert.equal(held.used,20);
+  assert.deepEqual(held.pending,["one"]);
+  assert.equal(held.next,"recover_reserved_original");
+  assert.equal(held.may_generate,false);
+  const sunday = await inspect({...opts,now:"2026-11-28T15:00:00Z"});
+  assert.deepEqual(sunday.carry.pending,["one"]);
+  assert.equal(sunday.used,null);
+  assert.equal(sunday.next,"recover_reserved_original");
+  await env.api().finish({...request("one"),week_start:week,status:"failed",result_ref:priorEvidence});
+  assert.equal((await inspect(opts)).next,"existing_originals_only");
+  const rollover = await inspect({...opts,now:"2026-11-28T15:00:00Z"});
+  assert.equal(rollover.week_start,"2026-11-29");
+  assert.equal(rollover.used,null);
+  env.state.corruptReadback=true;
+  assert.equal((await inspect(opts)).status,"unverified");
+  assert.equal((await inspect({...opts,fetchRepository:async()=>({truncated:true,result:[]})})).status,"unverified");
 });

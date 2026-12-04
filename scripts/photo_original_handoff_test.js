@@ -1578,6 +1578,34 @@ test("saved editorial selection prepares ten existing pairs, resumes at a matchi
   }
 });
 
+test("short issues require a complete selection covering exactly the planned cuts", async () => {
+  const {issue, review, open, inventory} = reviewedSelectionFixture();
+  const shots = issue.shots, selected = review.selected;
+  for (const count of [6, 7, 8, 9]) {
+    issue.shots = shots.slice(0, count);
+    review.selected = selected.slice(0, count);
+    review.byte_readback_count = review.reviewed_jpeg_count = count;
+    const opened = await open();
+    assert.deepEqual(opened.cutIds, issue.shots.map(s => s.id));
+    assert.equal((await opened.prepareCut("06")).image.sha256, selected[5].jpeg_sha256);
+  }
+  issue.shots = shots;
+  await assert.rejects(open, /Missing completed editorial selection/);
+  issue.shots = shots.slice(0, 9);
+  inventory.editing = [{...issue, shots}];
+  await assert.rejects(open, /release draft changed/);
+  inventory.editing = [];
+  review.byte_readback_count = 8;
+  await assert.rejects(open, /Missing completed editorial selection/);
+  review.byte_readback_count = 9;
+  review.reviewed_jpeg_count = 8;
+  await assert.rejects(open, /Missing completed editorial selection/);
+  for (const invalid of [shots.slice(0, 5), shots.concat({id:"11"}), shots.slice(1), shots.slice().reverse()]) {
+    issue.shots = invalid;
+    await assert.rejects(open, /ordered release cuts/);
+  }
+});
+
 test("numbered selection resolves similarity by source ordinal and refuses ambiguous archive ordinals", async () => {
   const {open, rows, handoff} = reviewedSelectionFixture();
   rows.forEach((row, index) => { row.source_ordinal = index + 1; });
@@ -1756,9 +1784,10 @@ test("fresh bounded cells resume the Git packet after lost responses and build o
   assert.equal(history.size,11);
 });
 
-test("fresh bounded cells stage mixed shoots on one release and recover the exact cut after a lost update", async () => {
+for (const count of [6, 10]) test("mixed shoots resume after a lost update in a " + count + "-cut issue", async () => {
   const indoor = unassignedStockFixture(), beach = suppliedCutFixture("03").input;
   const {issue, releaseCommit} = indoor.params, edition = "issue-003", branch = "photo-issue/"+edition;
+  issue.shots = issue.shots.slice(0, count);
   const stockIssue = "separate-beach-shoot", prefix = "maintenance/photo-issue-plans/"+stockIssue+"/";
   const commit = sha1("beach source"), candidateNumber = "02", importedAt = "2026-11-24T00:00:00Z";
   const source = {...beach.candidate.source, format:"png",path:prefix+"originals/02.png",blob:beach.readback.source.blob};
@@ -1894,10 +1923,11 @@ test("fresh bounded cells stage mixed shoots on one release and recover the exac
   const again=await makeSecond("03");
   await assert.rejects(cell(api=>api.prepareStockCutTree(edition,again)),/Repeated/);
   await assert.rejects(cell(api=>api.readStockCut({...second,candidate:{...row,commit,source:{...source,path:"README.md"}}})),/Invalid or changed/);
-  // Nine checked sibling receipts still fit a cold cell. Their individual bytes never enter the conversation.
-  const ninthPlan = await makeSecond("10"), originalTree = trees.get(head);
+  if (count === 6) await assert.rejects(makeSecond("07"), /Numbered cut or source already in use/);
+  // All sibling receipts still fit a cold cell.
+  const lastPlan = await makeSecond(String(count).padStart(2,"0")), originalTree = trees.get(head);
   const extras = [];
-  for (let n=3;n<=9;n++) {
+  for (let n=3;n<count;n++) {
     const id = String(n).padStart(2,"0"), path=secondCut.image.provenance.receipt_path.replace("/02/","/"+id+"/");
     const contentsText = JSON.stringify({...secondReceived,cut_id:id});
     const blob = sha1(contentsText);
@@ -1905,7 +1935,7 @@ test("fresh bounded cells stage mixed shoots on one release and recover the exac
     extras.push({path,sha:blob,type:"blob",mode:"100644"});
   }
   trees.set(head,[...originalTree,...extras]);
-  assert.match(await cell(api=>api.checkStockSiblings(ninthPlan)),/^[0-9a-f]{64}$/);
+  assert.match(await cell(api=>api.checkStockSiblings(lastPlan)),/^[0-9a-f]{64}$/);
   trees.set(head,originalTree);
   await assert.rejects(cell(api=>api.publishStockCut("issue-004",second,secondCommit)),/Wrong stock commit/);
 });

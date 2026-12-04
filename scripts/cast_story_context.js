@@ -250,7 +250,7 @@ var CastStoryContext = (function () {
     if (ownerCounts.get(matchedName) > 1) return { ...result, status: "unverified", reason: "duplicate_model_handoff" };
     return handoff === undefined ? { ...result, status: "not_listed" } : { ...result, status: "found", handoff };
   }
-  async function read({ fetchFile, ref, modelId, now, skipIfRecorded = false, compactPhotos = false } = {}) {
+  async function read({ fetchFile, fetchRepository, inspectWeekly, ref, modelId, now, skipIfRecorded = false, compactPhotos = false } = {}) {
     const clock = stamp(now);
     if (typeof fetchFile !== "function" || !GIT.test(ref || "") || !SLUG.test(modelId || "")
         || typeof skipIfRecorded !== "boolean" || typeof compactPhotos !== "boolean")
@@ -265,12 +265,15 @@ var CastStoryContext = (function () {
     }
     let catalogRequest;
     const getCatalog = () => catalogRequest ??= load(CATALOG_PATH);
-    const [catalog, history, stream, weekly] = await Promise.all([
+    const [catalog, history, stream, weekly, supply] = await Promise.all([
       skipIfRecorded ? undefined : getCatalog(), load(historyPath), load(storyPath),
-      readWeeklyHandoff({ fetchFile, ref, modelId }, getCatalog)
+      readWeeklyHandoff({ fetchFile, ref, modelId }, getCatalog),
+      inspectWeekly && Promise.resolve().then(() => inspectWeekly({ modelId, now, fetchRepository, fetchFile }))
+        .catch(() => ({ status: "unverified", may_generate: false, next: "recheck_weekly_ledger" }))
     ]);
     if (weekly.source.blob_sha) source.blob_shas[WEEKLY_PATH] = weekly.source.blob_sha;
     const weeklyHandoff = { status: weekly.status };
+    if (supply) weeklyHandoff.supply = supply;
     if (weekly.handoff) weeklyHandoff.handoff = weekly.handoff;
     if (weekly.reason) weeklyHandoff.reason = weekly.reason;
     for (const doc of [history, stream]) {

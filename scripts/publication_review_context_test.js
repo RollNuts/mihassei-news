@@ -1502,6 +1502,33 @@ function readyPhotoWorld() {
   return w;
 }
 
+test("pending JPEGs precede missing originals across pages without changing the pinned inventory", async () => {
+  const w = docsAdvance();
+  w.rows[1].status = w.rows[3].status = "pending";
+  const report = { checkout_sha: REF, photo_followup: w.rows };
+  const before = clone(report);
+  const opts = { ...w, ref: REF, report };
+  const page = await context.readPhotoHandoffs(opts);
+  assert.deepEqual(page.selected.map(row => row.pr), [102, 104, 101]);
+  assert.equal(page.next_offset, 3);
+  assert.equal(page.may_generate, false);
+  assert(w.calls.length <= 14);
+  const next = await context.readPhotoHandoffs({ ...opts, offset: page.next_offset });
+  assert.deepEqual(next.selected.map(row => row.pr), [103]);
+  assert.equal(next.next_offset, null);
+  assert.deepEqual(report, before);
+});
+
+test("a reviewed photo still takes priority over an unreviewed JPEG", async () => {
+  const w = readyPhotoWorld();
+  w.rows[2].status = "pending";
+  const opts = { ...w, ref: REF, report: w.report };
+  const page = await context.readPhotoHandoffs(opts);
+  assert.deepEqual(page.selected.map(row => row.pr), [104]);
+  const next = await context.readPhotoHandoffs({ ...opts, ...page.resume_inventory });
+  assert.deepEqual(next.selected.map(row => row.pr), [103, 101, 102]);
+});
+
 test("ordinary reviewer prioritizes a marked fourth photograph and resumes the legacy queue within 14 reads", async () => {
   const w = readyPhotoWorld(), opts = { ...w, ref: REF, photoReport: w.report };
   const result = await context.read(opts), page = result.photo_recovery;

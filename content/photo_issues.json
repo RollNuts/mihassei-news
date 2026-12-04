@@ -11074,6 +11074,278 @@
       },
       "issue_sha256": "735ac383ab6a75a1146a0a002f01f616fbdf8479c102bdbdbd4afc95e601ecef",
       "published_at": "2026-11-24T09:16:14.301106+09:00"
+    },
+    {
+      "slug": "december-rena-wave-rehearsal-017",
+      "number": 17,
+      "title": "波待ち、三秒。",
+      "summary": "波が足に届いたら、振り向く。月城れなが冬の温水プールで練習した短い芝居。南の島で本番を迎えると、海には海の間があった。",
+      "setting": {
+        "year": 2031,
+        "month": 12,
+        "location": "冬の屋内温水プールと南の島の砂浜",
+        "aspect_ratio": "original",
+        "visual_direction": "水面に寄った顔から、足先までの座り姿、窓辺の横顔を経て、屋外の波打ち際へ。"
+      },
+      "model_id": "tsukishiro-rena",
+      "model_snapshot": {
+        "id": "tsukishiro-rena",
+        "name": "月城れな",
+        "age": 23,
+        "fictional": true,
+        "appearance": "23歳の架空の成人。涼しげで上品な表情、長い黒髪。顔はさや・ひかりと異なる独自の設計にする。",
+        "character": {
+          "version": 1,
+          "first_person": "私",
+          "occupation": "俳優兼モデル",
+          "casting_specialty": "ドラマや映画への出演、衣服や街の変化を静かな観察から描く企画。",
+          "personality": "静かで観察好き。見た目はクールだが好きなものには素直。",
+          "voice": "短く具体的で、少し乾いたユーモア。説教や冷笑にしない。",
+          "likes": [
+            "夜の街",
+            "服の形",
+            "一人で聴く音楽"
+          ],
+          "weakness": "迷っていない顔をして、実は服選びに時間をかける。"
+        },
+        "master": {
+          "path": "assets/generated/photo-master-tsukishiro-rena-aec46a830a8a.jpg",
+          "sha256": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313",
+          "source_png_sha256": "445bdb053af8e9c0dbf52fafde5ffda9cbe9e52d338e12825dea4c5586c950ed",
+          "provenance": "assets/generated/photo-reference-tsukishiro-rena-aec46a830a8a.json"
+        },
+        "body_profile": {
+          "version": 1,
+          "basis": "authored_fictional_design_cm",
+          "height_cm": 158,
+          "bust_cm": 82,
+          "waist_cm": 58,
+          "hip_cm": 85,
+          "shoulder_width_cm": 35,
+          "inseam_cm": 73,
+          "heads_tall": 7.2
+        },
+        "body_profile_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d",
+        "face_reference": {
+          "path": "assets/generated/photo-master-tsukishiro-rena-aec46a830a8a.jpg",
+          "sha256": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313",
+          "source_png_sha256": "445bdb053af8e9c0dbf52fafde5ffda9cbe9e52d338e12825dea4c5586c950ed"
+        },
+        "body_reference": {
+          "state": "accepted_reference",
+          "path": "assets/generated/photo-body-tsukishiro-rena-543d8d16e2fc.jpg",
+          "sha256": "543d8d16e2fcfa53c5ce6ad70417f88631809fb4a6530790509e04db2447dc28",
+          "source_png_sha256": "668099e85e8357d0a5178706138f2f7cfd9573357e8105536c2c1ebec01cce09",
+          "provenance": "assets/generated/photo-reference-tsukishiro-rena-543d8d16e2fc.json"
+        }
+      },
+      "source_article": null,
+      "column": [
+        "「波が足に届いたら、振り向いてください」。十二月に撮る映画で、私がいちばん練習したのは、せりふのない三秒です。",
+        "稽古場の温水プールには、ロケ地の波を録って再生する機能があります。火曜日の午後二時十六分の波。気に入ったので、何度も同じのをお願いしました。足の甲に水が触れる、ひと呼吸おく、振り向く。しまいには、来る前からちょっと笑ってしまう。",
+        "南の島での本番は、一度で終わりました。私が振り向く前に、大きいのが背中まで来て。監督は「今の、もう一度ほしいな」と言いました。私もです。火曜日のほうは、いつでも呼べるんですけど。"
+      ],
+      "shots": [
+        {
+          "id": "01",
+          "description": "水色のビキニで水面すれすれまで顔を寄せる月城れな。",
+          "caption": "波の音が、耳のすぐ下。",
+          "alt": "水色のビキニで水面すれすれまで顔を寄せる月城れな。"
+        },
+        {
+          "id": "02",
+          "description": "白いビキニでプールサイドを歩き、髪を耳にかける月城れな。",
+          "caption": "「用意」の声で、片耳を出す。",
+          "alt": "白いビキニでプールサイドを歩き、髪を耳にかける月城れな。"
+        },
+        {
+          "id": "03",
+          "description": "グレーのビキニでプールのはしごの間に腰掛け、足元を見つめる月城れな。",
+          "caption": "足の甲に波が届くまで、三秒。",
+          "alt": "グレーのビキニでプールのはしごの間に腰掛け、足元を見つめる月城れな。"
+        },
+        {
+          "id": "04",
+          "description": "窓際のプールで、コーラル色のビキニ姿で髪を押さえ、振り返る月城れな。",
+          "caption": "二度目の波には、振り向けた。",
+          "alt": "窓際のプールで、コーラル色のビキニ姿で髪を押さえ、振り返る月城れな。"
+        },
+        {
+          "id": "05",
+          "description": "青いビキニ姿で木のベンチの白いタオルに肘をつき、横を見る月城れな。",
+          "caption": "次の出番を待っているのは、私と波。",
+          "alt": "青いビキニ姿で木のベンチの白いタオルに肘をつき、横を見る月城れな。"
+        },
+        {
+          "id": "06",
+          "description": "波打ち際の砂に肘をつき、薄紫のビキニ姿で振り返る月城れな。",
+          "caption": "海は一度も、合図を待たなかった。",
+          "alt": "波打ち際の砂に肘をつき、薄紫のビキニ姿で振り返る月城れな。"
+        }
+      ],
+      "cover_cut_id": "01",
+      "state": "published",
+      "images": {
+        "01": {
+          "path": "assets/generated/photo-issue-december-rena-wave-rehearsal-017-01.jpg",
+          "sha256": "a65b332d51f21685067d14df2a9e04f5dec7b655823e81baaf11ccb668311c41",
+          "bytes": 217879,
+          "width": 1200,
+          "height": 800,
+          "source_sha256": "b572fa959f96ee1fe845d8262a399944bae109ebccee56e479dec6eeb74b3b8d",
+          "provenance": {
+            "kind": "user_supplied_photo",
+            "receipt_path": "maintenance/photo-issues/december-rena-wave-rehearsal-017/01/receipt-supplied-b572fa959f96-a65b332d51f2.json",
+            "receipt_sha256": "d314740094507cb9f532fa7e3175cba743a34153c8571bbe13958229e385c1cd",
+            "target_design_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d"
+          },
+          "review": {
+            "decision": "accepted",
+            "reviewed_at": "2026-12-04T17:23:29.687+09:00",
+            "issue_sha256": "6097e499443f76d7642da4275e07ad152a29a67a6a6c7ca13724094067f3945f",
+            "image_sha256": "a65b332d51f21685067d14df2a9e04f5dec7b655823e81baaf11ccb668311c41",
+            "master_sha256": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313",
+            "cut_id": "01",
+            "body_profile_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d",
+            "swimwear_visible": true,
+            "framing": "face",
+            "note": "横位置の近景。濡れた前髪と目元、肩の水滴とプールの縁が自然につながる。水面から見えるのは水着の上のみ。"
+          }
+        },
+        "02": {
+          "path": "assets/generated/photo-issue-december-rena-wave-rehearsal-017-02.jpg",
+          "sha256": "5777db7f8db9ae887a338323e618600adde44e5d6303419ae3798fb45538bfed",
+          "bytes": 145450,
+          "width": 800,
+          "height": 1200,
+          "source_sha256": "dbf8d1196a4886a72d2bd9fd49ae66c0e33f65e7816d5cb2c3f514ee68161afa",
+          "provenance": {
+            "kind": "user_supplied_photo",
+            "receipt_path": "maintenance/photo-issues/december-rena-wave-rehearsal-017/02/receipt-supplied-dbf8d1196a48-5777db7f8db9.json",
+            "receipt_sha256": "97743a115b600031ad522527ed652199f2494a72026120e00010f22b33db9008",
+            "target_design_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d"
+          },
+          "review": {
+            "decision": "accepted",
+            "reviewed_at": "2026-12-04T17:23:29.800+09:00",
+            "issue_sha256": "6097e499443f76d7642da4275e07ad152a29a67a6a6c7ca13724094067f3945f",
+            "image_sha256": "5777db7f8db9ae887a338323e618600adde44e5d6303419ae3798fb45538bfed",
+            "master_sha256": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313",
+            "cut_id": "02",
+            "body_profile_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d",
+            "swimwear_visible": true,
+            "framing": "three_quarter",
+            "note": "白の上下が見える縦位置。耳元に上げた手と一歩踏み出す動きが明瞭。通路の奥行きも自然。"
+          }
+        },
+        "03": {
+          "path": "assets/generated/photo-issue-december-rena-wave-rehearsal-017-03.jpg",
+          "sha256": "b4c32a5ce25280c6a068b92e1eabc1b382e396bca15575a13b575ed77310e08f",
+          "bytes": 179184,
+          "width": 800,
+          "height": 1200,
+          "source_sha256": "4fa2d6d6f14c14963d4faa4bc992f3022305c2a1c4acf20c0eb73fd26ecc0f4d",
+          "provenance": {
+            "kind": "user_supplied_photo",
+            "receipt_path": "maintenance/photo-issues/december-rena-wave-rehearsal-017/03/receipt-supplied-4fa2d6d6f14c-b4c32a5ce252.json",
+            "receipt_sha256": "4426e951362bca879789d3865ed8eac35377419611dadf77d0c7aa58580a7de1",
+            "target_design_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d"
+          },
+          "review": {
+            "decision": "accepted",
+            "reviewed_at": "2026-12-04T17:23:29.904+09:00",
+            "issue_sha256": "6097e499443f76d7642da4275e07ad152a29a67a6a6c7ca13724094067f3945f",
+            "image_sha256": "b4c32a5ce25280c6a068b92e1eabc1b382e396bca15575a13b575ed77310e08f",
+            "master_sha256": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313",
+            "cut_id": "03",
+            "body_profile_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d",
+            "swimwear_visible": true,
+            "framing": "full_body",
+            "note": "手すりの間に座り、頬に手を当てて目を伏せる。水中の足先まで画面に収まり、上下とも見える。"
+          }
+        },
+        "04": {
+          "path": "assets/generated/photo-issue-december-rena-wave-rehearsal-017-04.jpg",
+          "sha256": "b8040fa9922ba5e74d5673e12a32a3a390853be7715d34e48eb121de5f802719",
+          "bytes": 159518,
+          "width": 1200,
+          "height": 800,
+          "source_sha256": "50407360e672b4fe4f4daddf1917e2ecd43f27dd39163cda2ec024e17ee14787",
+          "provenance": {
+            "kind": "user_supplied_photo",
+            "receipt_path": "maintenance/photo-issues/december-rena-wave-rehearsal-017/04/receipt-supplied-50407360e672-b8040fa9922b.json",
+            "receipt_sha256": "7c3ccce1650d5f5a2dff08786fd830fe8a5684da10d4982b9a7206c30a40962b",
+            "target_design_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d"
+          },
+          "review": {
+            "decision": "accepted",
+            "reviewed_at": "2026-12-04T17:23:30.023+09:00",
+            "issue_sha256": "6097e499443f76d7642da4275e07ad152a29a67a6a6c7ca13724094067f3945f",
+            "image_sha256": "b8040fa9922ba5e74d5673e12a32a3a390853be7715d34e48eb121de5f802719",
+            "master_sha256": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313",
+            "cut_id": "04",
+            "body_profile_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d",
+            "swimwear_visible": true,
+            "framing": "profile",
+            "note": "横向きの肩から顔をこちらに向ける姿勢と曇った窓の水滴を確認。上下の色と腰ひもが見える。"
+          }
+        },
+        "05": {
+          "path": "assets/generated/photo-issue-december-rena-wave-rehearsal-017-05.jpg",
+          "sha256": "977f8fc68e754218a4724ab0f5c52d1a08860615456f38569560ddfa37262f22",
+          "bytes": 143534,
+          "width": 800,
+          "height": 1200,
+          "source_sha256": "d0e48375980014de5148d76069f4ca71edfac3bb710a9d647f03bb6711c3d36c",
+          "provenance": {
+            "kind": "user_supplied_photo",
+            "receipt_path": "maintenance/photo-issues/december-rena-wave-rehearsal-017/05/receipt-supplied-d0e483759800-977f8fc68e75.json",
+            "receipt_sha256": "f0dfb5785dfff7c59725ca7d00204b03532a72a367ebaf8ac5ced8ab5d6b140b",
+            "target_design_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d"
+          },
+          "review": {
+            "decision": "accepted",
+            "reviewed_at": "2026-12-04T17:23:30.123+09:00",
+            "issue_sha256": "6097e499443f76d7642da4275e07ad152a29a67a6a6c7ca13724094067f3945f",
+            "image_sha256": "977f8fc68e754218a4724ab0f5c52d1a08860615456f38569560ddfa37262f22",
+            "master_sha256": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313",
+            "cut_id": "05",
+            "body_profile_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d",
+            "swimwear_visible": true,
+            "framing": "upper_body",
+            "note": "青い上下と白いタオル、木のベンチが見え、横への視線と肘をつく動作が自然。階段の全身とは距離も視線も異なる。"
+          }
+        },
+        "06": {
+          "path": "assets/generated/photo-issue-december-rena-wave-rehearsal-017-06.jpg",
+          "sha256": "ee6354cc724c18cbbb88d9785793bcfde0b84ce09f2bf0eec26030531382b2a4",
+          "bytes": 122624,
+          "width": 1200,
+          "height": 800,
+          "source_sha256": "91096bf5dda31eb589d9d4bdb8ab69fef40d878fda410dcf1b04ca500d9598d1",
+          "provenance": {
+            "kind": "user_supplied_photo",
+            "receipt_path": "maintenance/photo-issues/december-rena-wave-rehearsal-017/06/receipt-supplied-91096bf5dda3-ee6354cc724c.json",
+            "receipt_sha256": "a08285651aa10ca68d93af154ae9839fb9d385c257350b03e6027ebfcda17147",
+            "target_design_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d"
+          },
+          "review": {
+            "decision": "accepted",
+            "reviewed_at": "2026-12-04T17:23:30.216+09:00",
+            "issue_sha256": "6097e499443f76d7642da4275e07ad152a29a67a6a6c7ca13724094067f3945f",
+            "image_sha256": "ee6354cc724c18cbbb88d9785793bcfde0b84ce09f2bf0eec26030531382b2a4",
+            "master_sha256": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313",
+            "cut_id": "06",
+            "body_profile_sha256": "dfa0b42df2f64ebe9cac690c0fc59cbf9a5486e93ba877075662bf3f6082772d",
+            "swimwear_visible": true,
+            "framing": "upper_body",
+            "note": "屋外の砂浜。淡い紫の上下と髪を照らす日差し、背後の白波を確認。室内の5枚とは場所と光が異なる。"
+          }
+        }
+      },
+      "generation_holds": {},
+      "issue_sha256": "6097e499443f76d7642da4275e07ad152a29a67a6a6c7ca13724094067f3945f",
+      "published_at": "2026-12-04T17:23:30.218+09:00"
     }
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "kind": "user_supplied_photo",
+  "issue_slug": "december-rena-wave-rehearsal-017",
+  "cut_id": "04",
+  "model_id": "tsukishiro-rena",
+  "imported_at": "2026-12-04T17:21:47+09:00",
+  "review_reference_sha256": "aec46a830a8a3fa8f58f32114e7927f5f649e2f75a1a799c7ad32d7ec1c58313",
+  "source": {
+    "format": "png",
+    "path": "maintenance/photo-issues/december-rena-wave-rehearsal-017/04/source-50407360e672b4fe4f4daddf1917e2ecd43f27dd39163cda2ec024e17ee14787.png",
+    "sha256": "50407360e672b4fe4f4daddf1917e2ecd43f27dd39163cda2ec024e17ee14787",
+    "bytes": 2086483,
+    "width": 1536,
+    "height": 1024,
+    "library_file_id": "libfile_fde3_f-d0cb2afce92c8191bac1b030e128c0dd_3e0ce6a2e8348191be296e0419d0b8cc",
+    "library_file_version": 0,
+    "file_id": "file_00000000e2d881faab37486dc03d5a86",
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-d0cb2afce92c8191bac1b030e128c0dd_3e0ce6a2e8348191be296e0419d0b8cc&account_id=personal",
+    "file_name": "曇りガラス越しのプールサイドポートレート.png",
+    "generation_turn": null,
+    "generation_turn_status": "not_retained",
+    "generation_prompt": null,
+    "generation_prompt_status": "not_retained"
+  },
+  "jpeg": {
+    "path": "assets/generated/photo-issue-december-rena-wave-rehearsal-017-04.jpg",
+    "sha256": "b8040fa9922ba5e74d5673e12a32a3a390853be7715d34e48eb121de5f802719",
+    "bytes": 159518,
+    "width": 1200,
+    "height": 800
+  },
+  "transform": {
+    "encoder": "Pillow",
+    "max_edge": 1200,
+    "jpeg_quality": 84,
+    "geometry": "preserve-aspect"
+  },
+  "encoding_details": {
+    "pillow_version": "13.0.0",
+    "resample": "LANCZOS",
+    "mode": "RGB",
+    "optimize": true,
+    "progressive": false,
+    "subsampling": 0
+  },
+  "recovery_reference": {
+    "source_issue": "november-indoor-pool-rena-014",
+    "handoff_sha256": "0873c38a2c9dce6dece2042fe518f927ebefe9ab840b09db90694be06c8990b0",
+    "originals_receipt_commit": "648c694c364843b48c3cb9690c818dabf2fa7c62",
+    "originals_receipt_path": "maintenance/photo-issue-plans/november-indoor-pool-rena-014/originals/receipt.json",
+    "originals_receipt_sha256": "dcdc4c86c7249734c42e87f4d912e1ba0f28eb6c809560c2ef9f6a164249e7c2",
+    "candidate_commit": "d571263f944eda8bec04f49dcbeeba31972d8d5b",
+    "source_ordinal": 5,
+    "source_path": "maintenance/photo-issue-plans/november-indoor-pool-rena-014/originals/05.png",
+    "jpeg_path": "maintenance/photo-issue-plans/november-indoor-pool-rena-014/prepared-jpegs/rena-reserve-source05.jpg",
+    "original_blob_sha": "de1db6fec3a69c27bf7211ca33a885ded52a7bfc",
+    "jpeg_blob_sha": "87ee82781280f16ee9329a75e613966caf8679f9",
+    "handoff_path": "maintenance/photo-issue-plans/november-indoor-pool-rena-014/handoff.json"
+  }
+}

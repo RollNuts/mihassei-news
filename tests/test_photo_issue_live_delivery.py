@@ -1,4 +1,4 @@
-"""Offline production checks for the latest feature's ten reviewed photographs."""
+"""Offline production checks for the latest feature's reviewed photographs."""
 import copy
 import io
 import re
@@ -50,7 +50,7 @@ class LatestPhotoIssueLiveDeliveryTests(unittest.TestCase):
         return check_live.verify_latest_photo_issue_delivery(
             self.issues if issues is None else issues, fetch=files.__getitem__)
 
-    def test_latest_real_feature_fetches_html_and_all_ten_reviewed_jpegs_only(self):
+    def test_latest_real_feature_fetches_html_and_all_reviewed_jpegs_only(self):
         files = self.fixture()
         reads = []
 
@@ -58,17 +58,34 @@ class LatestPhotoIssueLiveDeliveryTests(unittest.TestCase):
             reads.append(path)
             return files[path]
 
-        self.assertEqual(check_live.verify_latest_photo_issue_delivery(self.issues, fetch=fetch), 10)
+        self.assertEqual(check_live.verify_latest_photo_issue_delivery(self.issues, fetch=fetch), len(self.latest["shots"]))
         first = cover_shot(self.latest)
         ordered = [first] + [shot for shot in self.latest["shots"] if shot != first]
         self.assertEqual(reads, [self.url] + [photo_image_url(self.latest, shot["id"])
                                             for shot in ordered])
         self.assertEqual(set(reads), set(files))
 
+    def test_short_features_use_their_own_midpoint_and_verify_all_planned_bytes(self):
+        for count in (6, 7, 8, 9):
+            with self.subTest(count=count):
+                issue = copy.deepcopy(next(item for item in self.issues if len(item["shots"]) == 10))
+                issue["shots"] = issue["shots"][:count]
+                issue["cover_cut_id"] = "03"
+                issue["images"] = {shot["id"]: issue["images"][shot["id"]] for shot in issue["shots"]}
+                files = {issue_url(issue): (render_photo_issue(issue, issue["model_snapshot"], build.layout).encode(),
+                                             "text/html")}
+                files.update({photo_image_url(issue, cut): ((ROOT / image["path"]).read_bytes(), "image/jpeg")
+                              for cut, image in issue["images"].items()})
+                self.assertEqual(self.verify(files, [issue]), count)
+                last = photo_image_url(issue, f"{count:02}")
+                files[last] = (b"truncated", "image/jpeg")
+                with self.assertRaisesRegex(RuntimeError, "JPEG bytes differ"):
+                    self.verify(files, [issue])
+
     def test_non_first_cover_is_first_without_changing_the_remaining_cut_order(self):
         issue = copy.deepcopy(self.latest)
         issue["cover_cut_id"] = issue["shots"][4]["id"]
-        self.assertEqual(self.verify(self.fixture(issue), [issue]), 10)
+        self.assertEqual(self.verify(self.fixture(issue), [issue]), len(issue["shots"]))
 
     def test_empty_published_catalog_skips_without_network_reads(self):
         fetch = Mock(side_effect=AssertionError("unexpected network read"))
@@ -123,7 +140,7 @@ class LatestPhotoIssueLiveDeliveryTests(unittest.TestCase):
             with self.subTest(length=len(after)):
                 files = self.fixture()
                 self.replace(files, before, after)
-                with self.assertRaisesRegex(RuntimeError, "ten cuts in cover-first order"):
+                with self.assertRaisesRegex(RuntimeError, "planned cuts in cover-first order"):
                     self.verify(files)
 
     def test_stale_image_url_srcset_alt_caption_and_display_dimensions_fail(self):
@@ -188,7 +205,7 @@ class LatestPhotoIssueLiveDeliveryTests(unittest.TestCase):
         issue["title"] = issue["summary"] = issue["column"][0] = text
         issue["shots"][-1]["alt"] = issue["shots"][-1]["caption"] = text
         files = self.fixture(issue)
-        self.assertEqual(self.verify(files, [issue]), 10)
+        self.assertEqual(self.verify(files, [issue]), len(issue["shots"]))
         self.replace(files, 'data-engagement-key="photo-issue:' + issue["slug"] + '"',
                      'data-engagement-key="photo-issue:stale-feature"')
         with self.assertRaisesRegex(RuntimeError, "body missing, duplicated or stale"):
@@ -213,8 +230,8 @@ class LatestPhotoIssueLiveDeliveryTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "next homepage check"):
                 check_live.check()
         self.assertEqual(set(reads[:-1]), set(files))
-        self.assertEqual(len(reads), 12)
-        self.assertIn("Public latest photo feature, JPEGs and column OK: " + self.latest["slug"] + " 10",
+        self.assertEqual(len(reads), len(self.latest["shots"]) + 2)
+        self.assertIn("Public latest photo feature, JPEGs and column OK: " + self.latest["slug"] + " " + str(len(self.latest["shots"])),
                       output.getvalue())
 
     def test_catalog_read_and_validation_failures_are_not_zero_success(self):
