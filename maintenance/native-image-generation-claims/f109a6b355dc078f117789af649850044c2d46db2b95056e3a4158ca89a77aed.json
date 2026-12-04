@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "native_image_generation_claim",
+  "status": "reserved_generation_unconfirmed",
+  "repository": "RollNuts/mihassei-news",
+  "identity": "f109a6b355dc078f117789af649850044c2d46db2b95056e3a4158ca89a77aed",
+  "slug": "fan-plate-taxi-supporter-route",
+  "article_sha256": "429b0c812cccdbbc0c583e61ef192f3405bce31654f652ffbb8f388d49031d99",
+  "logical_run_id": "news-photo-v1:429b0c812cccdbbc0c583e61ef192f3405bce31654f652ffbb8f388d49031d99",
+  "prompt_sha256": "1697fb5e8209447d03f989d56b779b1723f353f9fcb3e06d3a10852ae8d111f9",
+  "reserved_at": "2026-12-04T23:12:57.749Z",
+  "baseline": {
+    "commit_sha": "9894c8a97bbefae259470fd91c15d3fc4ba6f556",
+    "tree_sha": "a95f2eddf679830804e8fb682439bf5a1aeaa50b",
+    "protected_hashes": {
+      "content/articles.json": "81e439e9d50d1cc4409ff55ac5c2273394275252871899ac45c9c1712a32631b",
+      "assets/generated/manifest.json": "732ecff240c15487eeea1c8f3f91dfd7e75433aef349d75ec9d2715878f2b3ee",
+      "content/visual_reviews.json": "9507eabe91ae6277721a6cd3e105e848d50495ad5e6a62609743a78eb8541d8d"
+    }
+  },
+  "transport_preflight": {
+    "kind": "native_image_transport_preflight",
+    "status": "passed",
+    "branch": "native-image-preflight/transport",
+    "commit_sha": "025ee2fe36217789d850f3769c246ad67f091cd6",
+    "receipt_path": "maintenance/native-image-preflight/receipt.json",
+    "receipt_sha256": "86aa9346e71532f303f18a4f0c1b186e682946d791d92d97ec945911ce2820aa",
+    "observed_at": "2026-12-04T23:12:26.054Z",
+    "route": "PNG data URL in this code runtime to GitHub candidate storage",
+    "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+    "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+  }
+}
