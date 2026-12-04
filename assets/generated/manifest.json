@@ -13752,6 +13752,180 @@
     }
   }
 }
+  ,
+    "fan-plate-taxi-supporter-route": {
+  "article_sha256": "429b0c812cccdbbc0c583e61ef192f3405bce31654f652ffbb8f388d49031d99",
+  "bytes": 247236,
+  "generated_at": "2026-12-04T23:13:50.052Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "18e6a4a6-4c4a-446c-bd18-b39988faa334",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:18e6a4a6-4c4a-446c-bd18-b39988faa334",
+  "generation_prompt": "Horizontal 16:9 realistic documentary newspaper photo of a fictional Japanese regional city taxi parked in a permitted roadside parking area beside an old modest local diner, adult taxi driver in understated uniform chatting with an adult baseball fan carrying a plain scarf, fan showing an old stadium photograph on a phone, small decorative regional plate motif indistinct with no legible registration number, winter morning light, unbranded, no logos or readable text, natural human gestures.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "c472c554f4736b22c7333c9b7f6a37530edf2d9f36deea8820a1a391865a0ac7",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:2c974a49-a9ce-4c2b-902b-fb0584d0fedd",
+    "instanceID": "xmp:iid:18e6a4a6-4c4a-446c-bd18-b39988faa334",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          91,
+          50,
+          143,
+          201,
+          245,
+          104,
+          156,
+          91,
+          240,
+          239,
+          171,
+          64,
+          190,
+          78,
+          249,
+          39,
+          212,
+          110,
+          22,
+          102,
+          175,
+          185,
+          231,
+          119,
+          206,
+          51,
+          23,
+          82,
+          71,
+          185,
+          11,
+          170
+        ]
+      },
+      "org.contentauth.c2pa_rs": "0.79.2",
+      "specVersion": "2.2.0"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-12-04T23:13:46.415174368Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-12-04T23:13:46.415176522Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-12-04T23:13:46.414020237Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "2890f6e440c135cc4d1a6a124bf9f82553e8a215cac2efa0d3d2ff12f20c37c9",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:429b0c812cccdbbc0c583e61ef192f3405bce31654f652ffbb8f388d49031d99",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/f011483d8ac8/generated_images as /workspace/scratch/f011483d8ac8/generated_images/exec-272244ed-abe5-4151-991f-8a36feeac0d1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-12-04T23:13:50.052Z",
+    "bytes": 2923287,
+    "width": 1672,
+    "height": 941,
+    "caBX_sha256": "b4720c8bf093b95cc0d188a359411b62109d1f730974e908d8d2b7e2e5497ce4",
+    "candidate_branch": "native-image-candidate/fan-plate-taxi-supporter-route/429b0c812cccdbbc-3fe80fef9fb2",
+    "candidate_commit": "d1b5c574519ff80832d0fc2303fcfd3bf0aade98",
+    "receipt_path": "maintenance/native-image-candidates/fan-plate-taxi-supporter-route/receipt.json",
+    "receipt_sha256": "a9cd6e6c3b491576aa743fe57b709e3629015de2ef5af28101f7090cb90520b2",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/fan-plate-taxi-supporter-route/source.png.part000",
+        "bytes": 524288,
+        "sha256": "e7642360a16af55b135c66a37e7b4ebe769b3a9e1eb4bcc64dfc2f734e747bdd",
+        "blob_sha": "d97651a5cecafcb752c4ed4ae2da0d17797d1b6f"
+      },
+      {
+        "path": "maintenance/native-image-candidates/fan-plate-taxi-supporter-route/source.png.part001",
+        "bytes": 524288,
+        "sha256": "aea59152be062c46d127fa371f8ac832d9a21ff50f5612999aad50e52f09c5ad",
+        "blob_sha": "795962f7e71beb05eb77d799a958bfbdd67d08a3"
+      },
+      {
+        "path": "maintenance/native-image-candidates/fan-plate-taxi-supporter-route/source.png.part002",
+        "bytes": 524288,
+        "sha256": "d381c19d63b196c53e084fed00ae13c0dad52f94b23ff92c0cc51708f3fda56f",
+        "blob_sha": "7ee0ac624446b5187690878899c248dadc0c779f"
+      },
+      {
+        "path": "maintenance/native-image-candidates/fan-plate-taxi-supporter-route/source.png.part003",
+        "bytes": 524288,
+        "sha256": "c02c9367ff76fff8cb6e01e67e2040a99f4dbe74b0eb0c8dbe7c1a431400b3bc",
+        "blob_sha": "cd0fd5f54c025b162a26dce5dfc9d15aa99ca0d1"
+      },
+      {
+        "path": "maintenance/native-image-candidates/fan-plate-taxi-supporter-route/source.png.part004",
+        "bytes": 524288,
+        "sha256": "565b9693b9f059aa002ddc2f7eff6c1363cbda3186ba9e5cec6b0efec0a53d46",
+        "blob_sha": "3293d4d78e9133db1aafb79fc66be91a177eb356"
+      },
+      {
+        "path": "maintenance/native-image-candidates/fan-plate-taxi-supporter-route/source.png.part005",
+        "bytes": 301847,
+        "sha256": "1d24490906cf6b795eb6e6e4285a84420317370f3689b5a579ae78dc95f4ac3c",
+        "blob_sha": "d756b57d2356326bc96b2a05d58562257ccdb474"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-preflight/transport",
+      "commit_sha": "025ee2fe36217789d850f3769c246ad67f091cd6",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "86aa9346e71532f303f18a4f0c1b186e682946d791d92d97ec945911ce2820aa",
+      "observed_at": "2026-12-04T23:12:26.054Z",
+      "route": "PNG data URL in this code runtime to GitHub candidate storage",
+      "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+      "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/f109a6b355dc078f117789af649850044c2d46db2b95056e3a4158ca89a77aed",
+      "receipt_path": "maintenance/native-image-generation-claims/f109a6b355dc078f117789af649850044c2d46db2b95056e3a4158ca89a77aed.json",
+      "receipt_sha256": "63c03f92071bd398b3d20d6e267eeeb2491f50d1126666af2b21d0bd294f4c47",
+      "commit_sha": "fb0e142c732d976dc9612f7b491bc41de9a5ea00"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {
