@@ -203,6 +203,7 @@ class FinalizationTests(unittest.TestCase):
         self.assertNotIn("uses:", relay)
         self.assertNotIn("secrets.", relay)
         self.assertIn("edited, ready_for_review, closed", workflow)
+        self.assertIn("&& 'metadata only' || 'test'", workflow)
         self.assertIn("github.run_id || github.event.pull_request.number", workflow)
         trusted = (f.ROOT / ".github/workflows/verify-public-photos.yml").read_text()
         self.assertNotIn("\n  pull_request_target:", trusted)

@@ -44,6 +44,8 @@ jobs:
     steps:
       - run: echo 'Publication metadata changed'
   test:
+    # Avoid a skipped metadata job hiding the real test in gh pr checks.
+    name: ${{ contains(fromJSON('["edited","ready_for_review","closed"]'), github.event.action) && 'metadata only' || 'test' }}
     if: github.event_name == 'push' || contains(fromJSON('["opened","synchronize","reopened"]'), github.event.action)
     runs-on: ubuntu-latest
     timeout-minutes: 20
