@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "shioba-rio",
   "name": "汐羽りお",
-  "created_date": "2026-12-03",
+  "created_date": "2026-12-04",
   "source_chat_url": "https://chatgpt.com/c/6af86744-fb88-83e8-991f-4e2e9d3d8a7f",
   "photo_reference": {
     "issue_slug": "november-off-clock-rio-002",
-    "cut_id": "01",
-    "image_sha256": "101edc530c7f6321b70369f60cfe282aa9304283c84b767c38f47cf29168f1a4"
+    "cut_id": "04",
+    "image_sha256": "7c5454b0b39e7ce1bcb6eec8c1615181642ce0baa2a53e89b4d91996952f6f1a"
   },
-  "post_text": "取材の合間に窓際の席でひと休み。冬の日差しが思ったより暖かく、次の集合時間までコートを脱いで過ごしました。",
+  "post_text": "古書店で気になった本を開くと、前の持ち主らしき人の小さな書き込みがありました。私も取材ノートに、もう少し丁寧な字で書こうと思います。",
   "spoken_line": null,
   "future_idea": null
 }
