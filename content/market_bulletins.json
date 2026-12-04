@@ -9295,5 +9295,146 @@
         "checked_on": "2026-12-04"
       }
     ]
+  },
+  {
+    "slug": "2026-12-04-close",
+    "day": "2026-12-04",
+    "slot": "close",
+    "coverage": "investor",
+    "published_at": "2026-12-04T16:16:38+09:00",
+    "title": "日経平均2.70%安、6万円割れ　半導体株は引け間際に5.62%安",
+    "summary": "4日の東京市場で日経平均は59,944.73円で大引け。半導体株は引け間際に5%を超えて下落し、非鉄金属や電気機器も売られた。一方、医薬品や食料品の業種指数は小幅高だった。",
+    "lead": "12月4日の東京株式市場で、日経平均は59,944.73円で取引を終えました。3日終値比1,665.17円（2.70%）安となり、6万円を割り込みました。前引けの61,257.45円からさらに1,312.72円下落しました。",
+    "sections": [
+      {
+        "heading": "半導体株は朝の上昇から大幅安へ",
+        "paragraphs": [
+          "日経半導体株指数は9時49分に19,535.19ポイントまで上昇しましたが、15時29分には17,778.62ポイント（3日終値比5.62%安）となりました。前引けの0.12%安から下げ幅が拡大し、日経平均の下落率を上回りました。半導体株指数の値は大引け直前の途中値です。"
+        ]
+      },
+      {
+        "heading": "非鉄金属と電気機器にも売り",
+        "paragraphs": [
+          "JPXの15時32分更新の公表値では、TOPIXは3,915.25ポイント（1.76%安）、非鉄金属は4.74%安、電気機器は3.47%安、機械は3.09%安でした。東証グロース市場250指数も2.65%安で、下落は半導体関連に限らず、新興株にも及びました。これらは同時刻の更新表示値であり、確定終値とは区別します。"
+        ]
+      },
+      {
+        "heading": "医薬品・食料品は逆行高",
+        "paragraphs": [
+          "同じJPX公表値では、医薬品は0.25%高、食料品は0.04%高でした。東証REIT指数は0.48%安にとどまりました。半導体や素材関連の下落率が大きかった一方で、一部の業種は前日水準を維持しており、全業種が同じように売られたわけではありません。"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "id": "nikkei-intraday-dec4-close",
+        "kind": "bars",
+        "title": "日経平均の前引けと大引け",
+        "note": "4日11時30分の前引けと15時30分の大引け。前引けは本紙12:40枠の記録。",
+        "unit": "円",
+        "source_url": "https://indexes.nikkei.co.jp/nkave/index/profile?idx=nk225",
+        "observed_at": "2026-12-04T15:30:00+09:00",
+        "values": [
+          {
+            "label": "前引け",
+            "value": 61257.45,
+            "state": "実績"
+          },
+          {
+            "label": "大引け",
+            "value": 59944.73,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "industry-dec4-close",
+        "kind": "bars",
+        "title": "非鉄金属と電気機器の下落率",
+        "note": "JPXの4日15時32分更新表示値、3日終値比。確定終値とは区別。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-04T15:32:00+09:00",
+        "values": [
+          {
+            "label": "非鉄金属",
+            "value": -4.74,
+            "state": "実績"
+          },
+          {
+            "label": "電気機器",
+            "value": -3.47,
+            "state": "実績"
+          }
+        ]
+      },
+      {
+        "id": "growth-topix-dec4-close",
+        "kind": "bars",
+        "title": "TOPIXとグロース250",
+        "note": "JPXの4日15時32分更新表示値、3日終値比。確定終値とは区別。",
+        "unit": "%",
+        "source_url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "observed_at": "2026-12-04T15:32:00+09:00",
+        "values": [
+          {
+            "label": "TOPIX",
+            "value": -1.76,
+            "state": "実績"
+          },
+          {
+            "label": "グロース250",
+            "value": -2.65,
+            "state": "実績"
+          }
+        ]
+      }
+    ],
+    "conditions": [],
+    "picks": [],
+    "sources": [
+      {
+        "title": "日経平均プロフィル：4日の大引け",
+        "url": "https://indexes.nikkei.co.jp/nkave/index/profile?idx=nk225",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "日経半導体株指数：4日15時29分値",
+        "url": "https://indexes.nikkei.co.jp/nkave/index/profile?idx=nkscd",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：リアルタイム株価指数公開ファイル（4日15時32分更新）",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.txt",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：公開ファイルの更新時刻",
+        "url": "https://www.jpx.co.jp/market/indices/indices_stock_price3.time.txt",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "本紙：4日前引けの記録",
+        "url": "https://veripsa.com/serials/market-lab/briefings/2026-12-04-noon/",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "JPX：営業時間・休業日一覧",
+        "url": "https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      },
+      {
+        "title": "NYSE：取引日程",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "published_on": "2026-12-04",
+        "checked_on": "2026-12-04"
+      }
+    ]
   }
 ]
