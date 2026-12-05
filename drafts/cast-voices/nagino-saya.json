@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "nagino-saya",
   "name": "凪野さや",
-  "created_date": "2026-12-05",
+  "created_date": "2026-12-06",
   "source_chat_url": "https://chatgpt.com/c/6af854c9-0598-83ee-8958-b762ea028909",
   "photo_reference": {
-    "issue_slug": "winter-coat-swimsuit-saya-001",
-    "cut_id": "01",
-    "image_sha256": "7d6077a0f2ef923fee0793ac3da51350a58c0d614c173756822eada2c3da7939"
+    "issue_slug": "november-water-and-quiet-hours-saya-010",
+    "cut_id": "05",
+    "image_sha256": "6bf38d8d89f4ed72a1907cabda30b30e98594a9c8a2fd652ea51e5e2bf25d639"
   },
-  "post_text": "散歩の途中で手袋を落としたことに気づき、来た道を戻りました。拾ってくれた人と話し込んで、結局遠回りの朝です。",
+  "post_text": "朝、喫茶店で毛糸のコースターを見つけました。編み方を教えてもらったので、帰りに毛糸を選んでいきます。",
   "spoken_line": null,
   "future_idea": null
 }
