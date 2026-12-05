@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "protocol": "ready_then_claim",
+  "kind": "native_image_generation_claim",
+  "status": "reserved_generation_unconfirmed",
+  "branch": "native-image-generation-claim/e3653602be16fbb3ff013f352d17b7d4cb034b890b28e942e236e8b93ea9b672",
+  "receipt_path": "maintenance/native-image-generation-claims/e3653602be16fbb3ff013f352d17b7d4cb034b890b28e942e236e8b93ea9b672.json",
+  "repository": "RollNuts/mihassei-news",
+  "identity": "e3653602be16fbb3ff013f352d17b7d4cb034b890b28e942e236e8b93ea9b672",
+  "slug": "condo-downstairs-footstep-floor-spec",
+  "article_sha256": "8a72540868b114a43ae622ad6cc56300832c05541f926323af2eee315cac590c",
+  "logical_run_id": "news-photo-v1:8a72540868b114a43ae622ad6cc56300832c05541f926323af2eee315cac590c",
+  "prompt_sha256": "549de2fb57b784e8b706843b59271c333f031717d8c1dce1aa7aee63bb678c33",
+  "reserved_at": "2026-12-05T11:05:10.655Z",
+  "baseline": {
+    "commit_sha": "0096d6e0e25dd01604bcd966cdb6f41a77dd7230",
+    "tree_sha": "0445e8e966f45a442d9ffa9924c6c97e253ee21d",
+    "protected_hashes": {
+      "content/articles.json": "bfbb5c2730580452593af7eb2b0f2f345d3a239739c0c3e1a4da431b7587224e",
+      "assets/generated/manifest.json": "a40c37066bc4cc0b6b22da0f141f975a5093d57b32dea4d0b1f6ddc4f169b3e8",
+      "content/visual_reviews.json": "3f24397605f754e4993ffd8acf205083f2d07031f5834e26e5f7e92c8ecbea6a"
+    }
+  },
+  "transport_preflight": {
+    "kind": "native_image_transport_preflight",
+    "status": "passed",
+    "branch": "native-image-generation-claim/e3653602be16fbb3ff013f352d17b7d4cb034b890b28e942e236e8b93ea9b672",
+    "receipt_path": "maintenance/native-image-preflight/receipt.json",
+    "receipt_sha256": "5031efb1f87d164521e3114b18fa8ce0e8efcdbc7c6fa2445db47cd99c22aa9f",
+    "observed_at": "2026-12-05T11:03:58.445Z",
+    "route": "read_candidate_png through the original file adapter",
+    "source_sha256": "e7d768652abcb3292c99905f5544c3eeb91933aef573ee912e7babb3450d1744",
+    "jpeg_sha256": "974a39a8a8e509df3b2324fab77f42a85738a897e1ee5644244ba5c1ca545b33",
+    "commit_sha": "99dbf38b28ab425ca926021d015b5027329f57a6"
+  }
+}
