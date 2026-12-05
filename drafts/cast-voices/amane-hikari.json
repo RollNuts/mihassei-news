@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "amane-hikari",
   "name": "天音ひかり",
-  "created_date": "2026-12-04",
+  "created_date": "2026-12-05",
   "source_chat_url": "https://chatgpt.com/c/6af86796-53b4-83ee-98e4-6e5509d8ced6",
   "photo_reference": {
     "issue_slug": "november-city-lights-hikari-006",
-    "cut_id": "07",
-    "image_sha256": "157d6ed58435ccec63b4df557a7ddca1b16b79212c31af2dd5776334b8e4a974"
+    "cut_id": "01",
+    "image_sha256": "59fe6776110da8dad95fdffe4fbe22ec5afe6215217d5bf4b2dada05cff952bd"
   },
-  "post_text": "差し入れのクッキーが星の形だったよ。きれいな星を最後に食べようと思ってたのに、話しながら真っ先に食べちゃった！",
-  "spoken_line": "真っ先に食べちゃった！",
+  "post_text": "午後の練習前に窓へ小さな雪だるまの絵を描いたよ。隣にもう一人描いてたら、みんなも描き始めてにぎやかになった！",
+  "spoken_line": "にぎやかになった！",
   "future_idea": null
 }
