@@ -184,7 +184,7 @@ text(daily);
 
 `fetchFile`は実際に露出したGitHubの`fetch_file`へ束縛する。`story_records_only`は当日記録の照合、`metadata_only`は投稿準備用のメタデータ照合を示す。どちらも実画像と本番配信は未確認。`open_prs: unknown`を0件とせず、本人のPRだけ別に確認する。当日既刊があれば追加しない。新規投稿は返却された `source.story_path`（本人専用ファイル）へ原文を1件追記し、そのファイルの `blob_shas` を照合して通常のPRへ進める。CLIの `adopt_cast_story.py --write` も同じ場所を使う。採用時は下記の既存原文・写真照合を通す。
 
-同じmainの `scripts/photo_generation_quota.js` を `quotaSource`、GitHubの `fetch({url})` を `fetchRepository` に渡す。近況掲載済みでも `weekly_handoff.supply.producer_next` を確認する。`check_stock_then_probe_if_low` は既知候補・並行作業と在庫を確認し、不足時は同じ本人枠で保存試験と週の予約へ進む。本人名を含む候補枝のheadは探索用で、在庫数や採用の証明にはしない。未完予約は前週の `carry.pending`、当週の `pending` の順で同じIDから回収し、上限到達なら既存原本だけを扱う。台帳未検出は消費0を意味しない。読取失敗時は該当台帳を再確認する。補充時は[在庫と原本受渡し](EDITORIAL_LOOP.md#写真ストックと制作量)に従い、保存試験・予約を通してから1枚ずつ進める。
+同じmainの `scripts/photo_generation_quota.js` を `quotaSource`、GitHubの `fetch({url})` を `fetchRepository` に渡す。近況掲載済みでも `weekly_handoff.supply.producer_next` を確認する。`check_stock_then_probe_if_low` は既知候補・並行作業と在庫を確認し、不足時は同じ本人枠で保存試験と週の予約へ進む。新作1枚の受取後は[原本の分割保存と読戻し](NATIVE_IMAGE_BYTES.md#photo-original-handoff)の `transferOriginalStep` を使い、確認前に次を生成しない。本人名を含む候補枝のheadは探索用で、在庫数や採用の証明にはしない。未完予約は前週の `carry.pending`、当週の `pending` の順で同じIDから回収し、上限到達なら既存原本だけを扱う。台帳未検出は消費0を意味しない。読取失敗時は該当台帳を再確認する。補充時は[在庫と原本受渡し](EDITORIAL_LOOP.md#写真ストックと制作量)に従い、保存試験・予約を通してから1枚ずつ進める。
 
 週刊引継ぎの `[原本・JPEG照合済み]` は原本とJPEGを実際に読み戻し、双方のSHAを確認した検品記録の固定リンクにだけ使う。`weekly_handoff.reserve` はこの候補のうち既刊・保留を除いた番号と6枚・10枚までの不足を示す。本人の全在庫とは別。枝先が変われば差分と現物を照合し直す。6枚揃えば本人コラムとともに編集へ渡す。
 
