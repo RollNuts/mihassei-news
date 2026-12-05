@@ -240,6 +240,21 @@
         "cut_id": "04",
         "image_sha256": "7c5454b0b39e7ce1bcb6eec8c1615181642ce0baa2a53e89b4d91996952f6f1a"
       }
+    },
+    {
+      "id": "shioba-rio-post-20261205091334439000",
+      "model_id": "shioba-rio",
+      "published_at": "2026-12-05T09:13:34.439+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "温室を歩いていると、冬を忘れるほど緑が鮮やかでした。帰り道で冷たい風に当たり、急いでマフラーを巻き直しました。",
+      "source": {
+        "issue_slug": "november-off-clock-rio-002",
+        "cut_id": "07",
+        "image_sha256": "4bf65213b6322e65144f079e73e33d4d18e20b9a2416aa2dc4f351d7eb83c167"
+      }
     }
   ]
 }
