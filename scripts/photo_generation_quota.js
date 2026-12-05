@@ -6,6 +6,8 @@ var PhotoGenerationQuota = (() => {
   const ROOT = "https://api.github.com/repos/" + REPO;
   const POLICY = "docs/EDITORIAL_LOOP.md";
   const MARKER = "<!-- photo-stock-quota-exclusive-v1: 2026-11-29 JST -->";
+  // Recheck the original rollout on both writes, independent of later doc edits.
+  const POLICY_PR = 1089;
   const FIRST_WEEK = "2026-11-29";
   const LIMIT = 20, DAY = 86400000, JST = 9 * 3600000;
   const sha = value => typeof value === "string" && /^[0-9a-f]{40}$/.test(value);
@@ -121,24 +123,11 @@ var PhotoGenerationQuota = (() => {
     }
     const onMainBefore = (p,day) => Number.isSafeInteger(p?.number) && p.number>0 && p.base?.ref === "main"
       && p.base.repo?.full_name === REPO && sha(p.merge_commit_sha) && p.merged_at && stamp(p.merged_at)<start(day);
-    async function discover(day) {
-      const main = await branchHead("main"), until = new Date(start(day)-1).toISOString();
-      const changes = await get("/commits?sha="+main+"&path="+encodeURIComponent(POLICY)+"&until="+encodeURIComponent(until)+"&per_page=5");
-      check(Array.isArray(changes) && changes.length<=5, "Unavailable policy history");
-      for (const c of changes) {
-        check(sha(c.sha),"Invalid historical commit");
-        const pulls = await get("/commits/"+c.sha+"/pulls");
-        check(Array.isArray(pulls),"Unavailable policy merge history");
-        const p = pulls.find(r=>onMainBefore(r,day));
-        if (p && (await read(p.merge_commit_sha,POLICY)).content.includes(MARKER)) return p.number;
-      }
-      throw Error("No verified exclusive policy on main before the JST week: reconcile actual usage");
-    }
-    async function baselineFor(input,day,main,pr) {
+    async function baselineFor(input,day,main) {
       if (input.baseline !== undefined) return input.baseline;
-      check(day>=FIRST_WEEK && Number.isSafeInteger(pr) && pr>0, "No verified baseline");
-      const p = await get("/pulls/"+pr);
-      check(p.number===pr && onMainBefore(p,day) && (await read(p.merge_commit_sha,POLICY)).content.includes(MARKER)
+      check(day>=FIRST_WEEK, "No verified baseline");
+      const p = await get("/pulls/"+POLICY_PR);
+      check(p.number===POLICY_PR && onMainBefore(p,day) && (await read(p.merge_commit_sha,POLICY)).content.includes(MARKER)
         && (await read(main,POLICY)).content.includes(MARKER), "Exclusive routing not proven on main before this week");
       return {mode:"exclusive",week_start:day,model_id:input.model_id,policy_commit:p.merge_commit_sha,merged_at:p.merged_at,prior_attempts:[]};
     }
@@ -149,7 +138,7 @@ var PhotoGenerationQuota = (() => {
       check(used<LIMIT,"Weekly generation quota exhausted");
       return ledger;
     }
-    async function apply(input, checkpoint, finishing) {
+    async function apply(input, checkpoint, finishing, hint) {
       const time = now().getTime(), at = new Date(time).toISOString();
       const day = finishing ? input.week_start : week(time), loc = context(input,day);
       if (finishing) check(start(day)<=time && statuses.includes(input.status) && evidence(input.result_ref), "Provide an observed terminal result");
@@ -164,16 +153,24 @@ var PhotoGenerationQuota = (() => {
       const identity = JSON.stringify([kind,day,input.model_id,input.source_chat_url,input.run_id,input.attempt_id,
         input.run_started_at,input.status,input.result_ref,baselineInput]);
       if (checkpoint) check(checkpoint.version===1 && checkpoint.identity===identity && typeof checkpoint.phase==="string", "Unrelated quota checkpoint");
-      const phase = checkpoint?.phase ?? "lookup", pr = checkpoint?.pr;
-      const pending = (next,proof=pr) => ({status:"pending",may_generate:false,phase:next,
-        checkpoint:{version:1,identity,phase:next,...(proof===undefined?{}:{pr:proof})}});
+      // A daily inspection or the last write can save a lookup cell. A hint
+      // only selects a starting phase. Never use its count, grant or file bytes.
+      let phase = checkpoint?.phase ?? "lookup";
+      if (!checkpoint && hint?.branch === loc.branch && hint.week_start === day) {
+        if (["observed","reserved","succeeded","failed","interrupted"].includes(hint.status) &&
+            hint.path === loc.path && sha(hint.commit)) phase = "publish";
+        else if (!finishing && hint.status === "ledger_not_seen" && day >= FIRST_WEEK &&
+                 input.baseline === undefined) phase = "seed";
+      }
+      const pending = next => ({status:"pending",may_generate:false,phase:next,
+        checkpoint:{version:1,identity,phase:next}});
       const result = (status,may_generate,commit,used) => ({status,may_generate,branch:loc.branch,path:loc.path,commit,week_start:day,used});
       const inWeek = () => check(finishing || week(now().getTime())===day, "Week changed during reservation");
       if (phase==="policy") {
         check(!finishing && day>=FIRST_WEEK && input.baseline===undefined,"Unexpected policy discovery");
-        return pending("seed",await discover(day));
+        phase = "seed";
       }
-      // Checkpoints carry only a phase and an optional public PR number. Every
+      // Older checkpoints may include a PR number. Ignore it. Every
       // write re-derives its branch/path and authority from live repository data.
       await registered(input);
       if (phase==="lookup") {
@@ -192,12 +189,12 @@ var PhotoGenerationQuota = (() => {
           return pending("seed");
         }
         check(day>=FIRST_WEEK,"Unknown transition-week consumption: reconcile producer runs and parallel candidates");
-        return pending("policy");
+        return pending("seed");
       }
       if (phase==="seed" || phase==="initialize") {
         check(!finishing,"Cannot initialize a result");
         const main = branchInfo("main",await get("/branches/main"));
-        const ledger = initial(input,day,await baselineFor(input,day,main.head,pr));
+        const ledger = initial(input,day,await baselineFor(input,day,main.head));
         if (phase==="seed") {
           if (!await exactRef(loc.branch)) {
             await clearSeed(main.tree,loc.path);
@@ -255,7 +252,8 @@ var PhotoGenerationQuota = (() => {
       await guard(); inWeek();
       return result(finishing?input.status:"reserved",!finishing,ack.commit_sha,count);
     }
-    return {reserveStep:(input,checkpoint)=>apply(input,checkpoint,false),finishStep:(input,checkpoint)=>apply(input,checkpoint,true)};
+    return {reserveStep:(input,checkpoint,hint)=>apply(input,checkpoint,false,hint),
+      finishStep:(input,checkpoint,hint)=>apply(input,checkpoint,true,hint)};
   }
   // Read-only input for the existing daily producer. Branches identify files
   // to recover, never available stock or authorisation for a new generation.

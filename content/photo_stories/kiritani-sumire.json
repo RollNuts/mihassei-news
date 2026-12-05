@@ -240,6 +240,21 @@
         "cut_id": "06",
         "image_sha256": "f934f64fb03eaf2b8f4ed4717c7b5e78d1d60197296acf9aec9660256d6ff8a0"
       }
+    },
+    {
+      "id": "kiritani-sumire-post-20261205135127501000",
+      "model_id": "kiritani-sumire",
+      "published_at": "2026-12-05T13:51:27.501+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "昼食のあと、衣装のワイン色に合わせて耳飾りを選んだ。金も銀も捨てがたくて、片方ずつ着けたまま鏡の前にいた。",
+      "source": {
+        "issue_slug": "november-favorite-colors-sumire-007",
+        "cut_id": "09",
+        "image_sha256": "61d7b468cfc954e9c376c8c0897650f40d23dfb39344abfd9ed113338340f33d"
+      }
     }
   ]
 }

@@ -2004,3 +2004,98 @@ test("weekly cold bootstrap binds both helpers to current main, uses the real gu
     if (!options.changedReadback && !options.blobFailure) assert.ok(!calls.includes("create_blob"));
   }
 });
+
+function producerTransfer(input, route, fixture = setup(input)) {
+  const cache=new Map();
+  const options={packet:packet(),expectedHead:null,source_ordinal:1,
+    load:key=>structuredClone(cache.get(key)),store:(key,v)=>cache.set(key,structuredClone(v))};
+  const source = route==="file" ? {route,file:"/private/producer-only.png",sha256:hash(input)} :
+    {route,result:{image_url:dataUrl(input)}};
+  const step = async (initial, overrides={})=>{
+    fixture.resetGuard();
+    const {reads,writes}=fixture.state;
+    const count=()=>reads.length+writes.length+fixture.state.fileReads;
+    const before=count();
+    const out=await fixture.reopen().transferOriginalStep({...options,...overrides},initial);
+    assert.ok(count()-before+4<=16,"cold transfer exceeded 16 callbacks");
+    assert.doesNotMatch(JSON.stringify(out), /private|data:image|chatgpt.com|chunks/);
+    assert.equal(out.may_generate,false);
+    return out;
+  };
+  return {cache,options,step,source,...fixture};
+}
+for (const route of ["file","inline_png"]) test("automatic "+route+" transfer reads once and verifies the exact original before completion",async()=>{
+  const input=largePng(1024,1536), f=producerTransfer(input,route);
+  let r=await f.step(f.source);
+  assert.equal(r.status,"upload_pending");
+  assert.equal(r.parts,2);
+  for (let i=0;i<12 && r.status!=="original_verified";i++) {
+    assert.equal(r.image_bytes_verified,false);
+    assert.notEqual(r.status,"blocked",JSON.stringify(r));
+    r=await f.step();
+  }
+  assert.equal(r.status,"original_verified");
+  assert.equal(r.image_bytes_verified,true);
+  assert.equal(r.source_sha256,hash(input));
+  assert.equal(f.state.fileReads,route==="file"?1:0);
+  assert.ok(!JSON.stringify([...f.cache]).includes("data:image"));
+  assert.equal(f.options.load("photo-original-packet:"+packet().issue).assets[0].parts.length,r.parts);
+  const writes=f.state.writes.length;
+  assert.deepEqual(await f.step(),r);
+  assert.equal(f.state.writes.length,writes);
+  assert.deepEqual(Buffer.from(await f.api.readCheckpointOriginal({issue:packet().issue,...r})),input);
+});
+test("one acknowledged blob survives an interrupted second write without repeating the file read",async()=>{
+  const f=producerTransfer(largePng(),"file");
+  const write=f.github.create_blob;
+  let calls=0;
+  f.github.create_blob=async a=>{if(++calls===2) throw Error("private transport path");return write(a);};
+  const fail=await f.step(f.source);
+  assert.equal(fail.status,"blocked");
+  assert.equal(fail.operation,"create_blob");
+  assert.equal(fail.parts,1);
+  assert.equal((await f.step(undefined,{expectedHead:main})).status,"blocked");
+  assert.equal((await f.step(f.source)).status,"blocked");
+  assert.equal((await f.step()).parts,3);
+  assert.equal(calls,4);
+  assert.equal(f.state.fileReads,1);
+});
+test("a refused or changed original, stopped workflow or wrong producer never grants a transfer",async()=>{
+  for (const kind of ["sha","producer","refused","stop","missing"]) {
+    const f=producerTransfer(png,"file");
+    if(kind==="sha") f.source.sha256="0".repeat(64);
+    if(kind==="producer") f.options.packet.source_chat_url=chat.replace("867","977");
+    if(kind==="stop") f.state.active=false;
+    if(kind==="refused") f.state.fileMetadata={error_code:"BLOCKED_FILE_REFERENCE"};
+    const result=await f.step(kind==="missing"?undefined:f.source);
+    assert.equal(result.status,"blocked",kind);
+    if (kind==="refused") assert.match(result.reason,/BLOCKED_FILE_REFERENCE/);
+    assert.equal(f.state.writes.length,0);
+    assert.equal(result.image_bytes_verified,false);
+  }
+});
+test("retained transfers append after lost branch acknowledgement and reject damaged readback",async()=>{
+  const f=producerTransfer(png,"inline_png");
+  f.state.lost=true;
+  let r=await f.step(f.source);
+  for(let i=0;i<7 && r.status!=="original_verified";i++) r=await f.step();
+  assert.equal(r.status,"original_verified");
+  assert.equal(f.state.writes.filter(n=>n==="create_branch").length,1);
+  f.state.lost=false;
+  const earlier=f.options.load("photo-original-packet:"+packet().issue);
+  const append={packet:earlier,source_ordinal:2,expectedHead:r.commit};
+  const second=largePng(320,180);
+  r=await f.step({route:"inline_png",result:{image_url:dataUrl(second)}},append);
+  for(let i=0;i<5 && r.status!=="readback_pending";i++) r=await f.step(undefined,append);
+  assert.equal(r.status,"readback_pending");
+  const part=[...f.state.blobs.entries()].find(([,data])=>hash(data)===hash(second));
+  f.state.blobs.set(part[0],png);
+  const blocked=await f.step(undefined,append);
+  assert.equal(blocked.operation,"read_checkpoint_original");
+  assert.equal(blocked.status,"blocked");
+  assert.equal(blocked.commit,r.commit);
+  assert.equal(f.options.load("photo-original-packet:"+packet().issue).assets.length,1);
+  f.state.blobs.set(part[0],second);
+  assert.equal((await f.step(undefined,append)).status,"original_verified");
+  assert.deepEqual(f.options.load("photo-original-packet:"+packet().issue).assets.map(a=>a.source_sha256),[hash(png),hash(second)]);
+});

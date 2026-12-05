@@ -482,8 +482,11 @@ const {cloudStatus} = stage.create({controlOnly:true, github, repository:"RollNu
   readCloudWorkflow: ({nonce}) => readImageControl({nonce})});
 const quota = Q.create({github, cloudStatus});
 // Reuse the same input and checkpoint across cells. Keep helper source and GitHub responses private.
-const next = await quota.reserveStep(input, checkpoint);
+const hint = load(queueKey + ":supply"); // same producer and execution as the daily read
+const next = await quota.reserveStep(input, checkpoint, hint);
 ```
+
+The optional third argument reuses the daily inspection to skip one lookup. Pass the reservation result as the third argument to `finishStep`, then the terminal result to the next `reserveStep` in the same run. A hint only selects the first step. Every write still checks the live branch, producer, usage and stop state. If a previously observed ledger is missing, stop and verify its history.
 
 `input` identifies the registered `model_id`, `source_chat_url`, actual `run_id`, its offset-qualified `run_started_at`, and the stable `attempt_id` for one planned original. For `pending`, pass `next.checkpoint` to the next cell with the unchanged input; repeat only on a returned next phase. After an ambiguous write, look up that same attempt again. Preserve its ID across task retries. Only a fresh `may_generate === true` permits one call producing one original. Record an observed result with `finishStep` on the same week, run and attempt, using `week_start` from the reservation, `status` (`succeeded`, `failed` or `interrupted`) and `result_ref` pointing to the actual receipt or observed outcome. A reserved attempt with no confirmed result remains charged. Preserve existing original and checkpoint references for recovery.
 
@@ -498,36 +501,32 @@ Load `scripts/photo_original_handoff.js` from the same pinned main as the native
 
 If a complete weekly original already exists on the pinned candidate commit, reuse it. When GitHub Contents returns just the blob ID for a large numbered original or supplement, call the existing receiver's [read_weekly_candidate_png](IMAGE_CANDIDATE_RECEIVER.md#reading-a-saved-weekly-original) with its issue, commit, path and expected SHA-256. Decode its structured PNG data URL inside code mode. Keep the ID from that exact GitHub path for the release tree. The source stays on its candidate commit and the editor receives its bytes without uploading another copy.
 
-When ImageGen actually returns a PNG data URL to code mode, pass that unchanged value directly. The following `imagegenResult` is the real tool result, retained privately in code mode; it is not a made-up URL or a conversation preview. No local file or `readCandidatePng` adapter is needed.
+Use `transferOriginalStep` for each fresh original. It handles upload, durable checkpoint and full readback. The [transport check](#weekly-original-transport) and a fresh [reservation](#weekly-photo-quota) still precede **new generation**. Record the real source before transfer. A refused reference stops that route.
 
 ```js
-const H = new Function(source + "\nreturn PhotoOriginalHandoff;")();
-const original = H.create({runtime, github, cloudStatus:stager.cloudStatus});
-const originalDataUrl = imagegenResult.image_url;
-if (typeof originalDataUrl !== "string" || !originalDataUrl.startsWith("data:image/png;base64,"))
-  throw Error("Original PNG data URL was not returned");
-const measuredSha = runtime.sha256(runtime.fromBase64(originalDataUrl));
-// Start at 0; retain this exact original and measured SHA for each continuation.
-const slice = await original.uploadDataUrl(originalDataUrl, measuredSha, start);
-const asset = {...slice, parts:[...earlierParts, ...slice.parts], source_ordinal:originalOrdinal,
-  generation_turn:knownGenerationTurn || null};
-text({asset, next:slice.next}); // compact metadata only, never the tool result or data URL
+// First cell only. packet contains the actual issue, model_id, source_chat_url,
+// delivery_turn and the earlier verified assets in their original order.
+const jobKey = "weekly-job:" + packet.issue + ":" + packet.delivery_turn + ":" + originalOrdinal;
+store(jobKey,{packet,source_ordinal:originalOrdinal,generation_turn:knownGenerationTurn || null,
+  expectedHead:startingCandidateHeadOrNull});
+// Match the actual result. For an inline PNG use the direct, private tool result.
+// For a file use {route:"file",file,sha256:measuredSha} instead.
+const source = {route:"inline_png",result:imagegenResult};
 ```
-
-The direct route and file route share the 8 MiB bound, full SHA comparison, PNG CRC and dimension checks, and guarded 512 KiB part upload. Retain the original data URL privately until all its parts are saved; `text` / `notify` must not receive it. If no actual original data URL was returned, recover the observed original file through the existing route rather than fabricating PNG bytes, a file path or a source reference. The producer chat, delivery turn and known generation turn still describe the real source; direct byte delivery does not permit relabelling another chat's output as the registered producer's work.
-
-When the actual return is a local PNG file, use the existing file adapter with that observed path instead:
 
 ```js
-const H = new Function(source + "\nreturn PhotoOriginalHandoff;")();
-const original = H.create({runtime, github, cloudStatus:stager.cloudStatus, readCandidatePng});
-// Per file, across cells. Start at 0. Each call writes one 512 KiB blob.
-// Pass the measured SHA and the same real file path on each continuation.
-const slice = await original.upload(file, measuredSha, start);
-const asset = {...slice, parts:[...earlierParts, ...slice.parts], source_ordinal:originalOrdinal,
-  generation_turn:knownGenerationTurn || null};
-text({asset, next:slice.next}); // retain only this compact metadata
+// Each cell loads the same three helpers and verification runtime. Pass the
+// source only once, then leave the second argument undefined. No generation here.
+const original = H.create({runtime,github,cloudStatus:stager.cloudStatus,
+  readCandidatePng:typeof readCandidatePng==="function" ? readCandidatePng : undefined});
+const progress = await original.transferOriginalStep({...load(jobKey),store,load},
+  typeof source==="undefined" ? undefined : source);
+text(progress);
 ```
+
+Continue one step per fresh cell for `upload_pending`, `checkpoint_pending` or `readback_pending`. Never print the job, image, private state or source. The first call validates and retains one PNG privately. Each upload cell saves up to two 512 KiB parts with independent live guards, retaining each acknowledged part. On `blocked` stop, record the operation and resolve that failure before continuing. Do not retry a refused file or substitute another route for it. Private storage is execution-local. After loss of private state use the saved commit and checkpoint hash to [restore the transfer](#durable-progress-before-the-next-original), or recover the exact original from its inventory if no checkpoint was saved.
+
+Only `original_verified` confirms full readback. Use `load("photo-original-packet:"+packet.issue)` for the next original, with the returned commit as its starting head. Finish the matching reservation with the observed result. After the last original use the existing receipt step below. Verification does not imply editorial acceptance.
 
 <a id="blocked-photo-file-reference"></a>
 #### Recover a blocked original-file reference

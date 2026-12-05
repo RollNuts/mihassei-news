@@ -309,10 +309,77 @@ var CastStoryContext = (function () {
           add(row,row.filename,{source_ordinal:row.source_ordinal ?? null});
         }
       }
-      const next = files.length ? (library ? "materialize_verified_reference" : "look_up_original_names") : "no_unused_reference";
+      // A completed, unsuccessful lookup is historical evidence. Retain the
+      // hashes for new exports without queueing the same lookup every day.
+      const exhausted = !library && data.current_local_originals_accessible === 0 &&
+        data.library_exact_file_name_matches === 0 && data.github_originals_uploaded === 0 &&
+        data.items.every(row => row.status === "sources_observed_not_received" &&
+          !row.library_file_id && !row.observed_file_id);
+      const next = !files.length ? "no_unused_reference" : library ? "materialize_verified_reference" :
+        exhausted ? "match_new_exports_only" : "look_up_original_names";
       if (keepOriginals) await keepOriginals({model_id:modelId, commit, path:base.path, files});
       return {...base, status:"references_only", count:files.length, next};
     } catch (_) { return {...base, status:"unverified", next:"recheck_original_handoff"}; }
+  }
+  // An editor adds this pin only after reading the original and JPEG bytes.
+  // The daily producer needs just the pinned metadata and current publication hashes.
+  async function savedReserve(weekly, modelId, supply, fetchFile, getCatalog) {
+    const label = "原本・JPEG照合済み";
+    if (!weekly.handoff?.includes(label)) return;
+    const unknown = {status:"unverified", may_generate:false};
+    const check = ok => { if (!ok) throw Error("Invalid reserve evidence"); };
+    try {
+      const pins = [...weekly.handoff.matchAll(/\[原本・JPEG照合済み\]\(https:\/\/github\.com\/RollNuts\/mihassei-news\/blob\/([a-f0-9]{40})\/maintenance\/photo-issue-plans\/([a-z0-9-]+)\/handoff\.json\)/g)];
+      check(pins.length === 1);
+      const [,commit,issue] = pins[0], dir = "maintenance/photo-issue-plans/" + issue + "/";
+      check(SLUG.test(issue) && supply?.candidate_heads?.[issue] === commit);
+      const [file,catalog] = await Promise.all([fileAt(fetchFile,commit,dir+"handoff.json"),getCatalog()]);
+      const data = JSON.parse(file.content), used = new Set(), seen = new Set(), cuts = [];
+      check(data.model_id === modelId && catalog.issues.some(i => i.slug === issue && i.model_id === modelId && i.state === "published"));
+      for (const i of catalog.issues) {
+        if (i.state === "published") check(i.shots.length === Object.keys(i.images).length);
+        for (const img of Object.values(i.images || {})) {
+          check(SHA.test(img.sha256) && SHA.test(img.source_sha256));
+          used.add(img.source_sha256); used.add(img.sha256);
+          if (img.source_png_sha256) used.add(img.source_png_sha256);
+        }
+      }
+      function add(id,src,jpeg) {
+        check(typeof id === "string" && /^(?:0[1-9]|[12]\d|30)$/.test(id) && !seen.has(id));
+        seen.add(id);
+        check(src.path === dir+"originals/"+id+".png" && jpeg.path === dir+"jpeg/"+id+".jpg");
+        for (const hash of [src.sha256,jpeg.sha256]) {
+          check(SHA.test(hash) && !seen.has(hash));
+          seen.add(hash);
+        }
+        if (!used.has(src.sha256) && !used.has(jpeg.sha256)) cuts.push(id);
+      }
+      if (data.editorial_review) {
+        const review = data.editorial_review;
+        check(data.issue === issue && review.model_id === modelId && review.face_and_body_reference_checked === true &&
+          review.reviewed_jpeg_count === data.candidates.length && Array.isArray(review.reserve));
+        for (const id of review.reserve) {
+          const rows = data.candidates.filter(r => r.candidate_number === id);
+          check(rows.length === 1 && rows[0].issue === issue && rows[0].model_id === modelId &&
+            !review.selected.some(s => s.candidate_number === id));
+          add(id,rows[0].source,rows[0].jpeg);
+        }
+      } else {
+        const post = data.post_publication_stock;
+        check(data.issue_candidate === issue && post.published_issue === issue && Array.isArray(post.usable_original_ordinals) &&
+          post.known_usable_unpublished_count === post.usable_original_ordinals.length);
+        for (const n of post.usable_original_ordinals) {
+          const rows = data.sources.filter(r => r.ordinal === n), reviews = post.stock_review.decisions.filter(r => r.ordinal === n);
+          check(Number.isInteger(n) && rows.length === 1 && reviews.length === 1 && reviews[0].decision === "usable_unpublished_stock" &&
+            !post.near_duplicate_hold_ordinals.includes(n) && !post.pending_review_ordinals.includes(n));
+          const r = rows[0];
+          check(r.raw_sha256 === reviews[0].raw_sha256 && r.jpeg_sha256 === reviews[0].jpeg_sha256);
+          add(String(n).padStart(2,"0"),{path:r.raw_github_path,sha256:r.raw_sha256},{path:r.jpeg_github_path,sha256:r.jpeg_sha256});
+        }
+      }
+      return {status:"reviewed_subset",issue,commit,cuts,needed_for_six:Math.max(0,6-cuts.length),
+        needed_for_ten:Math.max(0,10-cuts.length),may_generate:false};
+    } catch (_) { return unknown; }
   }
   async function read({ fetchFile, fetchRepository, inspectWeekly, keepOriginals, ref, modelId, now, skipIfRecorded = false, compactPhotos = false } = {}) {
     const clock = stamp(now);
@@ -337,9 +404,21 @@ var CastStoryContext = (function () {
     ]);
     if (weekly.source.blob_sha) source.blob_shas[WEEKLY_PATH] = weekly.source.blob_sha;
     const weeklyHandoff = { status: weekly.status };
-    if (supply) weeklyHandoff.supply = supply;
     const originals = await originalQueue(weekly, modelId, fetchFile, getCatalog, keepOriginals);
     if (originals) weeklyHandoff.originals = originals;
+    const reserve = await savedReserve(weekly,modelId,supply,fetchFile,getCatalog);
+    if (reserve) weeklyHandoff.reserve = reserve;
+    if (supply) {
+      // Give the producer one next operation even on days with a published story.
+      let next = supply.next;
+      if (next !== "recheck_weekly_ledger" && next !== "recover_reserved_original") {
+        if (weekly.status === "unverified" || originals?.status === "unverified" || reserve?.status === "unverified") next = "recheck_original_handoff";
+        else if (["materialize_verified_reference","look_up_original_names"].includes(originals?.next)) next = originals.next;
+        else if (reserve?.cuts.length >= 6) next = "send_selection_to_editor";
+        else if (next === "check_originals_and_transport") next = "check_stock_then_probe_if_low";
+      }
+      weeklyHandoff.supply = {...supply, producer_next:next};
+    }
     if (weekly.handoff) weeklyHandoff.handoff = weekly.handoff;
     if (weekly.reason) weeklyHandoff.reason = weekly.reason;
     for (const doc of [history, stream]) {

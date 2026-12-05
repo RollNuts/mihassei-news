@@ -176,7 +176,7 @@ var PhotoOriginalHandoff = (() => {
     function sourceReference(expectedSha, start, count) {
       requireThat(HASH.test(expectedSha) && Number.isInteger(start) && start >= 0 && (count === 1 || count === 2), "Invalid source reference");
     }
-    async function uploadPng(dataUrl, expectedSha, start, count, metadata = null, reportOperation) {
+    async function uploadPng(dataUrl, expectedSha, start, count, metadata = null, reportOperation, onPart) {
       reportOperation?.("verify_png");
       requireThat(typeof dataUrl === "string" && dataUrl.startsWith("data:image/png;base64,") &&
         dataUrl.length > 22 && dataUrl.length <= 22 + 4 * Math.ceil(MAX/3), "Unexpected original PNG data URL");
@@ -195,6 +195,7 @@ var PhotoOriginalHandoff = (() => {
           const chunk = bytes.subarray(index * PART, (index + 1) * PART);
           const blob = await write("create_blob", {content:runtime.toBase64(chunk), encoding:"base64"}, reportOperation);
           parts.push({index, blob:gitId(blob, "blob"), sha256:runtime.sha256(chunk)});
+          onPart?.(progress());
         }
       } catch (error) {
         // Only acknowledged parts are recoverable here; a lost blob response is not success.
@@ -969,6 +970,91 @@ var PhotoOriginalHandoff = (() => {
       requireThat(saved,"Concurrent transfer record differs");
       return saved;
     }
+    // One existing producer, one already obtained original, one bounded cell.
+    // Keep bytes private. Only a branch-backed, full readback completes the step.
+    async function transferOriginalStep({packet, source_ordinal, generation_turn=null, expectedHead, load, store}, source) {
+      const {issue, model_id, source_chat_url, delivery_turn, assets=[]} = packet;
+      const owner = {issue,model_id,source_chat_url,delivery_turn};
+      const position = {source_ordinal,generation_turn};
+      const binding = hashText(JSON.stringify([owner,position,assets,expectedHead]));
+      const key = "weekly-transfer:" + hashText(JSON.stringify([issue,delivery_turn,generation_turn,source_ordinal]));
+      const rawKey = key + ":png";
+      let state, operation = "restore_transfer";
+      const save = () => store(key,state);
+      const result = () => ({status:state.phase, may_generate:false,
+        image_bytes_verified:state.phase==="original_verified", source_sha256:state.asset.source_sha256,
+        parts:state.asset.parts.length, ...(state.saved || {})});
+      try {
+        requireThat(expectedHead===null || GIT.test(expectedHead), "Invalid transfer lease");
+        state = load(key);
+        if (!state) {
+          operation = "capture_original";
+          requireThat(source && ["file","inline_png"].includes(source.route), "Missing original PNG route");
+          if (source.route==="file") requireThat(typeof source.file==="string" && source.file.length &&
+            typeof readCandidatePng==="function" && HASH.test(source.sha256), "Missing file handle or readCandidatePng");
+          const png = source.route === "file" ? await readPngFile(source.file,source.sha256,op=>{operation=op;}) : null;
+          const url = png ? png.image_url : source.result?.image_url;
+          requireThat(typeof url==="string" && url.startsWith("data:image/png;base64,") &&
+            url.length<=22+4*Math.ceil(MAX/3), "Unexpected original PNG response");
+          const bytes = runtime.fromBase64(url), sha = runtime.sha256(bytes);
+          const {width,height} = runtime.inspectPng(bytes);
+          requireThat((source.sha256===undefined || sha===source.sha256) && (!png ||
+            (png.bytes===bytes.length && png.width===width && png.height===height)), "Original PNG changed");
+          const asset = {...position,source_sha256:sha,source_bytes:bytes.length,width,height,parts:[]};
+          validate({...owner,assets:[...assets,asset]},true);
+          state = {binding,route:source.route,asset,phase:"upload_pending"};
+          store(rawKey,url);
+          save();
+          requireThat(load(key)?.binding === binding && load(rawKey) === url, "Private storage unavailable");
+        } else {
+          requireThat(!source && state.binding===binding, "Changed transfer input");
+        }
+        const full = {...owner,assets:[...assets,state.asset]};
+        validate(full,state.phase==="upload_pending");
+        if (state.phase==="original_verified") return result();
+        if (state.phase==="upload_pending") {
+          operation = "check_producer";
+          await checkProducer(owner);
+          const asset = state.asset, prefix = asset.parts;
+          await uploadPng(load(rawKey),asset.source_sha256,prefix.length,2,null,op=>{operation=op;},progress=>{
+            asset.parts = prefix.concat(progress.parts);
+            if (progress.next===null) state.phase="checkpoint_pending";
+            save();
+          });
+        } else if (state.phase==="checkpoint_pending") {
+          operation = "checkpoint_" + (state.checkpoint?.phase || "tree");
+          const next = await saveTransferStep(full,{kind:"checkpoint",expectedHead},state.checkpoint);
+          if (next.status==="transfer_pending") state.checkpoint=next.checkpoint;
+          else {
+            requireThat(next.status==="checkpoint_saved_pending_readback", "Missing saved checkpoint");
+            state.saved={commit:next.commit,checkpoint_sha256:next.checkpoint_sha256};
+            state.phase="readback_pending";
+            delete state.checkpoint;
+          }
+          save();
+        } else {
+          operation="read_checkpoint_original";
+          requireThat(state.phase==="readback_pending", "Unknown original transfer phase");
+          const read = await readCheckpointOriginalStep({issue,...state.saved,source_sha256:state.asset.source_sha256},state.readback);
+          if (read.status==="readback_pending") state.readback=read.state;
+          else {
+            requireThat(read.status==="original_verified" && read.image_bytes_verified, "Original readback incomplete");
+            store("photo-original-packet:"+issue,full);
+            state.phase="original_verified";
+            delete state.readback;
+            save();
+            store(rawKey,null);
+            return result();
+          }
+          save();
+        }
+        return result();
+      } catch (error) {
+        return {...transportFailure(error,state?.route ?? source?.route,operation),may_generate:false,
+          image_bytes_verified:false, ...(state?.binding===binding ? {...state.saved,source_sha256:state.asset.source_sha256,
+            parts:state.asset.parts.length} : {})};
+      }
+    }
     const publish = (packet, plan) => publishRecord(packet, plan, false);
     const publishCheckpoint = (packet, plan) => publishRecord(packet, plan, true);
     // Inputs come from the registered producer draft, fixed candidate handoff and completed byte readback.
@@ -1594,7 +1680,7 @@ var PhotoOriginalHandoff = (() => {
       return {status:"submitted_pending_branch_readback",commit:prepared.commit};
     }
     return {upload, uploadDataUrl, checkOriginalTransport, checkReceivedOriginalTransport, checkReceivedOriginalTransportStep,
-      saveTransferStep, prepare, publish, readOriginal, prepareSuppliedCut, openReviewedSelection, openUnassignedStock,
+      transferOriginalStep, saveTransferStep, prepare, publish, readOriginal, prepareSuppliedCut, openReviewedSelection, openUnassignedStock,
       startReviewedPacket, continueReviewedPacket, readReviewedRelease, prepareReviewedTree,
       planNumberedStockCut, readStockCut, readStagedStockCut, checkStockSiblings, prepareStockCutTree, commitStockCutTree, publishStockCut,
       uploadNumberedOriginal, prepareNumberedOriginal, submitNumberedOriginal, confirmNumberedOriginal, publishNumberedOriginal,

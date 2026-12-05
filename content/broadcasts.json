@@ -480,6 +480,46 @@
           "text": "「店をやめてから、うちの店の客になった」"
         }
       ]
+    },
+    "port-shared-flood-defense-small-warehouse-gate": {
+      "article_sha256": "c0069a86351b3c7e2d84a3b60e6ca178614abccc09e3aca42587db0feec01df3",
+      "cues": [
+        {
+          "at": 0,
+          "label": "共同防潮壁",
+          "text": "小さな倉庫の土地に、両社を守る壁と門ができた。"
+        },
+        {
+          "at": 4,
+          "label": "建設費の負担",
+          "text": "隣の大手物流会社が建設費の多くを支払った。"
+        },
+        {
+          "at": 8,
+          "label": "共同集荷",
+          "text": "今度は大手の配車担当が、小さな倉庫へ仕事を持ってきた。"
+        }
+      ]
+    },
+    "fan-plate-taxi-supporter-route": {
+      "article_sha256": "429b0c812cccdbbc0c583e61ef192f3405bce31654f652ffbb8f388d49031d99",
+      "cues": [
+        {
+          "at": 0,
+          "label": "図柄タクシー",
+          "text": "地元球団の図柄入りの車を、県外のファンが指名した。"
+        },
+        {
+          "at": 4,
+          "label": "客が街を案内",
+          "text": "運転手は客から旧球場跡を教わった。"
+        },
+        {
+          "at": 8,
+          "label": "新しい観光コース",
+          "text": "教わった場所を巡る貸切観光コースが生まれた。"
+        }
+      ]
     }
   }
 }

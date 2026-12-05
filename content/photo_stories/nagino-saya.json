@@ -240,6 +240,21 @@
         "cut_id": "01",
         "image_sha256": "7d6077a0f2ef923fee0793ac3da51350a58c0d614c173756822eada2c3da7939"
       }
+    },
+    {
+      "id": "nagino-saya-post-20261206072139867000",
+      "model_id": "nagino-saya",
+      "published_at": "2026-12-06T07:21:39.867+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "朝、喫茶店で毛糸のコースターを見つけました。編み方を教えてもらったので、帰りに毛糸を選んでいきます。",
+      "source": {
+        "issue_slug": "november-water-and-quiet-hours-saya-010",
+        "cut_id": "05",
+        "image_sha256": "6bf38d8d89f4ed72a1907cabda30b30e98594a9c8a2fd652ea51e5e2bf25d639"
+      }
     }
   ]
 }
