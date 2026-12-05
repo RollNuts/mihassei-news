@@ -240,6 +240,21 @@
         "cut_id": "01",
         "image_sha256": "5a9a3d0d0101a7d87103562c350df574f3b4ae7e95dfd23792ab0d6e3d6f477f"
       }
+    },
+    {
+      "id": "shiramine-yuki-post-20261205181723893000",
+      "model_id": "shiramine-yuki",
+      "published_at": "2026-12-05T18:17:23.893+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "夕食に出る前に、ワンピースの裾を軽く整えました。外は冷えるので、柔らかなショールを一枚持っていきます。",
+      "source": {
+        "issue_slug": "november-warm-water-and-riverside-yuki-009",
+        "cut_id": "07",
+        "image_sha256": "2838ebf61dd4b3a84f206911357b811d68e1938b6ff7a060830997de2c3df30f"
+      }
     }
   ]
 }
