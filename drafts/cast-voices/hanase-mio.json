@@ -2,15 +2,15 @@
   "schema_version": 1,
   "model_id": "hanase-mio",
   "name": "花瀬みお",
-  "created_date": "2026-12-04",
+  "created_date": "2026-12-05",
   "source_chat_url": "https://chatgpt.com/c/6af8677a-48b8-83ee-9bda-5703c13629aa",
   "photo_reference": {
     "issue_slug": "november-city-evening-mio-012",
-    "cut_id": "08",
-    "image_sha256": "4ff2c49fa617cc7ad84a5fa306a75dab6edc73739bbb67bb1fe0f7a97c3c29d0",
-    "description": "2031年11月、既刊012 cut08。コートを羽織り、雨上がりの夜の通りを歩く花瀬みお。"
+    "cut_id": "09",
+    "image_sha256": "67e82c597cbcbaefa757a7bf9028da950f58f75c3b5ddead88597b60ea8b39ed",
+    "description": "2031年11月、既刊012 cut09。夜景の見える食事の席で、頬に手を添える花瀬みお。"
   },
-  "post_text": "午前中、商店街で餅つきを体験した。杵を振り上げるだけで腕が疲れて、交代した途端にお腹が鳴った。つきたてを二個食べた。",
+  "post_text": "午前中、陶芸体験で湯のみを作った。ろくろを止めたら、思っていたより口が広い。せっかくだからスープ用にする。",
   "spoken_line": null,
   "future_idea": null
 }
