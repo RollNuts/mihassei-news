@@ -240,6 +240,21 @@
         "cut_id": "02",
         "image_sha256": "5777db7f8db9ae887a338323e618600adde44e5d6303419ae3798fb45538bfed"
       }
+    },
+    {
+      "id": "tsukishiro-rena-post-20261205205308912000",
+      "model_id": "tsukishiro-rena",
+      "published_at": "2026-12-05T20:53:08.912+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 12
+      },
+      "text": "夕食のあと、明日の衣装に合わせて靴を二足出した。鏡の前で履き替えているうちに、出かける気分になった。",
+      "source": {
+        "issue_slug": "december-rena-wave-rehearsal-017",
+        "cut_id": "05",
+        "image_sha256": "977f8fc68e754218a4724ab0f5c52d1a08860615456f38569560ddfa37262f22"
+      }
     }
   ]
 }
