@@ -325,6 +325,19 @@
       "fps": 24,
       "duration_ms": 12000,
       "created_at": "2026-12-05T14:05:31.637282+00:00"
+    },
+    "fan-plate-taxi-supporter-route": {
+      "origin": "verified-still-motion",
+      "motion_style_version": 3,
+      "article_sha256": "429b0c812cccdbbc0c583e61ef192f3405bce31654f652ffbb8f388d49031d99",
+      "image_sha256": "c472c554f4736b22c7333c9b7f6a37530edf2d9f36deea8820a1a391865a0ac7",
+      "sha256": "f5716997b196247c06da0a5a03e27acb695aa7133dc1e46b6c8fe1ed696dcbca",
+      "bytes": 203710,
+      "width": 640,
+      "height": 360,
+      "fps": 24,
+      "duration_ms": 12000,
+      "created_at": "2026-12-05T21:27:54.618608+00:00"
     }
   }
 }
