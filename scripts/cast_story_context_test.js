@@ -482,7 +482,7 @@ function recoveryWorld(library) {
         editorial_status:r.source_ordinal===3?"hold":"usable_reserve"}))}
   };
   const kept = [];
-  const run = () => context.read({ref:REF,modelId:input.modelId,now:NOW,skipIfRecorded:true,keepOriginals:p=>kept.push(p),
+  const run = inspectWeekly => context.read({inspectWeekly,ref:REF,modelId:input.modelId,now:NOW,skipIfRecorded:true,keepOriginals:p=>kept.push(p),
     fetchFile:args=>{
       if (!args.path.startsWith(dir)) return ledger.fetchFile(args);
       const name=args.path.slice(dir.length);
@@ -520,4 +520,82 @@ test("changed receipt or ambiguous inventory never grants access or breaks story
     assert.equal(result.weekly_handoff.originals.status,"unverified");
     assert.deepEqual(w.kept,[]);
   }
+});
+
+test("old name-only misses retain hashes without looping or superseding pending work",async()=>{
+  const w=recoveryWorld(false), record=w.records["source-inventory-unreceived-20261201.json"];
+  Object.assign(record,{current_local_originals_accessible:0,library_exact_file_name_matches:0,github_originals_uploaded:0});
+  w.rows.forEach(row=>Object.assign(row,{status:"sources_observed_not_received",observed_file_id:null,library_file_id:null}));
+  const read=async next=>(await w.run(()=>({next,may_generate:false}))).weekly_handoff;
+  const handoff=await read("check_originals_and_transport");
+  assert.equal(handoff.originals.next,"match_new_exports_only");
+  assert.equal(handoff.supply.producer_next,"check_stock_then_probe_if_low");
+  assert.equal(handoff.supply.may_generate,false);
+  assert.equal(w.kept[0].files.length,2);
+  for(const next of ["recover_reserved_original","recheck_weekly_ledger","existing_originals_only"])
+    assert.equal((await read(next)).supply.producer_next,next);
+  record.library_exact_file_name_matches=1;
+  assert.equal((await read("check_originals_and_transport")).supply.producer_next,"look_up_original_names");
+  assert.equal((await read("recover_reserved_original")).supply.producer_next,"recover_reserved_original");
+});
+
+function savedWorld() {
+  const input=fixture(), ledger=reader(input), issue=input.catalog.issues[0].slug, commit="b".repeat(40);
+  const dir="maintenance/photo-issue-plans/"+issue+"/", path=dir+"handoff.json";
+  input.brief=handoffHeading+"\n"+sayaHandoff+"[原本・JPEG照合済み](https://github.com/RollNuts/mihassei-news/blob/"+commit+"/"+path+")";
+  input.stories.stories.push(story(input,1,"2026-11-17T15:01:00Z"));
+  const published=Object.values(input.catalog.issues[0].images);
+  published.forEach((img,i)=>img.source_sha256=SHA(300+i));
+  const candidates=Array.from({length:6},(_,i)=>{
+    const id="0"+(i+1);
+    return {issue,model_id:input.modelId,candidate_number:id,source:{path:dir+"originals/"+id+".png",sha256:SHA(400+i)},
+      jpeg:{path:dir+"jpeg/"+id+".jpg",sha256:SHA(500+i)}};
+  });
+  const data={issue,model_id:input.modelId,candidates,editorial_review:{model_id:input.modelId,
+    reviewed_jpeg_count:6,face_and_body_reference_checked:true,selected:[],reserve:candidates.map(r=>r.candidate_number)}};
+  const supply={candidate_heads:{[issue]:commit},next:"check_originals_and_transport",may_generate:false};
+  const run=async()=>(await context.read({modelId:input.modelId,ref:REF,now:NOW,skipIfRecorded:true,inspectWeekly:()=>supply,
+    fetchFile:a=>a.path===path&&a.ref===commit?{encoding:"utf-8",content:JSON.stringify(data),sha:commit,path}:ledger.fetchFile(a)})).weekly_handoff;
+  return {data,run,supply,published,issue};
+}
+test("pinned reserves subtract both original and JPEG matches even after today's story",async()=>{
+  const w=savedWorld();
+  assert.equal((await w.run()).supply.producer_next,"send_selection_to_editor");
+  w.published[0].source_sha256=SHA(400);
+  w.published[1].sha256=SHA(501);
+  const {reserve,supply}=await w.run();
+  assert.deepEqual(reserve.cuts,["03","04","05","06"]);
+  assert.equal(reserve.needed_for_six,2);
+  assert.equal(reserve.needed_for_ten,6);
+  assert.equal(reserve.may_generate,false);
+  assert.equal(supply.producer_next,"check_stock_then_probe_if_low");
+});
+test("changed pin, producer, paths or review cannot silently become a stock count",async()=>{
+  for (const mutate of [w=>w.supply.candidate_heads[w.issue]="c".repeat(40),w=>w.data.model_id="other",
+    w=>w.data.candidates[0].source.path="other.png",w=>w.data.editorial_review.reserve.push("01"),
+    w=>w.data.editorial_review.selected.push({candidate_number:"05"}),w=>w.data.candidates[2].source.sha256=SHA(400)]) {
+    const w=savedWorld();mutate(w);
+    const {reserve,supply}=await w.run();
+    assert.equal(reserve.status,"unverified");
+    assert.equal(reserve.needed_for_six,undefined);
+    assert.equal(supply.producer_next,"recheck_original_handoff");
+  }
+});
+test("only explicit stock decisions matching both hashes and no hold remain eligible",async()=>{
+  const {data,issue,run,supply}=savedWorld();
+  delete data.editorial_review;
+  const {source,jpeg}=data.candidates[5];
+  data.issue_candidate=issue;
+  data.sources=[{ordinal:6,raw_sha256:source.sha256,jpeg_sha256:jpeg.sha256,raw_github_path:source.path,jpeg_github_path:jpeg.path}];
+  const decision={ordinal:6,raw_sha256:source.sha256,jpeg_sha256:jpeg.sha256,decision:"usable_unpublished_stock"};
+  data.post_publication_stock={published_issue:issue,usable_original_ordinals:[6],known_usable_unpublished_count:1,
+    near_duplicate_hold_ordinals:[1,5],pending_review_ordinals:[],stock_review:{decisions:[decision]}};
+  assert.deepEqual((await run()).reserve.cuts,["06"]);
+  data.post_publication_stock.near_duplicate_hold_ordinals.push(6);
+  assert.equal((await run()).reserve.status,"unverified");
+  data.post_publication_stock.near_duplicate_hold_ordinals.pop();
+  decision.jpeg_sha256=SHA(87);
+  supply.next="recover_reserved_original";
+  assert.equal((await run()).reserve.status,"unverified");
+  assert.equal((await run()).supply.producer_next,"recover_reserved_original");
 });

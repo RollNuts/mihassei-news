@@ -240,6 +240,21 @@
         "cut_id": "07",
         "image_sha256": "157d6ed58435ccec63b4df557a7ddca1b16b79212c31af2dd5776334b8e4a974"
       }
+    },
+    {
+      "id": "amane-hikari-post-20261205154435357",
+      "model_id": "amane-hikari",
+      "published_at": "2026-12-05T15:44:35.357+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "午後の練習前に窓へ小さな雪だるまの絵を描いたよ。隣にもう一人描いてたら、みんなも描き始めてにぎやかになった！",
+      "source": {
+        "issue_slug": "november-city-lights-hikari-006",
+        "cut_id": "01",
+        "image_sha256": "59fe6776110da8dad95fdffe4fbe22ec5afe6215217d5bf4b2dada05cff952bd"
+      }
     }
   ]
 }

@@ -79,18 +79,8 @@ function fixture() {
         assert.equal(commits.get(to).parent, from);
         return jsonReply({base_commit:{sha:from}, merge_base_commit:{sha:from}, status:"ahead", behind_by:0});
       }
-      if (path.startsWith("/commits?")) {
-        const query = new URL(url).searchParams;
-        assert.equal(query.get("sha"), main);
-        assert.equal(query.get("path"), "docs/EDITORIAL_LOOP.md");
-        assert.ok(Date.parse(query.get("until")) < Date.parse("2026-11-29T00:00:00+09:00"));
-        return jsonReply([{sha:rollout, commit:{committer:{date:"2026-11-25T00:00:00Z"}}}]);
-      }
-      if (path === "/pulls/42") return jsonReply({number:42, state:"closed", merged_at:state.mergedAt,
+      if (path === "/pulls/1089") return jsonReply({number:1089, state:"closed", merged_at:state.mergedAt,
         merge_commit_sha:rollout, base:{ref:"main", repo:{full_name:repository}}});
-      if (path.split("?")[0] === "/commits/" + rollout + "/pulls")
-        return jsonReply([{number:42, state:"closed", merged_at:state.mergedAt, merge_commit_sha:rollout,
-          base:{ref:"main", repo:{full_name:repository}}}]);
       assert.fail("Unexpected connector URL " + path);
     },
     async fetch_file({ref, path, encoding}) {
@@ -162,10 +152,10 @@ function fixture() {
       }}).cloudStatus;
     return quota.create({github:adapter, now:() => new Date(state.clock), cloudStatus:guard});
   }
-  async function step(method, input, checkpoint) {
+  async function step(method, input, checkpoint, hint) {
     const calls = [];
     try {
-      return await (await coldApi(calls))[method](input, checkpoint && JSON.parse(JSON.stringify(checkpoint)));
+      return await (await coldApi(calls))[method](input, checkpoint && JSON.parse(JSON.stringify(checkpoint)), hint);
     } finally {
       const mutations = calls.filter(name => /^(create_|update_)/.test(name)).length;
       state.cells.push({phase:checkpoint?.phase || "start", calls:calls.length, mutations});
@@ -479,4 +469,49 @@ test("daily supply reads only the producer's current ledger and never grants a g
   env.state.corruptReadback=true;
   assert.equal((await inspect(opts)).status,"unverified");
   assert.equal((await inspect({...opts,fetchRepository:async()=>({truncated:true,result:[]})})).status,"unverified");
+});
+
+test("daily inspection and write hints save cells without granting stale or duplicate attempts", async () => {
+  const env = fixture(), {inspect} = require("./photo_generation_quota.js");
+  const opts = {modelId:rio.model_id, now:env.state.clock, fetchRepository:env.github.fetch, fetchFile:env.github.fetch_file};
+  const input = request("first", {run_started_at:env.state.clock});
+  const missing = await inspect(opts);
+  const start = await env.step("reserveStep",input,undefined,missing);
+  assert.equal(start.phase,"initialize");
+  assert.equal(start.may_generate,false);
+  const first = await env.drive("reserveStep",input,start.checkpoint);
+  assert.equal(first.may_generate,true);
+  assert.equal(env.state.cells.length,3);
+  assert.equal(env.state.events.filter(e=>e.url?.endsWith("/pulls/1089")).length,2);
+  assert.ok(!env.state.events.some(e=>e.url?.includes("/commits?")));
+  const finish = {...input,week_start:first.week_start,status:"succeeded",result_ref:priorEvidence};
+  const saved = await env.step("finishStep",finish,undefined,first);
+  assert.equal(saved.status,"succeeded");
+  const observed = await inspect(opts);
+  assert.equal(observed.used,1);
+  const next = {...input,attempt_id:"second"};
+  assert.equal((await env.step("reserveStep",next,undefined,saved)).used,2);
+  const repeat = await env.step("reserveStep",next,undefined,{...observed,used:0});
+  assert.equal(repeat.status,"already_recorded");
+  assert.equal(repeat.may_generate,false);
+  assert.equal(repeat.used,2);
+  env.state.active=false;
+  await assert.rejects(env.step("reserveStep",{...next,attempt_id:"third"},undefined,observed));
+  assert.equal((await inspect(opts)).used,2);
+});
+
+test("an older policy checkpoint cannot substitute a different PR or bypass rollout checks", async () => {
+  const env = fixture(), input = request("resume-policy", {run_started_at:env.state.clock});
+  const lookup = await env.step("reserveStep",input);
+  const legacy = {...lookup.checkpoint,phase:"policy",pr:42};
+  env.state.earlierMarker = false;
+  await assert.rejects(env.step("reserveStep",input,legacy), /Exclusive routing/);
+  assert.equal(env.state.events.filter(e=>e.name==="create_branch").length,0);
+  env.state.earlierMarker = true;
+  const seeded = await env.step("reserveStep",input,legacy);
+  assert.equal(seeded.may_generate,false);
+  assert.equal(seeded.phase,"initialize");
+  env.state.currentMarker = false;
+  await assert.rejects(env.step("reserveStep",input,seeded.checkpoint), /Exclusive routing/);
+  assert.equal(env.state.events.filter(e=>e.name==="create_file").length,0);
 });

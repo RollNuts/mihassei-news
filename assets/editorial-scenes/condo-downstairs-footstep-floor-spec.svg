@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="創作イラスト：住宅販売所の試聴室で天井から再生される足音を聞く購入客" data-visual-topic="newspaper" data-article-sha256="8a72540868b114a43ae622ad6cc56300832c05541f926323af2eee315cac590c">
+<title>階下の足音を販売所で聞く</title>
+<desc>明るい住宅販売所の試聴室。冬服の購入客が天井のスピーカーを見上げ、近くに立つ案内係が再生装置を操作する。窓とソファのある室内で、頭上のスピーカーから足音が再生される場面を描いた創作イラスト。</desc>
+<rect width="1200" height="675" fill="#f4eee2"/>
+<path d="M0 480h1200v195H0z" fill="#c5aa86"/>
+<path d="M0 0h1200v95H0z" fill="#ded8cb"/>
+<path d="M0 480h1200M160 480L80 675M420 480l-25 195M680 480l40 195M940 480l110 195M0 550h1200M0 625h1200" stroke="#b29875" stroke-width="3"/>
+<rect x="75" y="140" width="280" height="260" fill="#aec8cd" stroke="#fdf9ed" stroke-width="16"/>
+<path d="M215 140v260M75 270h280" stroke="#fdf9ed" stroke-width="9"/>
+<path d="M91 325l63-38 65 24 65-51 55 35v88H91z" fill="#cbdad3"/>
+<path d="M420 80h190l-28 45H442z" fill="#435861"/>
+<ellipse cx="515" cy="110" rx="41" ry="7" fill="#21323a"/>
+<g fill="none" stroke="#688e94" stroke-width="5" stroke-linecap="round">
+<path d="M480 155q35 22 70 0M465 177q50 32 100 0M450 202q65 40 130 0"/>
+</g>
+<rect x="65" y="425" width="285" height="120" rx="20" fill="#64807b"/>
+<rect x="90" y="391" width="230" height="96" rx="24" fill="#81998c"/>
+<rect x="55" y="449" width="45" height="95" rx="17" fill="#54716a"/>
+<rect x="315" y="449" width="45" height="95" rx="17" fill="#54716a"/>
+<path d="M90 544v24M324 544v24" stroke="#405b56" stroke-width="9"/>
+<ellipse cx="560" cy="590" rx="84" ry="14" fill="#ae9474"/>
+<path d="M528 445l-9 120h31l24-117M575 448l14 118h30l-2-131" fill="#37434a"/>
+<path d="M512 565h42v18h-54q-2-12 10-18M587 565h38l18 14q0 7-11 7h-46z" fill="#26343a"/>
+<path d="M509 330q44-28 93-4l18 120q-52 25-111 0z" fill="#6e7985"/>
+<path d="M516 337l-22 75 26 12 24-70M596 339l27 58-22 15-30-58" fill="#6e7985"/>
+<path d="M499 411l10 24q8 13 18 3l-7-25M604 393l-17-20q-8-5-13 4l20 29" fill="#d8b49a"/>
+<path d="M548 317l1 22 27 0 1-29" fill="#d1aa8e"/>
+<ellipse cx="556" cy="282" rx="34" ry="43" transform="rotate(-16 556 282)" fill="#dfbca1"/>
+<path d="M522 279q-8-40 24-48 38-12 47 30l-21-5-18-8-17 33z" fill="#3b3938"/>
+<path d="M533 295q3 10 11 9M569 274l7-3" stroke="#5b4d43" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="898" cy="591" rx="87" ry="13" fill="#ae9474"/>
+<path d="M866 442l-9 125h30l23-121M914 443l12 124h30l-3-126" fill="#3d5059"/>
+<path d="M854 566h37v18h-49q-3-9 12-18M925 567h32l23 13q0 7-12 7h-43z" fill="#293b43"/>
+<path d="M856 324q43-20 82 4l22 117h-107z" fill="#a47b5b"/>
+<path d="M891 324l15 30 14-30" fill="#f5eee0"/>
+<path d="M865 335l-42 48 17 22 48-53M935 338l27 42-16 20-32-49" fill="#a47b5b"/>
+<path d="M825 384l-18 10 12 21 20-14M941 386l-23 8 5 17 26-10" fill="#d8b49a"/>
+<rect x="808" y="384" width="104" height="54" rx="5" fill="#314954" transform="rotate(-8 808 384)"/>
+<path d="M882 310v24h26v-26" fill="#c99e80"/>
+<ellipse cx="894" cy="283" rx="32" ry="41" fill="#dfb99b"/>
+<path d="M862 283q-11-48 31-46 40 0 36 41l-21-13-29-10z" fill="#453d38"/>
+<path d="M906 292q-5 7-11 0" fill="none" stroke="#765a49" stroke-width="3"/>
+<rect x="1015" y="422" width="99" height="120" rx="9" fill="#e4dcc9"/>
+<path d="M1063 421v-75M1063 380q-62-12-51-55 52 8 51 55M1064 365q53-5 48-46-46 0-48 46" fill="#779384" stroke="#779384" stroke-width="6"/>
+</svg>

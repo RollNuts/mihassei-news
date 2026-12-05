@@ -162,9 +162,11 @@ helperはGitHubの生応答と完了ログをCodeMode内で処理し、対象PR/
 
 既存の公開検証workflowが、CI成功とPR本文の許可の両方が揃った時だけ処理する。公開repo・書込担当・同一repoのmain向けPR・現在head・成功CI・所有権・最新mainとの整合・履歴保護を再確認し、同じheadを通常統合する。コード・workflow・未対応ファイルを含むPRは対象外。headが変われば旧許可は失効し、再確認するまで進めない。通常CIはread-onlyのままで、既存公開検証とは並行制御を分ける。
 
-GPTは許可の保存と再読後に「CI・公開検証へ移譲済み」として終了できる。定例のCI再実行、短いpoll、待機だけのCodex依頼をしない。統合後は返却されたmerge SHAに対し、finalizerやmain更新が起動した既存の本番検証を先に照合し、同SHAの検証が進行中または成功済みなら重ねて起動しない。必要な検証が未起動と実確認できた場合だけ、既存の本番検証をそのmerge SHAで明示実行する。取得失敗・無関係なrun・skippedは未起動の証拠にしない。受付・統合・実配信は別状態であり、実配信の証拠がない時は公開完了と書かない。失敗は同じPR・workflowの失敗箇所と現担当を次の既存枠で回収し、新しい監視タスクを作らない。
+許可の保存と再読後、対象PRの待機は「CI・公開検証へ移譲済み」として終了できる。本人近況の移譲では同じ実行の[週刊写真の処理](#7人の近況)を続ける。定例のCI再実行、短いpoll、待機だけのCodex依頼をしない。統合後は返却されたmerge SHAに対し、finalizerやmain更新が起動した既存の本番検証を先に照合し、同SHAの検証が進行中または成功済みなら重ねて起動しない。必要な検証が未起動と実確認できた場合だけ、既存の本番検証をそのmerge SHAで明示実行する。取得失敗・無関係なrun・skippedは未起動の証拠にしない。受付・統合・実配信は別状態であり、実配信の証拠がない時は公開完了と書かない。失敗は同じPR・workflowの失敗箇所と現担当を次の既存枠で回収し、新しい監視タスクを作らない。
 
 ### 7人の近況
+
+本人枠では近況と週刊写真を別々に完了判定する。日次入力の取得時に週刊用の生成器・原本読取手段の有無を確認し、近況PRのCI待ちをせず同じ実行で `producer_next` を処理する。近況の公開は写真不足で止めない。既存の本人枠の結果に「週刊／確認した予備数／今回の受領数／次操作」を1行残す。進めない場合は、実際に不足する機能または失敗工程とエラー名を入れる。保存先のURLや原本IDは含めない。記録だけのPR・コミットは作らない。
 
 日次入力は`scripts/cast_story_context.js`の`read`で本人分だけを取得する。helperと入力は同じ完全main SHAへ固定し、GitHubの応答はCodeMode内で捕捉してから使う。当日分の投稿記録があれば、当日のID・未来時刻の件数・照合元を返す。週刊の本人宛て引継ぎは投稿の有無にかかわらず同じ応答に含まれる。未投稿なら本人設定・直近3投稿・写真候補の説明と出典を読む。選んだ1枚の保存パスと版付きURLは、その候補を`C.photoLocation(photo)`に渡して取得する。
 
@@ -173,16 +175,20 @@ const C = new Function(helperSource + "\nreturn CastStoryContext;")();
 const Q = new Function(quotaSource + "\nreturn PhotoGenerationQuota;")();
 const queueKey = "weekly-originals:" + mainSha + ":" + modelId;
 store(queueKey, null);
-text(await C.read({fetchFile, fetchRepository, inspectWeekly: Q.inspect, ref: mainSha, modelId,
+const daily = await C.read({fetchFile, fetchRepository, inspectWeekly: Q.inspect, ref: mainSha, modelId,
   keepOriginals: packet => store(queueKey, packet),
-  now: new Date().toISOString(), skipIfRecorded: true, compactPhotos: true}));
+  now: new Date().toISOString(), skipIfRecorded: true, compactPhotos: true});
+store(queueKey + ":supply", daily.weekly_handoff.supply);
+text(daily);
 ```
 
 `fetchFile`は実際に露出したGitHubの`fetch_file`へ束縛する。`story_records_only`は当日記録の照合、`metadata_only`は投稿準備用のメタデータ照合を示す。どちらも実画像と本番配信は未確認。`open_prs: unknown`を0件とせず、本人のPRだけ別に確認する。当日既刊があれば追加しない。新規投稿は返却された `source.story_path`（本人専用ファイル）へ原文を1件追記し、そのファイルの `blob_shas` を照合して通常のPRへ進める。CLIの `adopt_cast_story.py --write` も同じ場所を使う。採用時は下記の既存原文・写真照合を通す。
 
-同じmainの `scripts/photo_generation_quota.js` を `quotaSource`、GitHubの `fetch({url})` を `fetchRepository` に渡す。近況掲載済みでも `weekly_handoff.supply` を処理する。本人名を含む候補枝のheadは探索用で、在庫数や採用の証明にはしない。未完予約は前週の `carry.pending`、当週の `pending` の順で同じIDから回収し、上限到達なら既存原本だけを扱う。台帳未検出は消費0を意味しない。読取失敗時は該当台帳を再確認する。補充時は[在庫と原本受渡し](EDITORIAL_LOOP.md#写真ストックと制作量)に従い、保存試験・予約を通してから1枚ずつ進める。
+同じmainの `scripts/photo_generation_quota.js` を `quotaSource`、GitHubの `fetch({url})` を `fetchRepository` に渡す。近況掲載済みでも `weekly_handoff.supply.producer_next` を確認する。`check_stock_then_probe_if_low` は既知候補・並行作業と在庫を確認し、不足時は同じ本人枠で保存試験と週の予約へ進む。新作1枚の受取後は[原本の分割保存と読戻し](NATIVE_IMAGE_BYTES.md#photo-original-handoff)の `transferOriginalStep` を使い、確認前に次を生成しない。本人名を含む候補枝のheadは探索用で、在庫数や採用の証明にはしない。未完予約は前週の `carry.pending`、当週の `pending` の順で同じIDから回収し、上限到達なら既存原本だけを扱う。台帳未検出は消費0を意味しない。読取失敗時は該当台帳を再確認する。補充時は[在庫と原本受渡し](EDITORIAL_LOOP.md#写真ストックと制作量)に従い、保存試験・予約を通してから1枚ずつ進める。
 
-本人宛ての固定原本一覧がある場合、`weekly_handoff.originals` は掲載台帳と照合した参照数を返す。既存予約・保存済みの同じSHAを先に照合し、未着のものだけ `load(queueKey).files` から選ぶ。`materialize_verified_reference` は[Libraryからの回収](NATIVE_IMAGE_BYTES.md#blocked-photo-file-reference)へ、`look_up_original_names` は新しく参照できる原本のファイル名とSHAの照合へ進む。IDや番号の推測、同じ未着確認の繰り返し、原本参照のログ出力をしない。`unverified` は元の引継ぎを確認。受領後の照合には固定commitを使い、参照数を在庫や生成許可に換算しない。
+週刊引継ぎの `[原本・JPEG照合済み]` は原本とJPEGを実際に読み戻し、双方のSHAを確認した検品記録の固定リンクにだけ使う。`weekly_handoff.reserve` はこの候補のうち既刊・保留を除いた番号と6枚・10枚までの不足を示す。本人の全在庫とは別。枝先が変われば差分と現物を照合し直す。6枚揃えば本人コラムとともに編集へ渡す。
+
+本人宛ての固定原本一覧がある場合、`weekly_handoff.originals` は掲載台帳と照合した参照数を返す。既存予約・保存済みの同じSHAを先に照合し、未着のものだけ `load(queueKey).files` から選ぶ。`materialize_verified_reference` は[Libraryからの回収](NATIVE_IMAGE_BYTES.md#blocked-photo-file-reference)へ、`look_up_original_names` は新しく参照できる原本のファイル名とSHAの照合へ進む。`match_new_exports_only` は過去に照合済みで取得できなかった参照。新たに届いた原本があれば先に照合し、なければ同じ探索を繰り返さず補充判断へ進む。IDや番号の推測、原本参照のログ出力をしない。`unverified` は元の引継ぎを確認。受領後の照合には固定commitを使い、参照数を在庫や生成許可に換算しない。
 
 応答の `weekly_handoff.status` が `found` なら、近況が当日公開済みでも `handoff` にある本人の次操作を同じ枠で続ける。`not_listed` は明示された本人宛ての行がないことを示し、在庫数は未確認。`unverified` は `reason` と[週刊の引継ぎ](DAILY_EDITORIAL_BRIEF.md#weekly-stock-handoff)を照合する。本人の太字見出しに本番プロフィールをリンクすると、既刊時は人物カタログの読取を省ける。従来の人名表記は同じ版のカタログで照合する。
 
