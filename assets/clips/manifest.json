@@ -312,6 +312,19 @@
       "fps": 24,
       "duration_ms": 12000,
       "created_at": "2026-12-03T21:04:37.872638+00:00"
+    },
+    "port-shared-flood-defense-small-warehouse-gate": {
+      "origin": "verified-still-motion",
+      "motion_style_version": 3,
+      "article_sha256": "c0069a86351b3c7e2d84a3b60e6ca178614abccc09e3aca42587db0feec01df3",
+      "image_sha256": "400c3120bf6fe9f953632bf0eb6e8f28f26a06860908f43773cab066e88618b6",
+      "sha256": "cead8bfea7ecb426f3dc19ce740c077a0f3cd58034697841616f99b317cc752a",
+      "bytes": 165123,
+      "width": 640,
+      "height": 360,
+      "fps": 24,
+      "duration_ms": 12000,
+      "created_at": "2026-12-05T14:05:31.637282+00:00"
     }
   }
 }
