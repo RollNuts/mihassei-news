@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "shiramine-yuki",
   "name": "白峰ゆき",
-  "created_date": "2026-12-05",
+  "created_date": "2026-12-06",
   "source_chat_url": "https://chatgpt.com/c/6af86786-cc10-83ee-bf77-00e22698de42",
   "photo_reference": {
     "issue_slug": "november-warm-water-and-riverside-yuki-009",
-    "cut_id": "07",
-    "image_sha256": "2838ebf61dd4b3a84f206911357b811d68e1938b6ff7a060830997de2c3df30f"
+    "cut_id": "08",
+    "image_sha256": "e963105934c0c59dd61b86ccc2992943e8c06f236337c3df6cccf6d72e306aa1"
   },
-  "post_text": "夕食に出る前に、ワンピースの裾を軽く整えました。外は冷えるので、柔らかなショールを一枚持っていきます。",
-  "spoken_line": "ショールを一枚持っていきます。",
-  "future_idea": "2031年12月、夕食前に服を整え、防寒のショールを手に取る。"
+  "post_text": "部屋に戻って、冷えた指で毛糸の靴下をはきました。足元が温まるまで、ソファで本の続きを読んでいます。",
+  "spoken_line": "ソファで本の続きを読んでいます。",
+  "future_idea": "2031年12月、冷えた夕方に毛糸の靴下をはき、部屋で読書する。"
 }
