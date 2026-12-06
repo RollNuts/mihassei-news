@@ -628,3 +628,19 @@ details.category-feed-subscriptions{
   .readers-choice-rank{font-size:20px}
   .readers-choice-link{font-size:15px;line-height:1.42}
 }
+
+/* Reading pairs are useful even with scripts disabled. */
+.reading-pair {
+  margin: 1.6rem 0;
+  padding: 1.1rem 0;
+  border-block: 1px solid currentColor;
+}
+.reading-pair h2, .reading-pair h3 { margin: 0; line-height: 1.55; text-wrap: pretty; }
+.reading-pair h2 { font-size: 1.25rem; }
+.reading-pair h3 { font-size: 1.1rem; }
+.reading-pair p { margin: .45rem 0; font-size: 1rem; line-height: 1.85; }
+.reading-pair a { display: block; padding: .55rem 0; text-decoration: underline; text-underline-offset: .24em; }
+.reading-pair-grid { display: grid; gap: 1rem 2rem; margin-top: .85rem; }
+@media (min-width: 760px) {
+  .reading-pair-grid { grid-template-columns: 1fr 1fr; }
+}

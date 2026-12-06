@@ -681,6 +681,19 @@ class EditorialMixTests(unittest.TestCase):
             self.assertIn(row["title"], rendered)
         self.assertEqual(rows, before)
 
+    def test_source_concentration_is_only_a_desk_hint_for_a_recent_majority(self):
+        urls = ["https://press.test/old", "https://press.test/a", "https://WWW.PRESS.test/b",
+                "https://press.test/c", "https://press.test/d", "https://other.test/",
+                "https://[broken", None]
+        rows = [{"published_at": BASE_TIME.replace(hour=i).isoformat(), "source": {"url": url}}
+                for i, url in enumerate(urls)]
+        rows.append({"published_at": "2026-11-06T15:00:00+00:00", "source": {"url": urls[0]}})
+        report = report_day(rows[::-1], "2026-11-06")
+        self.assertIn("出典の偏り：直近7本中4本がpress.test経由", report)
+        rows[1]["source"] = None
+        self.assertNotIn("出典の偏り", recent_topic_review(rows, "2026-11-06"))
+        self.assertNotIn("出典の偏り", recent_topic_review(rows[:6], "2026-11-06"))
+
     def test_topic_review_uses_latest_seven_publication_instants_and_jst_day_cutoff(self):
         rows = [{"slug": f"entry-{i}", "title": f"headline-{i}",
                  "summary": f"summary-{i}", "category": "技術",

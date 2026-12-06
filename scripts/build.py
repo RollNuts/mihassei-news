@@ -880,7 +880,46 @@ def social_image(article):
     return "/og/brand-launch-20261102-v3.png"
 
 
-def layout(title, desc, path, main, active="", kind="website", article=None, feed_url=None, collection=None, serial=None, serial_collection=None, indexable=True, photo_issue=None, photo_model=None, photo_cover_issue=None, photo_model_image=None, photo_edition=None, photo_parent=None):
+@lru_cache(maxsize=1)
+def reading_pairs():
+    return json.loads((BASE / "content/reading_pairs.json").read_text(encoding="utf-8"))
+
+
+def active_pairs(articles):
+    by_slug = {a["slug"]: a for a in articles}
+    for pair in reading_pairs():
+        if all(entry["quote"] and entry["quote"] in "".join(by_slug.get(entry["slug"], {}).get("paragraphs", ()))
+               for entry in pair["stories"]):
+            yield pair
+
+
+def reading_notes(articles):
+    notes = {}
+    for pair in active_pairs(articles):
+        left, right = pair["stories"]
+        for entry, other in ((left, right), (right, left)):
+            notes[entry["slug"]] = (
+                '<aside class="reading-pair" aria-label="編集部の読み比べ">'
+                f'<h2>{escape(pair["question"])}</h2><p>{escape(entry["note"])}</p>'
+                f'<a href="/articles/{escape(other["slug"])}/">読み比べる　{escape(other["label"])} →</a></aside>'
+            )
+    return notes
+
+
+def reading_shelf(articles):
+    cards = []
+    for pair in active_pairs(articles):
+        links = "".join(f'<a href="/articles/{escape(entry["slug"])}/">{escape(entry["label"])} →</a>'
+                        for entry in pair["stories"])
+        cards.append(f'<div><h3>{escape(pair["question"])}</h3><p>{escape(pair["intro"])}</p>{links}</div>')
+    if not cards:
+        return ""
+    return ('<section class="reading-pair" aria-labelledby="reading-title">'
+            '<h2 id="reading-title">二つの未来を読み比べる</h2>'
+            '<div class="reading-pair-grid">' + "".join(cards) + '</div></section>')
+
+
+def layout(title, desc, path, main, active="", kind="website", article=None, feed_url=None, collection=None, serial=None, serial_collection=None, indexable=True, photo_issue=None, photo_model=None, photo_cover_issue=None, photo_model_image=None, photo_edition=None, photo_parent=None, reading_note=""):
     if serial is not None and not public_serials([serial]):
         raise ValueError("Serial has been withdrawn from publication")
     if serial_collection is not None:
@@ -1151,7 +1190,8 @@ def layout(title, desc, path, main, active="", kind="website", article=None, fee
     noindex_page = path in ("/saved/", "/404.html") or not indexable
     robots_tag = '<meta name="robots" content="noindex,follow">' if noindex_page else ""
     image_preview_tag = "" if noindex_page else '<meta name="robots" content="max-image-preview:large">'
-    adsense_body_page = kind == "story" and article is not None
+    adsense_body_page = (kind == "story" and article is not None and path == article_url(article)
+                         and reading_note and reading_note in main)
     adsense_script = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" '
                       'crossorigin="anonymous"></script>' if adsense_body_page and not noindex_page else "")
     serial_progress_script = (script_tag("serial-progress.js")
@@ -1472,6 +1512,7 @@ def home(articles, serials=None, photo_issues=(), photo_editions=(), photo_stori
 </article>
 <aside class="side-brief"><div class="side-title"><h2>新着記事</h2></div>{side}</aside>
 </section>
+{reading_shelf(articles)}
 {render_photo_timeline(photo_stories)}
 <section class="section-block"><div class="section-head"><h2>さらに読む</h2>
 <a href="/archive/">記事一覧を見る ↗</a></div>
@@ -1885,6 +1926,7 @@ def story(a, articles, issues=None, serials=None):
         + '</ul></section>'
         if children else ""
     )
+    reading_note = reading_notes(articles).get(a["slug"], "")
     content = f'''<div class="container article-page">
 <div class="article-shell"><article>
 <header class="article-header">
@@ -1907,6 +1949,7 @@ def story(a, articles, issues=None, serials=None):
 <p><a href="{escape(src["url"])}" target="_blank" rel="noopener noreferrer external">{escape(src["publisher"])} ↗</a>
  · <time datetime="{source_day}">{issue_date_label(source_day)}</time></p>
 </aside>
+{reading_note}
 <nav class="reader-next" data-popular-fallback data-reader-next-mode="{escape(next_mode)}" aria-label="次の記事へ進む">
 <span class="reader-next-kicker">次の記事</span>
 <span class="reader-next-meta">{escape(next_meta)}</span>
@@ -1940,7 +1983,7 @@ def story(a, articles, issues=None, serials=None):
 </article>
 {render_reader_comments(a["slug"])}</div>
 </div>'''
-    return layout(a["title"], reader_copy(a["summary"]) + " ※創作ニュースです。", article_url(a), content,kind="story",article=a)
+    return layout(a["title"], reader_copy(a["summary"]) + " ※創作ニュースです。", article_url(a), content,kind="story",article=a,reading_note=reading_note)
 
 def about():
     content = f'''<div class="container archive-page">

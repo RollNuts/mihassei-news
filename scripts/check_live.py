@@ -47,7 +47,7 @@ if __package__:
     )
     from .market_figures import render_market_svg
     from .build import (
-        editorial_lead, broadcast_track_url, broadcast_vtt, CATEGORIES, CATEGORY_PATHS,
+        reading_notes, editorial_lead, broadcast_track_url, broadcast_vtt, CATEGORIES, CATEGORY_PATHS,
         daily_issues, MIN_STANDALONE_ISSUE_ARTICLES,
         article_clip, uses_stock_photo, reviewed_generated_scene, article_tags, social_image,
     )
@@ -72,7 +72,7 @@ else:
     )
     from market_figures import render_market_svg
     from build import (
-        editorial_lead, broadcast_track_url, broadcast_vtt, CATEGORIES, CATEGORY_PATHS,
+        reading_notes, editorial_lead, broadcast_track_url, broadcast_vtt, CATEGORIES, CATEGORY_PATHS,
         daily_issues, MIN_STANDALONE_ISSUE_ARTICLES,
         article_clip, uses_stock_photo, reviewed_generated_scene, article_tags, social_image,
     )
@@ -1536,12 +1536,15 @@ def check():
         raise RuntimeError("RSS feed category metadata missing")
     checked_photos=0
     checked_diagrams=0
+    notes = reading_notes(articles)
     for item in recent:
         slug=item["slug"]
         data,mime=get("/articles/"+slug+"/", indexable=True)
         raw_page=data.decode("utf-8")
         page=html.unescape(raw_page)
-        verify_adsense_markup(page, loader_expected=True)
+        verify_adsense_markup(page, loader_expected=slug in notes)
+        if slug in notes and notes[slug] not in raw_page:
+            raise RuntimeError("Reading note missing or stale: " + slug)
         require_matching_public_headline(item, page, "article")
         for needle in article_reader_needles(item):
             if needle not in page:
