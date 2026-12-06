@@ -14094,6 +14094,174 @@
     }
   }
 }
+  ,
+    "digging-game-tunnels-become-escape-levels": {
+  "article_sha256": "89f109fcbe704a34a004f4a0ba73d8587b1441e5d8f9a3fcf4f8ec2a5ed7af0f",
+  "bytes": 160299,
+  "generated_at": "2026-12-06T11:13:04.061Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "9af1b479-6441-4924-b7e3-8a41e4f1b35c",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:9af1b479-6441-4924-b7e3-8a41e4f1b35c",
+  "generation_prompt": "Horizontal documentary photograph of four adult Japanese friends in a modest gaming room, one pointing at a large monitor showing an original blocky underground tunnel with a steep ramp and a three-way junction, another holding an unbranded game controller, surprised smiles, everyday indoor lighting, no real game interfaces, logos or readable text.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "8d4d8bb99510dc1554c8151cb8a782cef3f6f1f8fbb0ecf5c0200706703bf3f6",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:1116ef7e-c7f8-41b0-905e-5a53c1bbf17a",
+    "instanceID": "xmp:iid:9af1b479-6441-4924-b7e3-8a41e4f1b35c",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          167,
+          251,
+          239,
+          59,
+          148,
+          176,
+          145,
+          102,
+          73,
+          44,
+          85,
+          17,
+          221,
+          226,
+          199,
+          2,
+          96,
+          39,
+          218,
+          235,
+          24,
+          108,
+          20,
+          249,
+          84,
+          41,
+          43,
+          66,
+          48,
+          188,
+          124,
+          4
+        ]
+      },
+      "org.contentauth.c2pa_rs": "0.79.2",
+      "specVersion": "2.2.0"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-12-06T11:13:02.250881322Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-12-06T11:13:02.250883335Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-12-06T11:13:02.249979067Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "aa76bbb6ceb852ac74bbc80022300906cae857bccfe83d3267a5cdb36624e459",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:89f109fcbe704a34a004f4a0ba73d8587b1441e5d8f9a3fcf4f8ec2a5ed7af0f",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/8591dc56dce2/generated_images as /workspace/scratch/8591dc56dce2/generated_images/exec-68ddec23-510b-4a52-b8b7-2f003ca75377.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-12-06T11:13:04.061Z",
+    "bytes": 2422155,
+    "width": 1672,
+    "height": 941,
+    "caBX_sha256": "d66cb13045f8dee0dc8879cbdb982aba3769b006270a081eab0c5239e777d8d5",
+    "candidate_branch": "native-image-candidate/digging-game-tunnels-become-escape-levels/89f109fcbe704a34-d866bb346ca6",
+    "candidate_commit": "d49ce70b50b8fcdab9756b97c37ea259443cf1b8",
+    "receipt_path": "maintenance/native-image-candidates/digging-game-tunnels-become-escape-levels/receipt.json",
+    "receipt_sha256": "2d528058304d7bb83da9aa0b9f9dc0c4b937de687771d6b98f3e79a4d29d5d79",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/digging-game-tunnels-become-escape-levels/source.png.part000",
+        "bytes": 524288,
+        "sha256": "3b852c415baf406f8b8d9aa57664fff1ad1aaab2d320ca190e3d57a50a1451ce",
+        "blob_sha": "81e0ebced4b56142a32bf0bd842ae4c83fbd7401"
+      },
+      {
+        "path": "maintenance/native-image-candidates/digging-game-tunnels-become-escape-levels/source.png.part001",
+        "bytes": 524288,
+        "sha256": "5214f6b8146f7b07f96730b33c851e0fefd85a90b40d7c62a257b25d9199b290",
+        "blob_sha": "559f59c1b864431c5c59e555bfd40537c0b1e2b6"
+      },
+      {
+        "path": "maintenance/native-image-candidates/digging-game-tunnels-become-escape-levels/source.png.part002",
+        "bytes": 524288,
+        "sha256": "009ae5df1e030974e8706f521111967ec949b26c8211e46d6e93ffdd3ca25230",
+        "blob_sha": "22e7ab56a3cafe327fd5af6670ae44789c095806"
+      },
+      {
+        "path": "maintenance/native-image-candidates/digging-game-tunnels-become-escape-levels/source.png.part003",
+        "bytes": 524288,
+        "sha256": "62fb82201da078e40979f82f9dcb0b46b00e914dc7441763b494c1ad81790af0",
+        "blob_sha": "aad6f355c8e3c213ee2bdc0568754899f12715d1"
+      },
+      {
+        "path": "maintenance/native-image-candidates/digging-game-tunnels-become-escape-levels/source.png.part004",
+        "bytes": 325003,
+        "sha256": "b20136fa5a884a5fcff40e6e4e0e555aed32c06d7acbee0271a5537ea1bcc10b",
+        "blob_sha": "cfcdaa5ee9ab89917dd957b96cebbdf2f3ad84af"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-preflight/transport",
+      "commit_sha": "f9d518c1884dd425be80443234e6cb749756816f",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "6de62372ad960b2ac769771fbc48b69472e040141de0a098fcaf1130e162212a",
+      "observed_at": "2026-12-06T11:11:58.795Z",
+      "route": "PNG data URL in this code runtime to GitHub candidate storage",
+      "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+      "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/34536bca95f16b5fda78b64013a3b24bf154a67c28b1195fa5cfe5ac3c57e1bf",
+      "receipt_path": "maintenance/native-image-generation-claims/34536bca95f16b5fda78b64013a3b24bf154a67c28b1195fa5cfe5ac3c57e1bf.json",
+      "receipt_sha256": "cc06b76ed4d6c3311b5bbec7fd40615d2699539886df45a5dc41dfdf9bdf8f4d",
+      "commit_sha": "97cd814c6ed5b5d79e6af462081ba9d6c1e8dab8"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {

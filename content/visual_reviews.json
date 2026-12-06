@@ -1177,6 +1177,8 @@
     "fan-plate-taxi-supporter-route": {"article_sha256":"429b0c812cccdbbc0c583e61ef192f3405bce31654f652ffbb8f388d49031d99","image_sha256":"c472c554f4736b22c7333c9b7f6a37530edf2d9f36deea8820a1a391865a0ac7","decision":"accepted","reviewed_at":"2026-12-04T23:15:58Z","note":"固定候補commitの原PNGと1200×675 JPEGを実表示。食堂前の停車中のタクシーで、制服の運転手に野球観戦客がスマホの旧球場写真を見せて話す本文の主場面が明確。球団の実在ロゴや読める登録番号に依存しない。冬の斜光、肌の皺、ウールの編目、車体の樹木反射、路面と足元の影が自然で、報道スナップとして成立。手・人物・車の位置関係と縮小後の会話動作を確認。"}
   ,
     "christmas-room-decoration-relay": {"decision":"accepted","article_sha256":"b04cb7a263822e3d76cde5427200bedbfe80fdf17432ab56dd625ef5f5ebc0af","image_sha256":"a9197af982e5161968b96ba74855369fe2177cb60c60627965db162a709f7171","reviewed_at":"2026-12-05T23:14:48.064Z","note":"固定候補1b3c2e6415aa009102fe61072a8b4e0bcab3cbedの原PNGと1200×675 JPEGを実表示。成人の友人二人が、まだ枝に空きのある貸切リビングのツリーへ紙の家を掛ける。家を支える手、他の紙飾り、机の色紙と鋏が本文冒頭の動作と一致する。窓からの自然光、毛糸の編目、髪・肌、紙の折り目、木の机の質感と陰影が普通の生活スナップとして自然。主要な手指・人物・家の位置関係に目立つ破綻や文字・ロゴはなく、16:9の掲載JPEGでも主題を識別できる。原PNGとJPEGの固定commit読戻し・SHAと再変換一致を確認。"}
+  ,
+    "digging-game-tunnels-become-escape-levels": {"decision":"accepted","article_sha256":"89f109fcbe704a34a004f4a0ba73d8587b1441e5d8f9a3fcf4f8ec2a5ed7af0f","image_sha256":"8d4d8bb99510dc1554c8151cb8a782cef3f6f1f8fbb0ecf5c0200706703bf3f6","reviewed_at":"2026-12-06T11:14:46.616Z","note":"固定候補d49ce70b50b8fcdab9756b97c37ea259443cf1b8の原PNGと1200×675 JPEGを実表示。部屋に集まった成人4人がコントローラーを持ち、画面の地下迷路を指して驚く。三方向の通路と中央の急坂が画面内の地形として明確で、本文の遊び直す場面と一致する。人物の手・視線・モニターと机の位置関係、肌・髪・布・木目・室内光が自然。実在ゲームのUIや読める文字・ロゴはない。縮小JPEGでも4人と迷路を識別できる。原本・JPEGのSHA読戻しと固定変換の一致を確認。"}
   },
   "version": 1
 }
