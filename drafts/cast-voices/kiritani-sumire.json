@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "kiritani-sumire",
   "name": "桐谷すみれ",
-  "created_date": "2026-12-05",
+  "created_date": "2026-12-06",
   "source_chat_url": "https://chatgpt.com/c/6af867a7-8a9c-83ee-b05d-abb1eadd9f5d",
   "photo_reference": {
     "issue_slug": "november-favorite-colors-sumire-007",
-    "cut_id": "09",
-    "image_sha256": "61d7b468cfc954e9c376c8c0897650f40d23dfb39344abfd9ed113338340f33d"
+    "cut_id": "07",
+    "image_sha256": "824ee5cb607fa0d0f173ed32a3bd62df1205f6ca52a0216b42ce53406995868b"
   },
-  "post_text": "昼食のあと、衣装のワイン色に合わせて耳飾りを選んだ。金も銀も捨てがたくて、片方ずつ着けたまま鏡の前にいた。",
-  "spoken_line": "片方ずつ着けたまま鏡の前にいた。",
-  "future_idea": "冬のドレスと耳飾りの組合せ。"
+  "post_text": "午後、古い映画館の前を通った。冬の光に照らされた真鍮の取っ手がきれいで、上映案内より長く眺めてしまった。",
+  "spoken_line": "上映案内より長く眺めてしまった。",
+  "future_idea": "冬の街並みと真鍮の小物。"
 }
