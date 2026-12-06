@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "tsukishiro-rena",
   "name": "月城れな",
-  "created_date": "2026-12-05",
+  "created_date": "2026-12-06",
   "source_chat_url": "https://chatgpt.com/c/6af8675f-49b8-83e8-881e-b31a8ee1f481",
   "photo_reference": {
     "issue_slug": "december-rena-wave-rehearsal-017",
-    "cut_id": "05",
-    "image_sha256": "977f8fc68e754218a4724ab0f5c52d1a08860615456f38569560ddfa37262f22"
+    "cut_id": "03",
+    "image_sha256": "b4c32a5ce25280c6a068b92e1eabc1b382e396bca15575a13b575ed77310e08f"
   },
-  "post_text": "夕食のあと、明日の衣装に合わせて靴を二足出した。鏡の前で履き替えているうちに、出かける気分になった。",
+  "post_text": "窓辺に置いたカップがすぐに冷めるので、今夜は両手で持って飲んだ。読みかけの本は、しばらく膝の上に。",
   "spoken_line": null,
   "future_idea": null
 }
