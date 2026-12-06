@@ -1177,6 +1177,8 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(sum(1 for _ in images),len(no_photo))
 
     def test_reader_growth_and_editorial_transparency(self):
+        from scripts import build
+        notes = build.reading_notes(self.articles)
         import re
         index=(ROOT/"dist/index.html").read_text(encoding="utf-8")
         self.assertIn('class="genre-explore"',index)
@@ -1205,7 +1207,11 @@ class SiteTests(unittest.TestCase):
             match=re.search(r'<a href="(/articles/[^"]+|/archive/)" class="reader-next-title">',page)
             self.assertIsNotNone(match,a["slug"])
             self.assertNotEqual(match.group(1),"/articles/"+a["slug"]+"/")
-            self.assertIn("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6754575901141756",page)
+            self.assertEqual(page.count("adsbygoogle.js"), int(a["slug"] in notes), a["slug"])
+            if a["slug"] in notes:
+                self.assertIn(notes[a["slug"]], page)
+                self.assertIn(build.article_url(a), index)
+        self.assertIn(build.reading_shelf(self.articles), index)
 
     def test_unique_article_png_cards(self):
         from scripts.build import social_image

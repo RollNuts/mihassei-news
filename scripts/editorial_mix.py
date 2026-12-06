@@ -1352,6 +1352,25 @@ def recent_topic_review(articles: list[dict], day_jst: str) -> str:
     if not rows:
         return lines[0] + "\n- 比較できる公開日時のある記事なし。"
 
+    # One host can distribute releases from many publishers. Flag only the
+    # sourcing pattern in this desk report, never in publication validation.
+    if len(rows) == 7:
+        hosts = Counter()
+        for row in rows:
+            source = row.get("source")
+            url = source.get("url") if isinstance(source, dict) else None
+            if not isinstance(url, str):
+                continue
+            try:
+                host = (urlsplit(url).hostname or "").removeprefix("www.").rstrip(".")
+            except ValueError:
+                continue
+            if host:
+                hosts[host] += 1
+        for host, count in hosts.most_common(1):
+            if count >= 4:
+                lines.append(f"出典の偏り：直近7本中{count}本が{host}経由。次の選題は別の媒体や公的統計も見比べる。")
+
     def public_text(value: object, missing: str) -> str:
         return " ".join(value.split()) if isinstance(value, str) and value.strip() else missing
 

@@ -31,7 +31,12 @@ class HeadParser(HTMLParser):
 class AdSenseTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.article = build.load()[0]
+        # Keep a stable review fixture even if a future edit retires every live pair.
+        articles = {a["slug"]: a for a in build.load()}
+        cls.articles = [dict(articles[x["slug"]], paragraphs=[x["quote"]])
+                        for pair in build.reading_pairs() for x in pair["stories"]]
+        cls.notes = build.reading_notes(cls.articles)
+        cls.article = next(a for a in cls.articles if a["slug"] in cls.notes)
         cls.analysis = {
             "slug": "market-lab", "kind": "analysis", "episode": "sample-analysis",
             "published_at": "2026-11-16T08:30:00+09:00",
@@ -39,7 +44,7 @@ class AdSenseTests(unittest.TestCase):
 
     def body_cases(self):
         return (
-            (build.article_url(self.article), {"kind": "story", "article": self.article}),
+            (build.article_url(self.article), {"kind": "story", "article": self.article, "reading_note": self.notes[self.article["slug"]]}),
         )
 
     def assert_account_meta(self, markup):
@@ -50,7 +55,7 @@ class AdSenseTests(unittest.TestCase):
         publisher = (build.BASE / "ads.txt").read_text(encoding="utf-8").split(",")[1].strip()
         for path, options in self.body_cases():
             with self.subTest(path=path):
-                markup = build.layout("見出し", "概要", path, "<h1>見出し</h1>", **options)
+                markup = build.layout("見出し", "概要", path, options["reading_note"], **options)
                 scripts = [(attrs, in_head) for attrs, in_head in HeadParser(markup).scripts
                            if "adsbygoogle.js" in attrs.get("src", "")]
                 self.assertEqual(len(scripts), 1)
@@ -91,6 +96,18 @@ class AdSenseTests(unittest.TestCase):
                 self.assertNotIn("adsbygoogle.js", markup)
                 self.assert_account_meta(markup)
 
+    def test_pair_requires_both_sources_and_current_passages(self):
+        by_slug = {a["slug"]: a for a in self.articles}
+        for pair in build.reading_pairs():
+            first, second = (by_slug[x["slug"]] for x in pair["stories"])
+            self.assertNotEqual(first["slug"], second["slug"])
+            self.assertIn(build.article_url(second), self.notes[first["slug"]])
+            self.assertIn(build.article_url(first), self.notes[second["slug"]])
+            for items in ([first], [first, dict(second, paragraphs=["場面が変わった"])]):
+                self.assertEqual(build.reading_shelf(items), "")
+                self.assertEqual(build.reading_notes(items), {})
+                self.assertNotIn("adsbygoogle.js", build.story(first, items))
+
     def test_body_type_and_metadata_are_both_required(self):
         cases = (
             {"kind": "story"}, {"article": self.article},
@@ -109,7 +126,7 @@ class AdSenseTests(unittest.TestCase):
     def test_noindex_body_pages_do_not_request_ads(self):
         for path, options in self.body_cases():
             with self.subTest(path=path):
-                markup = build.layout("見出し", "概要", path, "<p>本文</p>", indexable=False, **options)
+                markup = build.layout("見出し", "概要", path, options["reading_note"], indexable=False, **options)
                 self.assertIn('name="robots" content="noindex,follow"', markup)
                 self.assertNotIn("adsbygoogle.js", markup)
                 self.assert_account_meta(markup)
@@ -131,7 +148,7 @@ class AdSenseTests(unittest.TestCase):
         from scripts.check_live import verify_adsense_markup
 
         path, options = self.body_cases()[0]
-        article_page = build.layout("記事", "概要", path, "<p>本文</p>", **options)
+        article_page = build.layout("記事", "概要", path, options["reading_note"], **options)
         information_page = build.advertise()
         verify_adsense_markup(article_page, loader_expected=True)
         verify_adsense_markup(information_page, loader_expected=False)
