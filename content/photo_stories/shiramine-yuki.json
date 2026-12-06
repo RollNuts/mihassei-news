@@ -255,6 +255,21 @@
         "cut_id": "07",
         "image_sha256": "2838ebf61dd4b3a84f206911357b811d68e1938b6ff7a060830997de2c3df30f"
       }
+    },
+    {
+      "id": "shiramine-yuki-post-20261206182141373000",
+      "model_id": "shiramine-yuki",
+      "published_at": "2026-12-06T18:21:41.373+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "部屋に戻って、冷えた指で毛糸の靴下をはきました。足元が温まるまで、ソファで本の続きを読んでいます。",
+      "source": {
+        "issue_slug": "november-warm-water-and-riverside-yuki-009",
+        "cut_id": "08",
+        "image_sha256": "e963105934c0c59dd61b86ccc2992943e8c06f236337c3df6cccf6d72e306aa1"
+      }
     }
   ]
 }
