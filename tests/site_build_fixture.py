@@ -4,6 +4,7 @@ Tests that mutate inputs or outputs must keep their own isolated build. This
 does not cache media validation or reuse dist from an earlier test process.
 """
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -101,6 +102,23 @@ def modified_paths_only(changes, event, allowed_paths):
                     for status, path in changes))
 
 
+def single_scene_card(changes, event):
+    """Only a new raster for one existing scene. Pushes still run full discovery."""
+    if event != "pull_request" or not changes or len(changes) != 1:
+        return None
+    status, path = changes[0]
+    match = re.fullmatch(r"assets/editorial-scenes/([a-z0-9]+(?:-[a-z0-9]+)*)[.]png", path)
+    return match[1] if status == "A" and match else None
+
+
+def check_scene_card(slug):
+    from scripts.social_cards import reviewed_scene_png
+    articles = json.loads((ROOT / "content/articles.json").read_text(encoding="utf-8"))
+    matches = [article for article in articles if article["slug"] == slug]
+    if len(matches) != 1 or not reviewed_scene_png(matches[0], root=ROOT):
+        raise ValueError(f"Missing or invalid social PNG for the reviewed article and SVG: {slug}")
+
+
 def image_fallback_browser_required(changes, event):
     """Keep real Chrome on every news change, including newly published photos."""
     if modified_paths_only(changes, event, EDITORIAL_DOC_PATHS):
@@ -114,6 +132,8 @@ def native_image_engine_tests_required(changes, event):
         return False
     if event != "pull_request" or not changes:
         return True
+    if single_scene_card(changes, event):
+        return False
     draft = {("M", "content/articles.json")}
     files = set(changes)
     if files == draft:
@@ -135,6 +155,14 @@ def python_test_command(changes, event=None):
         # The JS producer writes supplied-photo receipts consumed by the weekly issue validator.
         modules = {"tests.test_site", "tests.test_site_build_fixture", "tests.test_photo_issues",
                    "tests.test_photo_supplied", "tests.test_photo_original_reuse", "tests.test_photo_issue_plan"}
+    elif single_scene_card(changes, event):
+        modules = {
+            "tests.test_site", "tests.test_site_build_fixture", "tests.test_editorial_social_cards",
+            "tests.test_editorial_covers", "tests.test_visual_review", "tests.test_photo_health_report",
+            "tests.test_share_cards", "tests.test_reader_share", "tests.test_image_context",
+            "tests.test_search_indexability", "tests.test_sitemap_freshness", "tests.test_internal_links",
+            "tests.test_review_release_assets", "tests.test_scene_publication", "tests.test_article_diagrams",
+        }
     elif photo_story_data_only(changes):
         modules = set(PHOTO_STORY_MODULES)
     elif market_data_only(changes):
@@ -164,6 +192,9 @@ def main(argv=None):
         scope = "editorial documents with fresh full build"
     elif modified_paths_only(changes, args.event, WEEKLY_HANDOFF_PATHS):
         scope = "weekly photo handoff with fresh full build"
+    elif slug := single_scene_card(changes, args.event):
+        check_scene_card(slug)
+        scope = "single reviewed social PNG with fresh full build"
     elif market_data_only(changes):
         scope = "market-data-only with fresh full build"
     elif photo_story_data_only(changes):
