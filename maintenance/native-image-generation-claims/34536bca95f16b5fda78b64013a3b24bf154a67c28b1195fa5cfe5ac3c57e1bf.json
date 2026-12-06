@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "native_image_generation_claim",
+  "status": "reserved_generation_unconfirmed",
+  "repository": "RollNuts/mihassei-news",
+  "identity": "34536bca95f16b5fda78b64013a3b24bf154a67c28b1195fa5cfe5ac3c57e1bf",
+  "slug": "digging-game-tunnels-become-escape-levels",
+  "article_sha256": "89f109fcbe704a34a004f4a0ba73d8587b1441e5d8f9a3fcf4f8ec2a5ed7af0f",
+  "logical_run_id": "news-photo-v1:89f109fcbe704a34a004f4a0ba73d8587b1441e5d8f9a3fcf4f8ec2a5ed7af0f",
+  "prompt_sha256": "68630264ce08692bff6477d59cc9935a56c2f790500a5a751d52580181d40930",
+  "reserved_at": "2026-12-06T11:12:20.731Z",
+  "baseline": {
+    "commit_sha": "7cb8251f38346c80e115e95af66872e4b33a20f1",
+    "tree_sha": "ca40ff9d0d1e0a517017e566ef2b7f913a96d273",
+    "protected_hashes": {
+      "content/articles.json": "afe09093acf6581bfdea1abfe6b5ac488e09d226b7899e8af520d2f8f8b5c5c3",
+      "assets/generated/manifest.json": "07626b96946973eb020370e3df7dd8921908d0ce2b0c094a7a62abc119c26edd",
+      "content/visual_reviews.json": "9d51cf5adc79fb059f1516d32e31aa924571d1ccc6ee4b9d0568ac478ef0aa69"
+    }
+  },
+  "transport_preflight": {
+    "kind": "native_image_transport_preflight",
+    "status": "passed",
+    "branch": "native-image-preflight/transport",
+    "commit_sha": "f9d518c1884dd425be80443234e6cb749756816f",
+    "receipt_path": "maintenance/native-image-preflight/receipt.json",
+    "receipt_sha256": "6de62372ad960b2ac769771fbc48b69472e040141de0a098fcaf1130e162212a",
+    "observed_at": "2026-12-06T11:11:58.795Z",
+    "route": "PNG data URL in this code runtime to GitHub candidate storage",
+    "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+    "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+  }
+}
