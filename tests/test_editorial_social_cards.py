@@ -17,7 +17,7 @@ from scripts.generated_photos import article_fingerprint, generated_url, share_p
 from scripts.local_scene_photos import write_generated
 from scripts.check_share_cards import inspect_markup, png_card_dimensions
 from scripts.check_live import verify_scene_social_image
-from test_generated_photos import fake_jpeg, fixture, layout_asset_fixture, write_review_fixture
+from tests.test_generated_photos import fake_jpeg, fixture, layout_asset_fixture, write_review_fixture
 
 
 class EditorialSocialCardTests(unittest.TestCase):
