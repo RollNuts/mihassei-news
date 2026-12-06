@@ -599,3 +599,17 @@ test("only explicit stock decisions matching both hashes and no hold remain elig
   assert.equal((await run()).reserve.status,"unverified");
   assert.equal((await run()).supply.producer_next,"recover_reserved_original");
 });
+
+test("only a new story gets the weekly PR note, even when the ledger is unavailable", async () => {
+  const input = fixture(), ledger = reader(input);
+  const opts = {ref:REF,modelId:input.modelId,now:NOW,fetchFile:ledger.fetchFile,
+    inspectWeekly:()=>{throw Error("private provider detail");}};
+  const report = await context.read(opts);
+  assert.match(report.weekly_handoff.pr_note,/近況PR/);
+  assert.equal(report.weekly_handoff.supply.may_generate,false);
+  assert.ok(report.photos.length > 0);
+  assert.ok(!JSON.stringify(report).includes("private provider detail"));
+  input.stories.stories.push(story(input,1,"2026-11-17T15:01:00Z"));
+  for (const skipIfRecorded of [true,false])
+    assert.equal((await context.read({...opts,skipIfRecorded})).weekly_handoff.pr_note,undefined);
+});
