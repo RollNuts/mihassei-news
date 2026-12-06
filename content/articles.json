@@ -1,5 +1,70 @@
 [
   {
+    "slug": "digging-game-tunnels-become-escape-levels",
+    "category": "エンタメ",
+    "flash": "遊んだ跡が別のゲームに",
+    "art": "generic",
+    "fiction_company": "地形綴工房（架空）",
+    "fiction_at": "2031-12-06T19:33:27+09:00",
+    "published_at": "2026-12-06T19:33:27+09:00",
+    "publication_slot": "2026-12-06T19:30:00+09:00",
+    "title": "穴掘りゲームの4人、掘った跡が別のゲームの迷路に　地形の使用料を受け取る",
+    "summary": "2031年、地形綴工房が異なるゲーム間で地下の地形を交換するサービスを始めた。穴掘りゲームの4人が宝探しで掘ったトンネルが、別会社の脱出ゲームの新しい迷路として販売された。4人には地形の使用料が支払われる。",
+    "paragraphs": [
+      "宝探しの穴掘りゲームを遊んでいた四人は、地下に掘った長いトンネルを残してゲームを終えた。数週間後、別の会社が発売した脱出ゲームを開くと、見覚えのある急坂と三つ又の通路が現れた。四人が宝を探して何度も掘り直した地形が、今度はほかの客が出口を探す迷路になっていた。",
+      "ゲーム向けの地形交換サービスを運営する地形綴工房は今秋、参加するゲームの間で、地面を小さな立方体の集まりとして記録したデータを共通の形式で受け渡せるようにした。ゲームごとに違う宝物や人物、音楽は持ち出せないが、掘ってできた空洞の形は移せる。以前は異なるゲームに同じ地形を使うには作り直す必要があった。",
+      "四人は当初、自分たちの掘った跡を思い出として保存するだけのつもりだった。ゲーム会社から地形を買いたいという連絡を受け、四人全員が使用を許可した。脱出ゲームの制作会社は通路の幅や坂の傾きを新しいゲームに合わせ、行き止まりには仕掛けを置いた。最初から迷路を設計する方法もあるが、宝を探す人が自然に作った入り組んだ形には、設計者が思いつかない意外性があるという。",
+      "新しいゲームの発売に合わせ、制作会社は四人に地形の使用料を支払った。地形綴工房は取引の手数料を受け取り、元の穴掘りゲームの会社にも契約に基づく利用料が入る。地形を公開するかは任意で、共同で作った場合は全員の同意が必要だ。新作の制作会社には遊びやすさを調整し、最後まで脱出できることを試験する負担が残る。",
+      "四人は発売された脱出ゲームを一緒に遊び始めた。宝が見つからず引き返した通路の奥に、今度は出口を開ける鍵が隠されていた。誰よりも迷路を知っているはずの一人が、鍵を見つけられずに言った。「ここ、掘った本人なんだけどな」"
+    ],
+    "source": {
+      "kind": "企業公式発表",
+      "publisher": "松竹株式会社",
+      "published_at": "2026-12-04T17:00:00+09:00",
+      "url": "https://prtimes.jp/main/html/rd/p/000000655.000053064.html",
+      "topic": "2026年12月4日、最大4人で異なる機種間の協力プレイができる穴掘りゲームの新作を同日23時に発売すると発表。地形を掘るボクセル技術も紹介した。2031年のゲーム間地形交換、地形綴工房、別作品への採用・使用料は本紙の創作。"
+    },
+    "scene_prompt": "Horizontal documentary photograph of four adult Japanese friends in a modest gaming room, one pointing at a large monitor showing an original blocky underground tunnel with a steep ramp and a three-way junction, another holding an unbranded game controller, surprised smiles, everyday indoor lighting, no real game interfaces, logos or readable text.",
+    "visual_strategy": "cpu-photo",
+    "tags": [
+      "ゲーム",
+      "遊び"
+    ],
+    "satire_tags": [],
+    "x_tags": [
+      "ゲーム",
+      "ゲーム制作"
+    ],
+    "x_tickers": [],
+    "reader_interest": "fandom_entertainment",
+    "editorial_lane": "social_life",
+    "editorial_form": "feature",
+    "editorial_tone": "plausible_future",
+    "editorial_payoff": "dialogue",
+    "editorial_signature": {
+      "present": "地形を掘るゲームがボクセル技術を用いて異なる機種間の四人協力プレイを実現している",
+      "target": "異なるゲームの会社がプレイヤーの掘った地形を商用の新作ステージに転用する取引",
+      "action": "プレイヤー四人が地形を提供し制作会社が共通形式の地下空洞を調整して脱出ゲームの迷路にする",
+      "outcome": "元ゲームと参加者に使用料が入り地形を知る四人も新作では鍵探しを楽しむ"
+    },
+    "reader_clarity": {
+      "who": "穴掘りゲームの4人",
+      "action": "宝探しで掘った地下の形を別会社へ使用許諾し脱出ゲームの迷路にしてもらう",
+      "oddity": "遊びの途中で自然に生まれた通路が商用の別作品になり掘った人も使用料を得る"
+    },
+    "behavior_basis": {
+      "motive": "制作会社は計画的に設計するだけでは思いつかない通路を新作に使い、四人は遊びの成果を別の作品に残したい",
+      "ordinary_alternative": "制作会社の設計者が最初から迷路を設計する",
+      "why_not": "宝探しの過程で自然に掘られた地形の複雑さを新しいゲームの材料として生かせる",
+      "evidence_quote": "最初から迷路を設計する方法もあるが、宝を探す人が自然に作った入り組んだ形には、設計者が思いつかない意外性があるという。"
+    },
+    "plausibility_basis": {
+      "present_signal": "2026年12月にボクセル技術を使う穴掘りゲームの新作が機種横断の四人協力プレイを発表した",
+      "continuation_force": "地形の表現方式と権利処理を共通化すればゲーム間で空洞の形を交換し新作の設計素材として購入できる",
+      "future_result": "四人が掘った地下空洞を別会社が調整して脱出ゲームに採用しゲーム会社と参加者に利用料を支払う"
+    }
+  },
+  {
     "slug": "christmas-room-decoration-relay",
     "category": "暮らし",
     "flash": "飾り付け途中の部屋が人気",

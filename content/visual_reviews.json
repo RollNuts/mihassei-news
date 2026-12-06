@@ -1175,6 +1175,8 @@
     "port-shared-flood-defense-small-warehouse-gate": {"decision":"accepted","article_sha256":"c0069a86351b3c7e2d84a3b60e6ca178614abccc09e3aca42587db0feec01df3","image_sha256":"400c3120bf6fe9f953632bf0eb6e8f28f26a06860908f43773cab066e88618b6","reviewed_at":"2026-12-03T23:12:42.114Z","note":"固定候補ea4231baの原PNG・1200×675 JPEGを実表示し本文6段落と照合。海沿いの連続したコンクリート防潮壁の開いた車両門を無銘のトラックが通り、小さな倉庫と大きな物流施設が背後に並ぶ。成人作業員は車線外の安全な縁に立ち、平時の共用出入口という冒頭場面に合う。冬の自然光、舗装・鋼製門・倉庫壁の質感は自然で、災害や危険な閉鎖操作・読める看板やロゴはない。費用負担・土地所有・企業間契約を写真だけで証明せず本文の説明と併せる。原PNG6分割とJPEGを固定commitから読戻し、SHAと再変換一致を確認。"}
   ,
     "fan-plate-taxi-supporter-route": {"article_sha256":"429b0c812cccdbbc0c583e61ef192f3405bce31654f652ffbb8f388d49031d99","image_sha256":"c472c554f4736b22c7333c9b7f6a37530edf2d9f36deea8820a1a391865a0ac7","decision":"accepted","reviewed_at":"2026-12-04T23:15:58Z","note":"固定候補commitの原PNGと1200×675 JPEGを実表示。食堂前の停車中のタクシーで、制服の運転手に野球観戦客がスマホの旧球場写真を見せて話す本文の主場面が明確。球団の実在ロゴや読める登録番号に依存しない。冬の斜光、肌の皺、ウールの編目、車体の樹木反射、路面と足元の影が自然で、報道スナップとして成立。手・人物・車の位置関係と縮小後の会話動作を確認。"}
+  ,
+    "christmas-room-decoration-relay": {"decision":"accepted","article_sha256":"b04cb7a263822e3d76cde5427200bedbfe80fdf17432ab56dd625ef5f5ebc0af","image_sha256":"a9197af982e5161968b96ba74855369fe2177cb60c60627965db162a709f7171","reviewed_at":"2026-12-05T23:14:48.064Z","note":"固定候補1b3c2e6415aa009102fe61072a8b4e0bcab3cbedの原PNGと1200×675 JPEGを実表示。成人の友人二人が、まだ枝に空きのある貸切リビングのツリーへ紙の家を掛ける。家を支える手、他の紙飾り、机の色紙と鋏が本文冒頭の動作と一致する。窓からの自然光、毛糸の編目、髪・肌、紙の折り目、木の机の質感と陰影が普通の生活スナップとして自然。主要な手指・人物・家の位置関係に目立つ破綻や文字・ロゴはなく、16:9の掲載JPEGでも主題を識別できる。原PNGとJPEGの固定commit読戻し・SHAと再変換一致を確認。"}
   },
   "version": 1
 }

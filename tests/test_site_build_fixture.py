@@ -83,6 +83,39 @@ class CISelectionTests(unittest.TestCase):
             with self.subTest(changes=changes):
                 self.assertTrue(fixture.native_image_engine_tests_required(changes, "pull_request"))
 
+    def test_single_added_social_card_keeps_browser_and_full_push(self):
+        card = "assets/editorial-scenes/example-story.png"
+        change = [("A", card)]
+        self.assertEqual(fixture.single_scene_card(change, "pull_request"), "example-story")
+        self.assertTrue(fixture.image_fallback_browser_required(change, "pull_request"))
+        self.assertFalse(fixture.native_image_engine_tests_required(change, "pull_request"))
+        command = fixture.python_test_command(change, "pull_request")
+        for module in ("site", "editorial_social_cards", "visual_review", "photo_health_report",
+                       "search_indexability", "reader_share", "site_build_fixture"):
+            self.assertIn("tests.test_" + module, command)
+        for event, changes in [("push", change), (None, change), ("pull_request", [("M", card)]),
+                               ("pull_request", [("A", card.replace(".png", ".svg"))]),
+                               ("pull_request", [("A", card.replace("example-", "../"))]),
+                               ("pull_request", change + [("M", "content/articles.json")]),
+                               ("pull_request", change + [("A", "assets/editorial-scenes/other.png")])]:
+            self.assertIn("discover", fixture.python_test_command(changes, event))
+            self.assertTrue(fixture.native_image_engine_tests_required(changes, event))
+
+    def test_unverified_scene_card_cannot_pass_via_generic_fallback(self):
+        change = [("A", "assets/editorial-scenes/example-story.png")]
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "content").mkdir()
+            (root / "content/articles.json").write_text('[{"slug":"example-story"}]', encoding="utf-8")
+            with patch.object(fixture, "ROOT", root), \
+                 patch.object(fixture, "changed_files", return_value=change), \
+                 patch("scripts.social_cards.reviewed_scene_png", return_value=None) as check, \
+                 patch.object(fixture.subprocess, "run") as runner:
+                with self.assertRaisesRegex(ValueError, "invalid social PNG"):
+                    fixture.main(["--event", "pull_request"])
+                check.assert_called_once_with({"slug":"example-story"}, root=root)
+                runner.assert_not_called()
+
     def test_editorial_doc_scope_requires_only_modifications_to_listed_files(self):
         brief = "docs/DAILY_EDITORIAL_BRIEF.md"
         ideas = "docs/EDITORIAL_IDEAS.md"

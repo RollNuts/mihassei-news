@@ -240,6 +240,21 @@
         "cut_id": "09",
         "image_sha256": "67e82c597cbcbaefa757a7bf9028da950f58f75c3b5ddead88597b60ea8b39ed"
       }
+    },
+    {
+      "id": "hanase-mio-post-20261206113824921000",
+      "model_id": "hanase-mio",
+      "published_at": "2026-12-06T11:38:24.921+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "午前中、港の朝市で焼き芋を買った。手が温まるからと大事に抱えて歩いていたら、帰りの船に乗るまでに全部食べてしまった。",
+      "source": {
+        "issue_slug": "november-city-evening-mio-012",
+        "cut_id": "10",
+        "image_sha256": "c361bbf25ceeeaecdf1af5d99b6490ba95ead0ee60adef4d1343845d5ff2934a"
+      }
     }
   ]
 }

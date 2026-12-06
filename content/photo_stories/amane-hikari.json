@@ -255,6 +255,21 @@
         "cut_id": "01",
         "image_sha256": "59fe6776110da8dad95fdffe4fbe22ec5afe6215217d5bf4b2dada05cff952bd"
       }
+    },
+    {
+      "id": "amane-hikari-post-20261206154650092",
+      "model_id": "amane-hikari",
+      "published_at": "2026-12-06T15:46:50.092+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "冬のステージ用に新しい手振りを考えたよ。手袋をしたまま練習したら、指がうまく動かなくて一人で笑っちゃった。",
+      "source": {
+        "issue_slug": "november-city-lights-hikari-006",
+        "cut_id": "03",
+        "image_sha256": "bf765b56a8cd075b1c7b3a7d3818c7da645236b27be2f86bfd47357adfa71111"
+      }
     }
   ]
 }

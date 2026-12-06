@@ -255,6 +255,21 @@
         "cut_id": "09",
         "image_sha256": "61d7b468cfc954e9c376c8c0897650f40d23dfb39344abfd9ed113338340f33d"
       }
+    },
+    {
+      "id": "kiritani-sumire-post-20261206144707176000",
+      "model_id": "kiritani-sumire",
+      "published_at": "2026-12-06T14:47:07.176+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 11
+      },
+      "text": "午後、古い映画館の前を通った。冬の光に照らされた真鍮の取っ手がきれいで、上映案内より長く眺めてしまった。",
+      "source": {
+        "issue_slug": "november-favorite-colors-sumire-007",
+        "cut_id": "07",
+        "image_sha256": "824ee5cb607fa0d0f173ed32a3bd62df1205f6ca52a0216b42ce53406995868b"
+      }
     }
   ]
 }

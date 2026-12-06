@@ -13926,6 +13926,174 @@
     }
   }
 }
+  ,
+    "christmas-room-decoration-relay": {
+  "article_sha256": "b04cb7a263822e3d76cde5427200bedbfe80fdf17432ab56dd625ef5f5ebc0af",
+  "bytes": 188388,
+  "generated_at": "2026-12-05T23:12:47.329Z",
+  "generated_at_source": "First observation of the actual native tool result in the fixed candidate receipt; not a backend completion time.",
+  "generation_id": "57507c59-dbaa-4204-9b4a-d1d95c69ef1d",
+  "generation_id_source": "Actual C2PA claim instanceID embedded in the original PNG; asset-instance identifier, not an exposed backend generation/job ID.",
+  "generation_receipt": "xmp:iid:57507c59-dbaa-4204-9b4a-d1d95c69ef1d",
+  "generation_prompt": "Two adult Japanese friends hang a small handmade paper house on a partially decorated Christmas tree in a modest rented living room, other handmade paper ornaments on the branches, craft paper and scissors on a low table, natural window light, candid documentary photograph, no logos or readable text.",
+  "generation_prompt_source": "Exact generation prompt preserved in the fixed candidate receipt.",
+  "model": "ChatGPT ImageGen",
+  "origin": "chatgpt-imagegen",
+  "prompt_version": 3,
+  "sha256": "a9197af982e5161968b96ba74855369fe2177cb60c60627965db162a709f7171",
+  "source_c2pa": {
+    "manifest_uri": "urn:c2pa:69ebc86c-8d8c-4413-95a9-8e4e479433a7",
+    "instanceID": "xmp:iid:57507c59-dbaa-4204-9b4a-d1d95c69ef1d",
+    "claim_generator": null,
+    "claim_generator_info": {
+      "name": "OpenAI Media Service API",
+      "icon": {
+        "url": "self#jumbf=c2pa.assertions/c2pa.icon",
+        "hash": [
+          198,
+          201,
+          238,
+          1,
+          233,
+          108,
+          39,
+          74,
+          23,
+          208,
+          101,
+          148,
+          163,
+          218,
+          85,
+          156,
+          156,
+          139,
+          143,
+          47,
+          108,
+          248,
+          60,
+          231,
+          109,
+          230,
+          201,
+          84,
+          21,
+          65,
+          121,
+          103
+        ]
+      },
+      "specVersion": "2.2.0",
+      "org.contentauth.c2pa_rs": "0.79.2"
+    },
+    "actions": [
+      {
+        "label": "c2pa.actions.v2",
+        "value": {
+          "actions": [
+            {
+              "action": "c2pa.created",
+              "when": "2026-12-05T23:12:44.346859410Z",
+              "softwareAgent": {
+                "name": "ChatGPT",
+                "version": "gpt-image"
+              },
+              "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+            },
+            {
+              "action": "c2pa.converted",
+              "when": "2026-12-05T23:12:44.346861146Z"
+            },
+            {
+              "action": "c2pa.watermarked.unbound",
+              "when": "2026-12-05T23:12:44.346169460Z"
+            }
+          ],
+          "allActionsIncluded": false
+        }
+      }
+    ],
+    "signature_validation": "not_performed",
+    "content_binding_validation": "not_performed"
+  },
+  "source_png_sha256": "caf15ff2881a20e6ff2438f228de83c643e2852aceb4f62d571f329bd0ceff6f",
+  "transform": {
+    "helper": "scripts/native_image_bytes.js",
+    "resize": "center-cover-bilinear",
+    "alpha_background": "white",
+    "width": 1200,
+    "height": 675,
+    "jpeg_quality": 84
+  },
+  "source_capture": {
+    "kind": "native_tool_result",
+    "method": "Original PNG parts, JPEG, receipt and generation reservation read back from fixed commits.",
+    "logical_run_id": "news-photo-v1:b04cb7a263822e3d76cde5427200bedbfe80fdf17432ab56dd625ef5f5ebc0af",
+    "actual_output_hint": "Generated images are saved to /workspace/scratch/f473d787a7f4/generated_images as /workspace/scratch/f473d787a7f4/generated_images/exec-11096bd2-6607-4c01-8c73-26e10a0d0ed3.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "observed_at": "2026-12-05T23:12:47.329Z",
+    "bytes": 2567216,
+    "width": 1536,
+    "height": 1024,
+    "caBX_sha256": "20b7c8aa1ce64d4e236d971327d27f4520c0551f76b9214323eb5f2f714f7de4",
+    "candidate_branch": "native-image-candidate/christmas-room-decoration-relay/b04cb7a263822e3d-0f6aa57d806e",
+    "candidate_commit": "1b3c2e6415aa009102fe61072a8b4e0bcab3cbed",
+    "receipt_path": "maintenance/native-image-candidates/christmas-room-decoration-relay/receipt.json",
+    "receipt_sha256": "eadb94b964ca9be2ec83bb9c86f80667155be0fced517f4809e420387b1d6ebf",
+    "original_png_parts": [
+      {
+        "path": "maintenance/native-image-candidates/christmas-room-decoration-relay/source.png.part000",
+        "bytes": 524288,
+        "sha256": "aac60cfe2c3b99644b4dc6fa0af0d5183fb7103aba4635459cfe249b6e706650",
+        "blob_sha": "c82f4b2f55ba05e85fdcd279da4aba31ddd164ba"
+      },
+      {
+        "path": "maintenance/native-image-candidates/christmas-room-decoration-relay/source.png.part001",
+        "bytes": 524288,
+        "sha256": "88d8cabfb3d36ada8e10c5d78fcdefa03b090f01b018ad4294340f6229bc9586",
+        "blob_sha": "c928f4e92918a73338dced839e0405a971846543"
+      },
+      {
+        "path": "maintenance/native-image-candidates/christmas-room-decoration-relay/source.png.part002",
+        "bytes": 524288,
+        "sha256": "dac92f33051c95cbe5fd51899e79634cde17ac042b8a4fb509c5195e8ecf6301",
+        "blob_sha": "08d7f95d77e198094a9bfaae91e029402b03dc14"
+      },
+      {
+        "path": "maintenance/native-image-candidates/christmas-room-decoration-relay/source.png.part003",
+        "bytes": 524288,
+        "sha256": "adab509545a2f36070aea50e121e21d7ea01df5ec7509846b0b17a0f6f16d971",
+        "blob_sha": "91d3d096d024c92bae861ee6360621daf30bd8d6"
+      },
+      {
+        "path": "maintenance/native-image-candidates/christmas-room-decoration-relay/source.png.part004",
+        "bytes": 470064,
+        "sha256": "145c04c8ecadf4737e27cf9f5d3bd9a8ed9dc1e71cbeb77832dae3246c67521d",
+        "blob_sha": "8f152d066e24a3a6f0beca1591a53a59c323ddbc"
+      }
+    ],
+    "transport_preflight": {
+      "kind": "native_image_transport_preflight",
+      "status": "passed",
+      "branch": "native-image-preflight/transport",
+      "commit_sha": "d3c1ce5c4ad413f389b9d8dae643d00df2e978d7",
+      "receipt_path": "maintenance/native-image-preflight/receipt.json",
+      "receipt_sha256": "3383fae39df11bdf02f51e5d0a3d6c2f4ab5d5d6e333efe1aecee04e1e035375",
+      "observed_at": "2026-12-05T23:11:40.338Z",
+      "route": "PNG data URL in this code runtime to GitHub candidate storage",
+      "source_sha256": "c3737d66d45f9ab85beff0f6ca264ffa0311886d052e5737b98f65308aa1b4bb",
+      "jpeg_sha256": "b7531b4a9b9ca6ee0fae078fc74a47e26294c88eed370d20caa235d62d686f98"
+    },
+    "generation_claim": {
+      "kind": "native_image_generation_claim",
+      "status": "reserved_generation_unconfirmed",
+      "branch": "native-image-generation-claim/eb5e387a711eb7e070f05f56284fe7379be000a84ffd54aff5418f276f1d255a",
+      "receipt_path": "maintenance/native-image-generation-claims/eb5e387a711eb7e070f05f56284fe7379be000a84ffd54aff5418f276f1d255a.json",
+      "receipt_sha256": "e144f7a36efd2627a5f58d36fe4f1c2c857ac317df0ae3298e7aa764d6c92e50",
+      "commit_sha": "37ed18ff403e5c354fa9022f1e93679770d0f0de"
+    }
+  }
+}
   },
   "rejected": {
     "cinema-archive-live-guitar-guest": {
