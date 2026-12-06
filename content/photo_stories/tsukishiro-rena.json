@@ -255,6 +255,21 @@
         "cut_id": "05",
         "image_sha256": "977f8fc68e754218a4724ab0f5c52d1a08860615456f38569560ddfa37262f22"
       }
+    },
+    {
+      "id": "tsukishiro-rena-post-20261206205914706000",
+      "model_id": "tsukishiro-rena",
+      "published_at": "2026-12-06T20:59:14.706+09:00",
+      "setting": {
+        "year": 2031,
+        "month": 12
+      },
+      "text": "窓辺に置いたカップがすぐに冷めるので、今夜は両手で持って飲んだ。読みかけの本は、しばらく膝の上に。",
+      "source": {
+        "issue_slug": "december-rena-wave-rehearsal-017",
+        "cut_id": "03",
+        "image_sha256": "b4c32a5ce25280c6a068b92e1eabc1b382e396bca15575a13b575ed77310e08f"
+      }
     }
   ]
 }
