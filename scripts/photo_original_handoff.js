@@ -153,6 +153,18 @@ var PhotoOriginalHandoff = (() => {
       details.mode === "RGB" && details.optimize === true && details.progressive === false &&
       details.subsampling === 0 && Object.keys(details).length === 6, "Invalid supplied photo encoding details");
   }
+  function transportFailure(error, route, operation) {
+    // Do not echo unknown connector payloads or file references into a task log.
+    const detail = String(error?.message ?? "");
+    const blockedFile = operation === "read_candidate_png" && (error?.code === "BLOCKED_FILE_REFERENCE" ||
+      error?.error_code === "BLOCKED_FILE_REFERENCE" ||
+      /^BLOCKED_FILE_REFERENCE(?:$|:)/.test(typeof error === "string" ? error : detail));
+    const message = blockedFile ? "Photo transport tool failed (BLOCKED_FILE_REFERENCE)" :
+      detail.startsWith("Cloud image operations stopped:") ? "Cloud image operations stopped" : detail;
+    const safe = /^(?:Changed received-file probe reference|Wrong producer chat|Original receipt changed|Invalid immutable original reference|Missing original in receipt|Saved original PNG changed|Saved PNG (?:dimensions|part|part blob) changed|Missing original PNG route|Missing file handle or readCandidatePng|No materialized probe file|Offline probe needs its file and a commit SHA|Unexpected probe file|Probe bytes changed|Unconfirmed probe blob|Cloud image operations stopped|Photo transport tool failed(?: [(][a-zA-Z0-9_-]{1,48}[)])?|Unexpected original PNG response|Original PNG changed|Invalid Git blob response)$/;
+    return {status:"blocked", route:["inline_png","file"].includes(route) ? route : null, operation,
+      reason:safe.test(message) ? message : "Transport callback failed", ...(Number.isInteger(error?.status) ? {http_status:error.status} : {})};
+  }
   function create({runtime, github, cloudStatus, readCandidatePng, readWeeklyPng}) {
     const git = (name, args) => github[name]({repository_full_name:REPO, ...args}).then(payload);
     const hashText = value => runtime.sha256(runtime.utf8(value));
@@ -263,18 +275,6 @@ var PhotoOriginalHandoff = (() => {
       } catch (error) {
         return transportFailure(error, route, operation);
       }
-    }
-    function transportFailure(error, route, operation) {
-      // Do not echo unknown connector payloads or file references into a task log.
-      const detail = String(error?.message ?? "");
-      const blockedFile = operation === "read_candidate_png" && (error?.code === "BLOCKED_FILE_REFERENCE" ||
-        error?.error_code === "BLOCKED_FILE_REFERENCE" ||
-        /^BLOCKED_FILE_REFERENCE(?:$|:)/.test(typeof error === "string" ? error : detail));
-      const message = blockedFile ? "Photo transport tool failed (BLOCKED_FILE_REFERENCE)" :
-        detail.startsWith("Cloud image operations stopped:") ? "Cloud image operations stopped" : detail;
-      const safe = /^(?:Changed received-file probe reference|Wrong producer chat|Original receipt changed|Invalid immutable original reference|Missing original in receipt|Saved original PNG changed|Saved PNG (?:dimensions|part|part blob) changed|Missing original PNG route|Missing file handle or readCandidatePng|No materialized probe file|Offline probe needs its file and a commit SHA|Unexpected probe file|Probe bytes changed|Unconfirmed probe blob|Cloud image operations stopped|Photo transport tool failed(?: [(][a-zA-Z0-9_-]{1,48}[)])?|Unexpected original PNG response|Original PNG changed|Invalid Git blob response)$/;
-      return {status:"blocked", route:["inline_png","file"].includes(route) ? route : null, operation,
-        reason:safe.test(message) ? message : "Transport callback failed", ...(Number.isInteger(error?.status) ? {http_status:error.status} : {})};
     }
     function validate(packet, partial = false) {
       const {issue, model_id, source_chat_url, delivery_turn, assets} = packet;
@@ -1695,10 +1695,15 @@ var PhotoOriginalHandoff = (() => {
     const route = probe?.route;
     try {
       requireThat(typeof ref === "string" && GIT.test(ref) && ["file","inline_png"].includes(route) &&
-        (probe.offlineProbeCommit === undefined || probe.offlineProbeCommit === ref) &&
-        typeof github?.fetch === "function" && typeof github.fetch_file === "function" &&
-        typeof github.create_blob === "function" && typeof readCloudWorkflow === "function" &&
-        (route !== "file" || typeof readCandidatePng === "function"), "Missing probe input");
+        (probe.offlineProbeCommit === undefined || probe.offlineProbeCommit === ref), "Invalid probe input");
+      const required = [["github_fetch",github?.fetch],["fetch_file",github?.fetch_file],
+        ["create_blob",github?.create_blob],["read_image_control",readCloudWorkflow]];
+      if (route === "file") required.push(["read_candidate_png",readCandidatePng]);
+      const missing = required.filter(([,fn]) => typeof fn !== "function").map(([name]) => name);
+      if (missing.length) return {status:"blocked", route, operation:"bind_tools", missing, may_generate:false};
+      if (route === "file" && !probe.file && (probe.offlineProbeCommit !== undefined ||
+          typeof probe.writeProbeFile !== "function"))
+        return {status:"blocked",route,operation:"prepare_probe_file",may_generate:false};
       function complete(reply) {
         const result = payload(reply);
         requireThat(!reply.truncated && !reply.content_truncated && !result.truncated &&
@@ -1708,7 +1713,25 @@ var PhotoOriginalHandoff = (() => {
       operation = "verify_main";
       const current = complete(await github.fetch({url:"https://api.github.com/repos/"+REPO+"/branches/main"}));
       const main = typeof current.content === "string" ? JSON.parse(current.content) : current;
-      requireThat(main.name === "main" && main.commit?.sha === ref, "Stale helper revision");
+      requireThat(main.name === "main" && GIT.test(main.commit?.sha), "Incomplete main response");
+      if (main.commit.sha !== ref)
+        return {status:"blocked",route,operation,reason:"stale_main",may_generate:false};
+      // An inaccessible file cannot be fixed by downloading more runtime code.
+      // Keep only this call's reply. The normal verifier still checks every byte.
+      if (route === "file" && probe.offlineProbeCommit === ref) {
+        const file = probe.file;
+        let reply;
+        try {
+          reply = await readCandidatePng({file});
+          payload(reply);
+        } catch (error) {
+          return {...transportFailure(error,route,"read_candidate_png"),may_generate:false};
+        }
+        readCandidatePng = async args => {
+          requireThat(args.file === file, "Unexpected probe file");
+          return reply;
+        };
+      }
       async function load(path, symbol) {
         const source = complete(await github.fetch_file({repository_full_name:REPO, ref, path, encoding:"utf-8"}));
         requireThat(source.encoding === "utf-8" && typeof source.content === "string" && GIT.test(source.sha) &&

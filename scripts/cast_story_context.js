@@ -433,6 +433,9 @@ var CastStoryContext = (function () {
       return { schema_version: 1, verification: "story_records_only", image_bytes_verified: false,
         open_prs: "unknown", as_of: now, model_id: modelId, ...index.daily, weekly_handoff: weeklyHandoff, source };
     }
+    if (supply && !index.daily.today_has_record) {
+      weeklyHandoff.pr_note = "近況PR本文の承認欄の外に週刊の確認結果を1行。生成器・原本読取の不足、または実際の確認工程と結果のみ。未確認は未確認。原本ID・パス・生エラーは書かない。近況は止めない。";
+    }
     const result = creatorContext(catalog ?? await getCatalog(), index, modelId, now, clock);
     if (compactPhotos) {
       result.photos = result.photos.map(({ issue_slug, cut_id, image_sha256, alt, setting }) =>

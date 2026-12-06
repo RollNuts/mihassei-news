@@ -1988,11 +1988,26 @@ test("weekly cold bootstrap binds both helpers to current main, uses the real gu
     assert.equal(result.may_generate,false);
     assert.ok(calls.length+f.calls.length<=16);
     assert.doesNotMatch(JSON.stringify(result),/fixture-file-handle|base64|private provider/);
-    return {result, calls:f.calls};
+    return {result, calls:f.calls, setupCalls:calls};
   }
+  const denied = await probe({fileError:true});
+  assert.equal(denied.result.operation,"read_candidate_png");
+  assert.match(denied.result.reason,/BLOCKED_FILE_REFERENCE/);
+  assert.deepEqual(denied.setupCalls,["photo_original_handoff.js","/branches/main"]);
+  assert.deepEqual(denied.calls,["readCandidatePng"]);
+  assert.equal((await probe({stale:true})).result.reason,"stale_main");
+  const unused = () => assert.fail("No callback before binding is complete");
+  const partial = {ref:main,github:{fetch:unused,fetch_file:unused},probe:{route:"file"}};
+  assert.deepEqual((await helper.probeTransport(partial)).missing,
+    ["create_blob","read_image_control","read_candidate_png"]);
+  const missingFile = await helper.probeTransport({...partial,github:{...partial.github,create_blob:unused},
+    readCandidatePng:unused,readCloudWorkflow:unused});
+  assert.equal(missingFile.operation,"prepare_probe_file");
+  assert.equal(missingFile.may_generate,false);
   for (const options of [{},{route:"inline_png"},{writer:true}]) {
     const {result,calls}=await probe(options);
     assert.equal(result.status,"verified",JSON.stringify(result));
+    assert.equal(calls.filter(c=>c==="readCandidatePng").length,options.route==="inline_png"?0:1);
     assert.equal(calls.filter(c=>c==="create_blob").length,1);
   }
   for (const [options,operation] of [[{stopped:true},"cloud_status"],[{moved:true},"cloud_status"],
