@@ -2,14 +2,14 @@
   "schema_version": 1,
   "model_id": "amane-hikari",
   "name": "天音ひかり",
-  "created_date": "2026-12-05",
+  "created_date": "2026-12-06",
   "source_chat_url": "https://chatgpt.com/c/6af86796-53b4-83ee-98e4-6e5509d8ced6",
   "photo_reference": {
     "issue_slug": "november-city-lights-hikari-006",
-    "cut_id": "01",
-    "image_sha256": "59fe6776110da8dad95fdffe4fbe22ec5afe6215217d5bf4b2dada05cff952bd"
+    "cut_id": "03",
+    "image_sha256": "bf765b56a8cd075b1c7b3a7d3818c7da645236b27be2f86bfd47357adfa71111"
   },
-  "post_text": "午後の練習前に窓へ小さな雪だるまの絵を描いたよ。隣にもう一人描いてたら、みんなも描き始めてにぎやかになった！",
-  "spoken_line": "にぎやかになった！",
+  "post_text": "冬のステージ用に新しい手振りを考えたよ。手袋をしたまま練習したら、指がうまく動かなくて一人で笑っちゃった。",
+  "spoken_line": "一人で笑っちゃった。",
   "future_idea": null
 }
