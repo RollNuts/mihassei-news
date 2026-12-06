@@ -5,7 +5,7 @@
   "repository": "RollNuts/mihassei-news",
   "candidate_identity": "34536bca95f16b5fda78b64013a3b24bf154a67c28b1195fa5cfe5ac3c57e1bf",
   "logical_run_id": "news-photo-v1:89f109fcbe704a34a004f4a0ba73d8587b1441e5d8f9a3fcf4f8ec2a5ed7af0f",
-  "observed_at": "2026-12-06T11:11:20.515Z",
+  "observed_at": "2026-12-06T11:11:58.795Z",
   "route": "PNG data URL in this code runtime to GitHub candidate storage",
   "probe_source_ref": "RollNuts/mihassei-news@3fc967e9e856c1e80d8336dbf8cebbbe3d11df7d:assets/editorial-scenes/robot-job-hopping.png",
   "source": {
